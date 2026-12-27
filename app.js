@@ -8,8 +8,10 @@
 const FONTES_PERMITIDAS = ["ge", "O Globo", "FogãoNET", "ESPN", "Lance!"];
 const STORAGE_OCULTAS = "central_botafogo_ocultas_v1";
 const STORAGE_GH_TOKEN = "central_botafogo_gh_token_v1";
+const STORAGE_FONTE = "central_botafogo_fonte_v1";
 const STORAGE_TEMA = "color-scheme";
 const WORKFLOW_FILE = "atualizar.yml";
+const TAMANHOS_FONTE_LEITOR = ["1.04rem", "1.13rem", "1.26rem"];
 const LIMITE_OCULTAS = 500;
 const TEMPO_TOAST_MS = 6000;
 const TEMPO_REQUISICAO_MS = 12000;
@@ -23,6 +25,25 @@ const formatadorDataHora = new Intl.DateTimeFormat("pt-BR", {
   month: "2-digit",
   hour: "2-digit",
   minute: "2-digit",
+  timeZone: "America/Sao_Paulo",
+});
+
+const formatadorHora = new Intl.DateTimeFormat("pt-BR", {
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "America/Sao_Paulo",
+});
+
+const formatadorDiaExtenso = new Intl.DateTimeFormat("pt-BR", {
+  day: "numeric",
+  month: "long",
+  timeZone: "America/Sao_Paulo",
+});
+
+const formatadorChaveDia = new Intl.DateTimeFormat("en-CA", {
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
   timeZone: "America/Sao_Paulo",
 });
 
@@ -46,6 +67,7 @@ const state = {
   filtroAtivo: "Todas",
   ocultas: carregarOcultas(),
   ghToken: carregarGhToken(),
+  tamanhoFonteIdx: carregarTamanhoFonte(),
   savedScrollY: 0,
   lastFocusedId: null,
   leituraAtual: null,
@@ -86,8 +108,11 @@ const dom = {
   viewLeitura: document.getElementById("view-leitura"),
   btnVoltar: document.getElementById("btn-voltar"),
   btnVoltarRodape: document.getElementById("btn-voltar-rodape"),
+  btnFonteMenor: document.getElementById("btn-fonte-menor"),
+  btnFonteMaior: document.getElementById("btn-fonte-maior"),
   leituraFonte: document.getElementById("leitura-fonte"),
   leituraData: document.getElementById("leitura-data"),
+  leituraTempo: document.getElementById("leitura-tempo"),
   leituraTitulo: document.getElementById("leitura-titulo"),
   leituraCorpo: document.getElementById("leitura-corpo"),
   leituraLinkOriginal: document.getElementById("leitura-link-original"),
@@ -120,10 +145,92 @@ function timestampSeguro(iso) {
   return Number.isFinite(ms) ? ms : 0;
 }
 
+function obterChaveDia(ms) {
+  const partes = formatadorChaveDia.formatToParts(new Date(ms));
+  const ano = partes.find((p) => p.type === "year")?.value || "";
+  const mes = partes.find((p) => p.type === "month")?.value || "";
+  const dia = partes.find((p) => p.type === "day")?.value || "";
+  return `${ano}-${mes}-${dia}`;
+}
+
+function obterRotuloDia(iso) {
+  const ms = timestampSeguro(iso);
+  if (!ms) return "";
+  const agora = Date.now();
+  const chaveItem = obterChaveDia(ms);
+  const chaveHoje = obterChaveDia(agora);
+  const chaveOntem = obterChaveDia(agora - 86400000);
+  if (chaveItem === chaveHoje) return "Hoje";
+  if (chaveItem === chaveOntem) return "Ontem";
+  return formatadorDiaExtenso.format(new Date(ms));
+}
+
 function formatarData(iso) {
   const ms = timestampSeguro(iso);
   if (!ms) return "Data indisponível";
   return formatadorDataHora.format(new Date(ms));
+}
+
+function formatarDataHumana(iso) {
+  const ms = timestampSeguro(iso);
+  if (!ms) return "Data indisponível";
+  const agora = Date.now();
+  const diffMin = Math.floor((agora - ms) / 60000);
+  const horaStr = formatadorHora.format(new Date(ms));
+
+  if (diffMin >= 0 && diffMin < 1) return "agora";
+  if (diffMin >= 1 && diffMin < 60) return `há ${diffMin} min`;
+
+  const chaveItem = obterChaveDia(ms);
+  const chaveHoje = obterChaveDia(agora);
+  const chaveOntem = obterChaveDia(agora - 86400000);
+  if (chaveItem === chaveHoje) {
+    const diffHoras = Math.floor(diffMin / 60);
+    return diffHoras > 0 && diffHoras < 4 ? `há ${diffHoras} h · ${horaStr}` : `Hoje, ${horaStr}`;
+  }
+  if (chaveItem === chaveOntem) return `Ontem, ${horaStr}`;
+  return formatadorDataHora.format(new Date(ms));
+}
+
+function estimarTempoLeitura(texto) {
+  const palavras = String(texto || "").trim().split(/\s+/).filter(Boolean).length;
+  const minutos = Math.max(1, Math.round(palavras / 200));
+  return `${minutos} min de leitura`;
+}
+
+function criarIconeSvg(tipo) {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("width", "13");
+  svg.setAttribute("height", "13");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "2");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("class", "micro-icon");
+  svg.setAttribute("aria-hidden", "true");
+
+  const add = (tag, attrs) => {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    svg.append(el);
+  };
+
+  if (tipo === "external") {
+    add("path", { d: "M7 17 17 7" });
+    add("path", { d: "M8 7h9v9" });
+  } else if (tipo === "copy") {
+    add("rect", { x: "9", y: "9", width: "11", height: "11", rx: "2" });
+    add("path", { d: "M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" });
+  } else if (tipo === "check") {
+    add("path", { d: "m5 12 4.5 4.5L19 7" });
+  } else if (tipo === "x") {
+    add("path", { d: "M18 6 6 18" });
+    add("path", { d: "m6 6 12 12" });
+  }
+  return svg;
 }
 
 function formatarDataAtualizacao(iso) {
@@ -150,6 +257,37 @@ function detectarUrlActionsGithub() {
 // ---------------------------------------------------------------------------
 // Persistência local (localStorage)
 // ---------------------------------------------------------------------------
+
+function carregarTamanhoFonte() {
+  try {
+    const bruto = Number.parseInt(localStorage.getItem(STORAGE_FONTE) || "", 10);
+    if (Number.isInteger(bruto) && bruto >= 0 && bruto < TAMANHOS_FONTE_LEITOR.length) {
+      return bruto;
+    }
+  } catch {
+    // Usa tamanho padrão
+  }
+  return 1;
+}
+
+function aplicarTamanhoFonte(idx) {
+  const seguro = Math.max(0, Math.min(TAMANHOS_FONTE_LEITOR.length - 1, idx));
+  state.tamanhoFonteIdx = seguro;
+  if (dom.leituraCorpo) {
+    dom.leituraCorpo.style.setProperty("--reader-font-size", TAMANHOS_FONTE_LEITOR[seguro]);
+  }
+  if (dom.btnFonteMenor) {
+    dom.btnFonteMenor.disabled = seguro === 0;
+  }
+  if (dom.btnFonteMaior) {
+    dom.btnFonteMaior.disabled = seguro === TAMANHOS_FONTE_LEITOR.length - 1;
+  }
+  try {
+    localStorage.setItem(STORAGE_FONTE, String(seguro));
+  } catch {
+    // Mantém apenas em memória se o armazenamento estiver bloqueado
+  }
+}
 
 function carregarGhToken() {
   try {
@@ -879,7 +1017,10 @@ function abrirLeitura(item) {
 
   dom.leituraFonte.textContent = item.fonte;
   dom.leituraData.dateTime = item.publicado_em || "";
-  dom.leituraData.textContent = formatarData(item.publicado_em);
+  dom.leituraData.textContent = formatarDataHumana(item.publicado_em);
+  if (dom.leituraTempo) {
+    dom.leituraTempo.textContent = estimarTempoLeitura(item.texto);
+  }
   dom.leituraTitulo.textContent = item.titulo;
   dom.leituraLinkOriginal.href = urlSegura(item.url);
 
@@ -894,6 +1035,7 @@ function abrirLeitura(item) {
     });
 
   dom.leituraCorpo.replaceChildren(...paragrafos);
+  aplicarTamanhoFonte(state.tamanhoFonteIdx);
 
   dom.viewLista.hidden = true;
   dom.viewLeitura.hidden = false;
@@ -955,6 +1097,7 @@ function renderizarProximoJogo() {
   const data = String(jogo.data || "").trim();
   const hora = String(jogo.hora || "").trim();
   const estadio = String(jogo.estadio || "").trim();
+  const mando = String(jogo.mando || "casa").toLowerCase();
 
   if (!adversario && !competicao && !data) {
     dom.proximoJogo.hidden = true;
@@ -962,9 +1105,13 @@ function renderizarProximoJogo() {
   }
 
   dom.proximoJogo.hidden = false;
-  dom.jogoConfronto.textContent = adversario
-    ? `Botafogo × ${adversario}`
-    : "Botafogo — adversário a definir";
+  if (!adversario) {
+    dom.jogoConfronto.textContent = "Botafogo — adversário a definir";
+  } else if (mando === "fora") {
+    dom.jogoConfronto.textContent = `${adversario} × Botafogo`;
+  } else {
+    dom.jogoConfronto.textContent = `Botafogo × ${adversario}`;
+  }
 
   const detalhes = [];
   if (competicao) detalhes.push(competicao);
@@ -1022,7 +1169,7 @@ function criarItemNoticia(item) {
     mancheteEl.textContent = item.titulo;
   }
 
-  // Metadados enxutos: fonte (+ indicador ↗ quando externa) e data/hora
+  // Metadados enxutos: fonte (+ indicador ↗ quando externa) e horário relativo/absoluto
   const meta = document.createElement("p");
   meta.className = "news-meta";
 
@@ -1043,11 +1190,12 @@ function criarItemNoticia(item) {
 
   const timeEl = document.createElement("time");
   timeEl.dateTime = item.publicado_em || "";
-  timeEl.textContent = formatarData(item.publicado_em);
+  timeEl.title = formatarData(item.publicado_em);
+  timeEl.textContent = formatarDataHumana(item.publicado_em);
 
   meta.append(fonteSpan, sep, timeEl);
 
-  // Ações discretas e acessíveis
+  // Micro-ações discretas com ícones SVG monocromáticos e rótulos acessíveis
   const actionsRow = document.createElement("div");
   actionsRow.className = "news-actions";
 
@@ -1059,12 +1207,18 @@ function criarItemNoticia(item) {
   openOriginal.href = urlSegura(item.url);
   openOriginal.target = "_blank";
   openOriginal.rel = "noopener noreferrer";
-  openOriginal.textContent = "Abrir no navegador";
+  openOriginal.setAttribute("aria-label", `Abrir no navegador: ${item.titulo}`);
+  const openLabel = document.createElement("span");
+  openLabel.textContent = "Abrir";
+  openOriginal.append(criarIconeSvg("external"), openLabel);
 
   const copyBtn = document.createElement("button");
   copyBtn.type = "button";
   copyBtn.className = "micro-action";
-  copyBtn.textContent = "Copiar endereço";
+  copyBtn.setAttribute("aria-label", `Copiar endereço: ${item.titulo}`);
+  const copyLabel = document.createElement("span");
+  copyLabel.textContent = "Copiar";
+  copyBtn.append(criarIconeSvg("copy"), copyLabel);
   copyBtn.addEventListener("click", () => copiarEndereco(item.url));
 
   groupLinks.append(openOriginal, copyBtn);
@@ -1076,14 +1230,18 @@ function criarItemNoticia(item) {
   readBtn.type = "button";
   readBtn.className = "micro-action";
   readBtn.setAttribute("aria-label", `Marcar como lida: ${item.titulo}`);
-  readBtn.textContent = "Lida";
+  const readLabel = document.createElement("span");
+  readLabel.textContent = "Lida";
+  readBtn.append(criarIconeSvg("check"), readLabel);
   readBtn.addEventListener("click", () => ocultarNoticia(item, "lida"));
 
   const discardBtn = document.createElement("button");
   discardBtn.type = "button";
   discardBtn.className = "micro-action";
   discardBtn.setAttribute("aria-label", `Descartar: ${item.titulo}`);
-  discardBtn.textContent = "Descartar";
+  const discardLabel = document.createElement("span");
+  discardLabel.textContent = "Descartar";
+  discardBtn.append(criarIconeSvg("x"), discardLabel);
   discardBtn.addEventListener("click", () => ocultarNoticia(item, "descartada"));
 
   groupStatus.append(readBtn, discardBtn);
@@ -1146,7 +1304,25 @@ function renderizarLista(ativas) {
   }
 
   dom.estadoVazio.hidden = true;
-  dom.listaNoticias.replaceChildren(...visiveis.map(criarItemNoticia));
+
+  // Insere divisores cronológicos discretos (Hoje / Ontem / Data) sem agrupar temas
+  const nos = [];
+  let ultimoDia = "";
+  for (const item of visiveis) {
+    const ms = timestampSeguro(item.publicado_em);
+    const chaveDia = ms ? obterChaveDia(ms) : "";
+    if (chaveDia && chaveDia !== ultimoDia) {
+      ultimoDia = chaveDia;
+      const divider = document.createElement("li");
+      divider.className = "day-divider";
+      divider.setAttribute("aria-hidden", "true");
+      divider.textContent = obterRotuloDia(item.publicado_em);
+      nos.push(divider);
+    }
+    nos.push(criarItemNoticia(item));
+  }
+
+  dom.listaNoticias.replaceChildren(...nos);
 }
 
 function renderizarArquivadas() {
@@ -1219,6 +1395,14 @@ dom.btnAtualizar.addEventListener("click", aoClicarAtualizar);
 dom.btnTentarNovamente.addEventListener("click", aoClicarAtualizar);
 dom.btnRestaurarTodas.addEventListener("click", restaurarTodas);
 
+dom.btnFonteMenor?.addEventListener("click", () => {
+  aplicarTamanhoFonte(state.tamanhoFonteIdx - 1);
+});
+
+dom.btnFonteMaior?.addEventListener("click", () => {
+  aplicarTamanhoFonte(state.tamanhoFonteIdx + 1);
+});
+
 dom.formGhToken?.addEventListener("submit", (event) => {
   event.preventDefault();
   const valor = (dom.inputGhToken?.value || "").trim();
@@ -1280,6 +1464,8 @@ window.addEventListener("storage", (event) => {
   } else if (event.key === STORAGE_GH_TOKEN) {
     state.ghToken = carregarGhToken();
     atualizarUiToken();
+  } else if (event.key === STORAGE_FONTE) {
+    aplicarTamanhoFonte(carregarTamanhoFonte());
   }
 });
 
@@ -1294,5 +1480,6 @@ if ("serviceWorker" in navigator) {
   }
 }
 
+aplicarTamanhoFonte(state.tamanhoFonteIdx);
 atualizarUiToken();
 carregarDados();

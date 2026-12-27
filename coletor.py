@@ -24,7 +24,7 @@ from __future__ import annotations
 import base64
 import calendar
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime
+from datetime import datetime, timedelta
 from difflib import SequenceMatcher
 from email.utils import parsedate_to_datetime
 import hashlib
@@ -41,6 +41,7 @@ from urllib.parse import parse_qsl, quote, urlencode, urlparse, urlunparse
 from zoneinfo import ZoneInfo
 
 import feedparser
+from lxml import html as lxml_html
 import requests
 import trafilatura
 
@@ -83,11 +84,73 @@ PRIORIDADE_FONTES = {
 
 # Limites operacionais
 MAX_ITENS_POR_FONTE = 18
+MAX_IDADE_DIAS = 10
 LIMIAR_SIMILARIDADE = 0.68
+JANELA_DEDUP_HORAS = 48
 MIN_CARACTERES_TEXTO = 350
 TIMEOUT_HTTP = 15
 PAUSA_BATCHEXECUTE_SEGUNDOS = 0.25
 MAX_WORKERS_EXTRACAO = 4
+
+# Palavras genéricas e stopwords ignoradas na comparação híbrida por tokens-chave
+STOPWORDS_DEDUP = {
+    "botafogo",
+    "glorioso",
+    "alvinegro",
+    "clube",
+    "time",
+    "equipe",
+    "elenco",
+    "futebol",
+    "contratacao",
+    "contrata",
+    "contratar",
+    "anuncia",
+    "fecha",
+    "acerta",
+    "negocia",
+    "interesse",
+    "quer",
+    "mira",
+    "busca",
+    "define",
+    "tecnico",
+    "treinador",
+    "jogador",
+    "atacante",
+    "volante",
+    "meia",
+    "zagueiro",
+    "lateral",
+    "goleiro",
+    "para",
+    "com",
+    "por",
+    "dos",
+    "das",
+    "que",
+    "nao",
+    "mais",
+    "sobre",
+    "apos",
+    "pelo",
+    "pela",
+    "pode",
+    "deve",
+    "tem",
+    "vai",
+    "foi",
+    "sera",
+    "como",
+    "veja",
+    "confira",
+    "saiba",
+    "video",
+    "serie",
+    "temporada",
+    "2026",
+    "2027",
+}
 
 # Domínios explicitamente proibidos (bloqueados mesmo se aparecerem em redirecionamentos)
 DOMINIOS_PROIBIDOS = {
@@ -138,10 +201,14 @@ FONTES_CONFIG: dict[str, dict[str, Any]] = {
         "rss_direto": ["https://ge.globo.com/rss/ge/futebol/times/botafogo/"],
         "rss_google": [
             "https://news.google.com/rss/search?"
-            "q=site:ge.globo.com/futebol/times/botafogo+botafogo"
-            "&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+            "q=site:ge.globo.com/futebol/times/botafogo+botafogo+when:7d"
+            "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+            "https://news.google.com/rss/search?"
+            "q=site:ge.globo.com/futebol/times/botafogo+botafogo+when:14d"
+            "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
         ],
         "dedicada": True,
+        "complementar_se_menor_que": 3,
         "paths_excluidos": (),
     },
     "O Globo": {
@@ -149,14 +216,17 @@ FONTES_CONFIG: dict[str, dict[str, Any]] = {
         "rss_direto": [],
         "rss_google": [
             "https://news.google.com/rss/search?"
-            "q=site:oglobo.globo.com/esportes/futebol/botafogo+botafogo"
+            "q=site:oglobo.globo.com/esportes/futebol/botafogo+botafogo+when:7d"
             "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
             "https://news.google.com/rss/search?"
-            "q=site:oglobo.globo.com/esportes+%22Botafogo%22"
+            "q=site:oglobo.globo.com/esportes+%22Botafogo%22+when:7d"
+            "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+            "https://news.google.com/rss/search?"
+            "q=site:oglobo.globo.com/esportes/futebol/botafogo+botafogo+when:14d"
             "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
         ],
         "dedicada": False,
-        "complementar_se_menor_que": 10,
+        "complementar_se_menor_que": 3,
         "paths_excluidos": (),
     },
     "FogãoNET": {
@@ -171,10 +241,14 @@ FONTES_CONFIG: dict[str, dict[str, Any]] = {
         "rss_direto": [],
         "rss_google": [
             "https://news.google.com/rss/search?"
-            "q=site:espn.com.br+botafogo"
-            "&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+            "q=site:espn.com.br+botafogo+when:7d"
+            "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+            "https://news.google.com/rss/search?"
+            "q=site:espn.com.br+botafogo+when:14d"
+            "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
         ],
         "dedicada": False,
+        "complementar_se_menor_que": 3,
         "paths_excluidos": (
             "/futebol/time/elenco",
             "/futebol/time/calendario",
@@ -188,14 +262,17 @@ FONTES_CONFIG: dict[str, dict[str, Any]] = {
         "rss_direto": [],
         "rss_google": [
             "https://news.google.com/rss/search?"
-            "q=site:lance.com.br/botafogo+botafogo"
+            "q=site:lance.com.br/botafogo+botafogo+when:7d"
             "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
             "https://news.google.com/rss/search?"
-            "q=site:lance.com.br+%22Botafogo%22"
+            "q=site:lance.com.br+%22Botafogo%22+when:7d"
+            "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+            "https://news.google.com/rss/search?"
+            "q=site:lance.com.br/botafogo+botafogo+when:14d"
             "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
         ],
         "dedicada": False,
-        "complementar_se_menor_que": 10,
+        "complementar_se_menor_que": 3,
         "paths_excluidos": (
             "/agenda-de-jogos",
         ),
@@ -208,7 +285,7 @@ PADROES_SUFIXO_FONTE = re.compile(
     flags=re.IGNORECASE,
 )
 
-# Expressões comuns de paywall/boilerplate descartadas do texto extraído
+# Expressões comuns de paywall/boilerplate/chamadas descartadas do texto extraído
 PADROES_LINHA_BOILERPLATE = [
     re.compile(r"^\s*assine\s+o\s+globo.*$", re.IGNORECASE),
     re.compile(r"^\s*j[aá]\s+[eé]\s+assinante\??.*$", re.IGNORECASE),
@@ -220,7 +297,26 @@ PADROES_LINHA_BOILERPLATE = [
     re.compile(r"^\s*publicidade\s*$", re.IGNORECASE),
     re.compile(r"^\s*continua\s+depois\s+da\s+publicidade\s*$", re.IGNORECASE),
     re.compile(r"^\s*clique\s+aqui\s+para\s+seguir.*$", re.IGNORECASE),
+    re.compile(r"^\s*(?:➡️|\u27a1\ufe0f?|\u27a1)"),
+    re.compile(r"^\s*siga\s+o\s+(?:lance!?|ge|o\s+globo|fog[aã]onet)\b.*$", re.IGNORECASE),
+    re.compile(r"^\s*receba\s+not[ií]cias\s+do\s+botafogo\b.*$", re.IGNORECASE),
+    re.compile(r"^\s*(?:leia\s+mais|leia\s+tamb[eé]m|veja\s+tamb[eé]m|confira\s+tamb[eé]m|assista)\s*:.*$", re.IGNORECASE),
 ]
+
+# Linhas de byline/metadados removidas quando aparecem no início do corpo
+PADROES_BYLINE_INICIAL = [
+    re.compile(r"^\s*por\s+o\s+globo\b.*$", re.IGNORECASE),
+    re.compile(r"^\s*por\s+ge\b.*$", re.IGNORECASE),
+    re.compile(r"^\s*por\s+reda[cç][aã]o\b.*$", re.IGNORECASE),
+    re.compile(r"^\s*por\s+.+\s+—\s+.*$", re.IGNORECASE),
+    re.compile(r"^\s*atualizado\b.*$", re.IGNORECASE),
+    re.compile(r"^\s*\d{2}/\d{2}/\d{4}\s+\d{2}h\d{2}.*$"),
+    re.compile(r"^\s*compartilhar\s*$", re.IGNORECASE),
+    re.compile(r"^\s*whatsapp\s*$", re.IGNORECASE),
+]
+
+PADRAO_LEGENDA_FOTO_INICIO = re.compile(r"^\s*(?:foto|cr[eé]dito)\s*:", re.IGNORECASE)
+PADRAO_LEGENDA_FOTO_MEIO = re.compile(r"(?:—|–|-)\s*foto\s*:", re.IGNORECASE)
 
 TERMOS_PAYWALL_BLOCO = (
     "exclusivo para assinantes",
@@ -245,6 +341,23 @@ MAPA_ESTADIOS = {
     "estadio nilton santos": "Estádio Nilton Santos",
     "olympic stadium nilton santos": "Estádio Nilton Santos",
     "estadio olimpico nilton santos": "Estádio Nilton Santos",
+}
+
+MAPA_CLUBES = {
+    "sampaio correa rj": "Sampaio Corrêa-RJ",
+    "sao paulo": "São Paulo",
+    "gremio": "Grêmio",
+    "atletico-mg": "Atlético-MG",
+    "atletico mineiro": "Atlético-MG",
+    "atletico-pr": "Athletico-PR",
+    "ceara": "Ceará",
+    "goias": "Goiás",
+    "cuiaba": "Cuiabá",
+    "avai": "Avaí",
+    "marica": "Maricá",
+    "nova iguacu": "Nova Iguaçu",
+    "america-mg": "América-MG",
+    "vitoria": "Vitória",
 }
 
 logging.basicConfig(
@@ -631,11 +744,15 @@ def coletar_fonte(fonte: str) -> list[dict[str, Any]]:
         logger.warning("[%s] Nenhum item bruto encontrado nesta coleta.", fonte)
         return []
 
-    # Ordena dos mais recentes para os mais antigos e remove links brutos repetidos
+    # Ordena dos mais recentes para os mais antigos, descarta antigos (> MAX_IDADE_DIAS) e remove repetidos
+    agora = datetime.now(FUSO_BRASILIA)
+    limite_idade = agora - timedelta(days=MAX_IDADE_DIAS)
     brutos.sort(key=lambda item: item["dt"], reverse=True)
     vistos_brutos: set[str] = set()
     filtrados_pre: list[dict[str, Any]] = []
     for item in brutos:
+        if item["dt"] < limite_idade:
+            continue
         if item["link"] in vistos_brutos:
             continue
         vistos_brutos.add(item["link"])
@@ -677,13 +794,52 @@ def coletar_fonte(fonte: str) -> list[dict[str, Any]]:
 
 
 # ---------------------------------------------------------------------------
-# Deduplicação por similaridade de manchetes com prioridade entre fontes
+# Deduplicação híbrida por similaridade e tokens-chave com prioridade
 # ---------------------------------------------------------------------------
+
+def extrair_tokens_chave(titulo: str) -> set[str]:
+    """Extrai palavras significativas (>= 3 letras) ignorando termos genéricos de futebol."""
+    norm = normalizar_titulo(titulo)
+    return {
+        tok
+        for tok in norm.split()
+        if len(tok) >= 3 and tok not in STOPWORDS_DEDUP
+    }
+
+
+def _sao_duplicatas(
+    norm_a: str,
+    tokens_a: set[str],
+    dt_a: datetime,
+    norm_b: str,
+    tokens_b: set[str],
+    dt_b: datetime,
+) -> bool:
+    """Combina SequenceMatcher com sobreposição de tokens-chave em janela de ±48h."""
+    seq = SequenceMatcher(None, norm_a, norm_b).ratio()
+    if seq >= LIMIAR_SIMILARIDADE:
+        return True
+
+    diff_horas = abs((dt_a - dt_b).total_seconds()) / 3600.0
+    if diff_horas > JANELA_DEDUP_HORAS:
+        return False
+
+    if len(tokens_a) < 2 or len(tokens_b) < 2:
+        return False
+
+    inter = tokens_a & tokens_b
+    if len(inter) < 2:
+        return False
+
+    contencao = len(inter) / min(len(tokens_a), len(tokens_b))
+    jaccard = len(inter) / len(tokens_a | tokens_b)
+    return contencao >= 0.65 and (seq >= 0.45 or jaccard >= 0.50)
+
 
 def deduplicar_noticias(candidatos: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """
-    Mantém apenas uma versão de cada notícia quando o título normalizado tiver
-    similaridade >= 0.68, respeitando: ge > O Globo > ESPN > Lance! > FogãoNET.
+    Mantém apenas uma versão de cada notícia combinando SequenceMatcher >= 0.68
+    e tokens-chave relevantes em ±48h, respeitando: ge > O Globo > ESPN > Lance! > FogãoNET.
     """
     ordenados = sorted(
         candidatos,
@@ -692,7 +848,7 @@ def deduplicar_noticias(candidatos: list[dict[str, Any]]) -> list[dict[str, Any]
 
     aceitas: list[dict[str, Any]] = []
     urls_aceitas: set[str] = set()
-    titulos_norm_aceitos: list[str] = []
+    assinaturas_aceitas: list[tuple[str, set[str], datetime]] = []
 
     for cand in ordenados:
         if cand["url"] in urls_aceitas:
@@ -701,10 +857,11 @@ def deduplicar_noticias(candidatos: list[dict[str, Any]]) -> list[dict[str, Any]
         titulo_norm = normalizar_titulo(cand["titulo"])
         if not titulo_norm:
             continue
+        tokens = extrair_tokens_chave(cand["titulo"])
 
         eh_duplicata = any(
-            SequenceMatcher(None, titulo_norm, existente).ratio() >= LIMIAR_SIMILARIDADE
-            for existente in titulos_norm_aceitos
+            _sao_duplicatas(titulo_norm, tokens, cand["dt"], norm_e, tokens_e, dt_e)
+            for norm_e, tokens_e, dt_e in assinaturas_aceitas
         )
         if eh_duplicata:
             logger.debug("Duplicata descartada [%s]: %s", cand["fonte"], cand["titulo"])
@@ -712,23 +869,129 @@ def deduplicar_noticias(candidatos: list[dict[str, Any]]) -> list[dict[str, Any]
 
         aceitas.append(cand)
         urls_aceitas.add(cand["url"])
-        titulos_norm_aceitos.append(titulo_norm)
+        assinaturas_aceitas.append((titulo_norm, tokens, cand["dt"]))
 
     return aceitas
 
 
 # ---------------------------------------------------------------------------
-# Extração de texto completo com trafilatura
+# Pré-limpeza HTML, data real da página e extração com trafilatura
 # ---------------------------------------------------------------------------
 
-def limpar_texto_extraido(texto: str | None) -> str | None:
-    """Remove boilerplate/paywall óbvio e normaliza quebras de parágrafo."""
+def _parse_iso_seguro(valor: str) -> datetime | None:
+    """Converte strings ISO-8601 comuns de meta/JSON-LD/<time> para America/Sao_Paulo."""
+    if not valor:
+        return None
+    limpo = valor.strip()
+    if len(limpo) < 10:
+        return None
+    try:
+        dt = datetime.fromisoformat(limpo.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=FUSO_BRASILIA)
+        return dt.astimezone(FUSO_BRASILIA)
+    except ValueError:
+        return None
+
+
+def extrair_data_da_pagina(html_bruto: str, dt_rss: datetime) -> datetime:
+    """
+    Refina o horário de publicação usando metadados da própria reportagem
+    (article:published_time, JSON-LD datePublished ou <time datetime>) para
+    corrigir arredondamentos (ex.: 05:00) do Google Notícias.
+    """
+    if not html_bruto:
+        return dt_rss
+
+    agora = datetime.now(FUSO_BRASILIA)
+    candidatos_meta: list[str] = []
+    candidatos_ld: list[str] = []
+    candidatos_time: list[str] = []
+
+    try:
+        tree = lxml_html.fromstring(html_bruto)
+        candidatos_meta.extend(
+            tree.xpath(
+                '//meta[@property="article:published_time" or @name="publish-date" '
+                'or @itemprop="datePublished" or @name="date"]/@content'
+            )
+        )
+        for script_txt in tree.xpath('//script[@type="application/ld+json"]/text()'):
+            try:
+                obj = json.loads(script_txt)
+            except Exception:
+                continue
+            objs = (
+                obj
+                if isinstance(obj, list)
+                else (obj.get("@graph", [obj]) if isinstance(obj, dict) else [])
+            )
+            for item in objs:
+                if not isinstance(item, dict):
+                    continue
+                tipo = str(item.get("@type", ""))
+                if any(k in tipo for k in ("Article", "Reportage", "News")):
+                    dp = item.get("datePublished")
+                    if isinstance(dp, str):
+                        candidatos_ld.append(dp)
+        candidatos_time.extend(tree.xpath("//time/@datetime"))
+    except Exception:
+        return dt_rss
+
+    for grupo in (candidatos_meta, candidatos_ld, candidatos_time):
+        for bruto in grupo:
+            dt = _parse_iso_seguro(bruto)
+            if dt is None:
+                continue
+            if dt > agora + timedelta(minutes=10):
+                continue
+            if abs((dt - dt_rss).total_seconds()) > 7 * 86400:
+                continue
+            return dt
+
+    return dt_rss
+
+
+def limpar_html_antes_extracao(html_bruto: str) -> str:
+    """
+    Remove elementos de navegação, rodapé, legendas <figcaption> e links <a>
+    que envolvem blocos (<p>, <h*>, <div>) — eliminando cards de 'Outras notícias'
+    aninhados em <article> (ex.: Lance!) antes da extração pelo trafilatura.
+    """
+    try:
+        tree = lxml_html.fromstring(html_bruto)
+    except Exception:
+        return html_bruto
+
+    alvos_remover = list(tree.xpath("//aside | //nav | //footer | //figcaption"))
+    alvos_remover.extend(
+        tree.xpath(
+            "//article//a[.//p or .//h1 or .//h2 or .//h3 or .//h4 or .//div] | "
+            "//main//a[.//p or .//h1 or .//h2 or .//h3 or .//h4 or .//div]"
+        )
+    )
+
+    for el in alvos_remover:
+        pai = el.getparent()
+        if pai is not None:
+            pai.remove(el)
+
+    try:
+        return lxml_html.tostring(tree, encoding="unicode")
+    except Exception:
+        return html_bruto
+
+
+def limpar_texto_extraido(texto: str | None, titulo: str = "") -> str | None:
+    """Remove boilerplate, paywall, título repetido, bylines iniciais e legendas de foto."""
     if not texto:
         return None
 
     texto_lower = texto.lower()
     if len(texto.strip()) < 900 and any(frase in texto_lower for frase in TERMOS_PAYWALL_BLOCO):
         return None
+
+    titulo_norm = normalizar_titulo(titulo) if titulo else ""
 
     # O trafilatura separa parágrafos com quebra de linha simples (\n); preservamos cada um com \n\n.
     paragrafos_limpos: list[str] = []
@@ -738,9 +1001,39 @@ def limpar_texto_extraido(texto: str | None) -> str | None:
             continue
         if any(padrao.match(l_strip) for padrao in PADROES_LINHA_BOILERPLATE):
             continue
+        if len(l_strip) < 220 and (
+            PADRAO_LEGENDA_FOTO_INICIO.match(l_strip)
+            or PADRAO_LEGENDA_FOTO_MEIO.search(l_strip)
+        ):
+            continue
         paragrafos_limpos.append(l_strip)
 
-    resultado = "\n\n".join(paragrafos_limpos).strip()
+    # Remove título duplicado e linhas de assinatura/data/compartilhar apenas no topo
+    indice_inicio = 0
+    while indice_inicio < len(paragrafos_limpos) and indice_inicio < 5:
+        atual = paragrafos_limpos[indice_inicio]
+        if (
+            indice_inicio == 0
+            and titulo_norm
+            and SequenceMatcher(None, normalizar_titulo(atual), titulo_norm).ratio() >= 0.85
+        ):
+            indice_inicio += 1
+            continue
+        if any(padrao.match(atual) for padrao in PADROES_BYLINE_INICIAL):
+            indice_inicio += 1
+            continue
+        break
+
+    paragrafos_finais = paragrafos_limpos[indice_inicio:]
+    # Checagem extra caso um título repetido tenha ficado logo após uma linha de byline
+    if (
+        paragrafos_finais
+        and titulo_norm
+        and SequenceMatcher(None, normalizar_titulo(paragrafos_finais[0]), titulo_norm).ratio() >= 0.85
+    ):
+        paragrafos_finais = paragrafos_finais[1:]
+
+    resultado = "\n\n".join(paragrafos_finais).strip()
     if len(resultado) < MIN_CARACTERES_TEXTO:
         return None
     if any(frase in resultado.lower()[:400] for frase in TERMOS_PAYWALL_BLOCO) and len(resultado) < 700:
@@ -750,10 +1043,11 @@ def limpar_texto_extraido(texto: str | None) -> str | None:
 
 
 def extrair_texto_completo(item: dict[str, Any]) -> dict[str, Any]:
-    """Baixa a página com User-Agent iPhone/Safari e extrai o corpo com trafilatura."""
+    """Baixa a página com User-Agent iPhone/Safari, refina a data e extrai texto limpo."""
     sessao = obter_sessao()
     url = item["url"]
     texto_limpo: str | None = None
+    publicado_em = item["publicado_em"]
 
     try:
         resp = sessao.get(url, timeout=TIMEOUT_HTTP, allow_redirects=True)
@@ -763,8 +1057,13 @@ def extrair_texto_completo(item: dict[str, Any]) -> dict[str, Any]:
             if resp.encoding is None or resp.encoding.lower() == "iso-8859-1":
                 resp.encoding = resp.apparent_encoding or "utf-8"
 
+            html_bruto = resp.text
+            dt_refinado = extrair_data_da_pagina(html_bruto, item["dt"])
+            publicado_em = dt_refinado.isoformat()
+
+            html_limpo = limpar_html_antes_extracao(html_bruto)
             extraido = trafilatura.extract(
-                resp.text,
+                html_limpo,
                 url=url,
                 include_comments=False,
                 include_tables=False,
@@ -772,7 +1071,7 @@ def extrair_texto_completo(item: dict[str, Any]) -> dict[str, Any]:
                 favor_precision=True,
                 deduplicate=True,
             )
-            texto_limpo = limpar_texto_extraido(extraido)
+            texto_limpo = limpar_texto_extraido(extraido, titulo=item["titulo"])
     except Exception as exc:
         logger.debug("[%s] Falha ao extrair texto de %s: %s", item["fonte"], url, exc)
 
@@ -782,7 +1081,7 @@ def extrair_texto_completo(item: dict[str, Any]) -> dict[str, Any]:
         "titulo": item["titulo"],
         "fonte": item["fonte"],
         "url": url,
-        "publicado_em": item["publicado_em"],
+        "publicado_em": publicado_em,
         "texto_completo": bool(texto_limpo),
         "texto": texto_limpo if texto_limpo else None,
     }
@@ -800,6 +1099,14 @@ def normalizar_estadio(nome: str) -> str:
     return MAPA_ESTADIOS.get(chave, nome.strip())
 
 
+def normalizar_clube(nome: str) -> str:
+    """Corrige acentuação de nomes de clubes retornados pela ESPN sem diacríticos."""
+    if not nome:
+        return "A definir"
+    chave = remover_acentos(nome).lower().strip()
+    return MAPA_CLUBES.get(chave, nome.strip())
+
+
 def atualizar_proximo_jogo() -> None:
     """
     Atualiza data/proximo_jogo.json usando o endpoint público da ESPN.
@@ -814,6 +1121,7 @@ def atualizar_proximo_jogo() -> None:
         "data": "",
         "hora": "",
         "estadio": "A definir",
+        "mando": "casa",
     }
 
     try:
@@ -835,10 +1143,13 @@ def atualizar_proximo_jogo() -> None:
         competidores = comp.get("competitors") or []
 
         adversario = "A definir"
+        mando = "casa"
         for c in competidores:
-            if str(c.get("id")) != "6086":
-                adversario = str(c.get("team", {}).get("displayName", "A definir")).strip()
-                break
+            if str(c.get("id")) == "6086":
+                if str(c.get("homeAway", "")).lower() == "away":
+                    mando = "fora"
+            else:
+                adversario = normalizar_clube(str(c.get("team", {}).get("displayName", "A definir")))
 
         competicao = str(
             evento.get("league", {}).get("name")
@@ -864,14 +1175,26 @@ def atualizar_proximo_jogo() -> None:
             "data": data_fmt,
             "hora": hora_fmt,
             "estadio": estadio,
+            "mando": mando,
         }
+
+        if PROXIMO_JOGO_PATH.exists():
+            try:
+                anterior = json.loads(PROXIMO_JOGO_PATH.read_text(encoding="utf-8"))
+                if anterior == proximo:
+                    logger.info("[Próximo jogo] Sem alterações (arquivo preservado).")
+                    return
+            except Exception:
+                pass
+
         PROXIMO_JOGO_PATH.write_text(
             json.dumps(proximo, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
+        confronto = f"{adversario} x Botafogo" if mando == "fora" else f"Botafogo x {adversario}"
         logger.info(
-            "[Próximo jogo] Atualizado: Botafogo x %s (%s) - %s %s - %s",
-            adversario,
+            "[Próximo jogo] Atualizado: %s (%s) - %s %s - %s",
+            confronto,
             competicao,
             data_fmt,
             hora_fmt,
@@ -891,7 +1214,7 @@ def atualizar_proximo_jogo() -> None:
 # ---------------------------------------------------------------------------
 
 def executar_coleta() -> dict[str, Any]:
-    """Executa a coleta completa, deduplicação, extração de texto e gravação do JSON."""
+    """Executa a coleta completa, deduplicação, extração limpa e gravação condicional do JSON."""
     inicio = time.monotonic()
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -910,7 +1233,7 @@ def executar_coleta() -> dict[str, Any]:
         len(deduplicados),
     )
 
-    # Extração paralela controlada do texto completo com trafilatura
+    # Extração paralela controlada do texto completo e refinamento da data real
     noticias_finais: list[dict[str, Any]] = []
     if deduplicados:
         with ThreadPoolExecutor(max_workers=MAX_WORKERS_EXTRACAO) as pool:
@@ -921,7 +1244,7 @@ def executar_coleta() -> dict[str, Any]:
                 except Exception as exc:
                     logger.warning("Erro inesperado na extração paralela: %s", exc)
 
-    # Ordenação final estrita: da mais nova para a mais antiga
+    # Ordenação final estrita: da mais nova para a mais antiga (após refinamento de datas)
     noticias_finais.sort(
         key=lambda n: datetime.fromisoformat(n["publicado_em"]),
         reverse=True,
@@ -932,16 +1255,32 @@ def executar_coleta() -> dict[str, Any]:
     for noticia in noticias_finais:
         contagem_fontes[noticia["fonte"]] += 1
 
-    resultado = {
-        "atualizado_em": datetime.now(FUSO_BRASILIA).isoformat(),
-        "contagem_fontes": contagem_fontes,
-        "noticias": noticias_finais,
-    }
+    # Guarda contra commits vazios: não reescreve data/noticias.json se nada mudou no conteúdo
+    sem_alteracoes = False
+    if NOTICIAS_PATH.exists():
+        try:
+            antigo = json.loads(NOTICIAS_PATH.read_text(encoding="utf-8"))
+            if (
+                antigo.get("contagem_fontes") == contagem_fontes
+                and antigo.get("noticias") == noticias_finais
+            ):
+                sem_alteracoes = True
+                resultado = antigo
+        except Exception:
+            pass
 
-    NOTICIAS_PATH.write_text(
-        json.dumps(resultado, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    if not sem_alteracoes:
+        resultado = {
+            "atualizado_em": datetime.now(FUSO_BRASILIA).isoformat(),
+            "contagem_fontes": contagem_fontes,
+            "noticias": noticias_finais,
+        }
+        NOTICIAS_PATH.write_text(
+            json.dumps(resultado, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+    else:
+        logger.info("Nenhuma alteração nas notícias; atualizado_em e arquivo preservados.")
 
     atualizar_proximo_jogo()
 

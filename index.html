@@ -194,11 +194,15 @@
           </button>
 
           <div class="reader-bar-actions">
+            <div class="reader-font-controls" role="group" aria-label="Tamanho do texto">
+              <button type="button" id="btn-fonte-menor" class="font-size-btn" aria-label="Diminuir fonte">A−</button>
+              <button type="button" id="btn-fonte-maior" class="font-size-btn" aria-label="Aumentar fonte">A+</button>
+            </div>
             <a id="leitura-link-original" class="reader-action-link" href="#" target="_blank" rel="noopener noreferrer">
-              <span>Abrir no navegador</span>
+              <span>Abrir</span>
               <span aria-hidden="true">↗</span>
             </a>
-            <button type="button" id="leitura-btn-copiar" class="reader-action-btn">Copiar endereço</button>
+            <button type="button" id="leitura-btn-copiar" class="reader-action-btn">Copiar</button>
           </div>
         </div>
 
@@ -208,6 +212,8 @@
               <span id="leitura-fonte" class="reader-source"></span>
               <span aria-hidden="true">·</span>
               <time id="leitura-data"></time>
+              <span aria-hidden="true">·</span>
+              <span id="leitura-tempo" class="reader-reading-time"></span>
             </p>
             <h2 id="leitura-titulo" class="reader-title" tabindex="-1"></h2>
           </header>

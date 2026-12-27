@@ -3,7 +3,7 @@
  * - Shell da aplicação: stale-while-revalidate para abertura rápida no iPhone.
  */
 
-const CACHE_NAME = "central-botafogo-v2";
+const CACHE_NAME = "central-botafogo-v3";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
