@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+
+  <title>Central do Botafogo</title>
+  <meta name="description" content="Leitor pessoal e cronológico de notícias do Botafogo (RJ), sem anúncios e sem poluição visual.">
+
+  <!-- Tema de barra do navegador -->
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0E0E" media="(prefers-color-scheme: dark)">
+
+  <!-- Configuração PWA para iPhone / Safari -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Botafogo">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Tipografia editorial confortável para modo leitura -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ir para o conteúdo</a>
+
+  <div class="app-shell">
+    <!-- Cabeçalho compacto alvinegro -->
+    <header id="app-header" class="top-bar">
+      <div class="top-bar-inner">
+        <div class="brand">
+          <svg class="brand-star" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <polygon
+              fill="currentColor"
+              points="12,1.8 14.9,8.4 22.1,9.0 16.6,13.7 18.3,20.8 12,17.0 5.7,20.8 7.4,13.7 1.9,9.0 9.1,8.4"
+            />
+          </svg>
+          <div class="brand-text">
+            <h1 class="brand-title">Central do Botafogo</h1>
+            <p id="status-atualizacao" class="meta-updated">Carregando...</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" id="btn-tema" class="icon-btn" aria-label="Alternar tema">
+            <svg class="theme-icon icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+            </svg>
+            <svg class="theme-icon icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <span class="sr-only label-to-dark">Ativar modo escuro</span>
+            <span class="sr-only label-to-light">Ativar modo claro</span>
+          </button>
+
+          <button type="button" id="btn-atualizar" class="refresh-btn">
+            <svg class="refresh-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/>
+              <path d="M21 3v5h-5"/>
+            </svg>
+            <span>Atualizar</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content">
+      <!-- Vista 1: Lista cronológica de notícias -->
+      <div id="view-lista" class="view-lista">
+        <!-- Card discreto com o próximo jogo (data/proximo_jogo.json) -->
+        <section id="proximo-jogo" class="next-match" aria-label="Próximo jogo do Botafogo" hidden>
+          <p class="next-match-label">Próximo jogo</p>
+          <p id="jogo-confronto" class="next-match-teams"></p>
+          <p id="jogo-meta" class="next-match-meta"></p>
+        </section>
+
+        <!-- Filtros exclusivos: Todas + 5 fontes permitidas -->
+        <nav class="source-filters" aria-label="Filtrar notícias por fonte">
+          <button type="button" class="filter-btn" data-fonte="Todas" aria-pressed="true">
+            <span>Todas</span>
+            <span class="filter-count" data-count-for="Todas">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-fonte="ge" aria-pressed="false">
+            <span>ge</span>
+            <span class="filter-count" data-count-for="ge">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-fonte="O Globo" aria-pressed="false">
+            <span>O Globo</span>
+            <span class="filter-count" data-count-for="O Globo">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-fonte="FogãoNET" aria-pressed="false">
+            <span>FogãoNET</span>
+            <span class="filter-count" data-count-for="FogãoNET">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-fonte="ESPN" aria-pressed="false">
+            <span>ESPN</span>
+            <span class="filter-count" data-count-for="ESPN">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-fonte="Lance!" aria-pressed="false">
+            <span>Lance!</span>
+            <span class="filter-count" data-count-for="Lance!">0</span>
+          </button>
+        </nav>
+
+        <!-- Lista cronológica simples -->
+        <section aria-label="Notícias recentes" class="feed-section">
+          <ol id="lista-noticias" class="news-list" aria-live="off"></ol>
+          <div id="estado-vazio" class="empty-state" hidden>
+            <p id="estado-vazio-texto" class="empty-state-title"></p>
+            <p id="estado-vazio-detalhe" class="empty-state-detail"></p>
+            <div class="empty-state-actions">
+              <button type="button" id="btn-tentar-novamente" class="secondary-btn">Tentar atualizar</button>
+              <a id="link-actions-github" class="secondary-link" target="_blank" rel="noopener noreferrer" hidden>Abrir GitHub Actions</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Seção recolhida no rodapé: Lidas / Descartadas -->
+        <footer class="archive-footer">
+          <details id="secao-arquivadas" class="archive-details">
+            <summary class="archive-summary">
+              <span class="archive-summary-label">Lidas / Descartadas</span>
+              <span id="contador-arquivadas" class="archive-count">0</span>
+            </summary>
+            <div class="archive-body">
+              <div class="archive-toolbar" id="archive-toolbar" hidden>
+                <p class="archive-hint">Itens ocultados ficam salvos neste aparelho.</p>
+                <button type="button" id="btn-restaurar-todas" class="text-btn">Restaurar todas</button>
+              </div>
+              <ul id="lista-arquivadas" class="archive-list"></ul>
+              <p id="arquivadas-vazio" class="archive-empty">Nenhuma notícia lida ou descartada.</p>
+            </div>
+          </details>
+        </footer>
+      </div>
+
+      <!-- Vista 2: Leitura interna limpa (para notícias com texto_completo === true) -->
+      <section id="view-leitura" class="view-leitura" aria-label="Modo leitura" hidden>
+        <div class="reader-bar">
+          <button type="button" id="btn-voltar" class="reader-back-btn">
+            <span aria-hidden="true">←</span>
+            <span>Voltar para a lista</span>
+          </button>
+
+          <div class="reader-bar-actions">
+            <a id="leitura-link-original" class="reader-action-link" href="#" target="_blank" rel="noopener noreferrer">
+              <span>Abrir no navegador</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <button type="button" id="leitura-btn-copiar" class="reader-action-btn">Copiar endereço</button>
+          </div>
+        </div>
+
+        <article class="reader-article">
+          <header class="reader-header">
+            <p class="reader-meta">
+              <span id="leitura-fonte" class="reader-source"></span>
+              <span aria-hidden="true">·</span>
+              <time id="leitura-data"></time>
+            </p>
+            <h2 id="leitura-titulo" class="reader-title" tabindex="-1"></h2>
+          </header>
+
+          <div id="leitura-corpo" class="reader-body"></div>
+
+          <footer class="reader-footer">
+            <div class="reader-footer-actions">
+              <button type="button" id="leitura-btn-lida" class="secondary-btn">Marcar como lida</button>
+              <button type="button" id="leitura-btn-descartar" class="secondary-btn">Descartar</button>
+            </div>
+            <button type="button" id="btn-voltar-rodape" class="reader-back-bottom">
+              <span aria-hidden="true">←</span>
+              <span>Voltar para a lista</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Região persistente de notificações (Toast via Popover manual) -->
+  <div id="toast-region" class="toast-region" role="region" aria-label="Notificações"></div>
+
+  <!-- Fallback acessível para leitores de tela sem ariaNotify() -->
+  <p class="sr-only">Avisos da aplicação</p>
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
