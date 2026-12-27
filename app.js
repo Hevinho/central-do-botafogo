@@ -7,10 +7,14 @@
 
 const FONTES_PERMITIDAS = ["ge", "O Globo", "FogãoNET", "ESPN", "Lance!"];
 const STORAGE_OCULTAS = "central_botafogo_ocultas_v1";
+const STORAGE_GH_TOKEN = "central_botafogo_gh_token_v1";
 const STORAGE_TEMA = "color-scheme";
+const WORKFLOW_FILE = "atualizar.yml";
 const LIMITE_OCULTAS = 500;
 const TEMPO_TOAST_MS = 6000;
 const TEMPO_REQUISICAO_MS = 12000;
+const POLL_INTERVAL_MS = 5000;
+const POLL_MAX_TENTATIVAS = 30;
 
 const SUPORTA_POPOVER = Object.hasOwn(HTMLElement.prototype, "popover");
 
@@ -41,10 +45,12 @@ const state = {
   proximoJogo: null,
   filtroAtivo: "Todas",
   ocultas: carregarOcultas(),
+  ghToken: carregarGhToken(),
   savedScrollY: 0,
   lastFocusedId: null,
   leituraAtual: null,
   carregando: false,
+  coletandoGithub: false,
   jaCarregouUmaVez: false,
   toastAtivo: null,
   toastTimer: null,
@@ -73,6 +79,10 @@ const dom = {
   btnRestaurarTodas: document.getElementById("btn-restaurar-todas"),
   listaArquivadas: document.getElementById("lista-arquivadas"),
   arquivadasVazio: document.getElementById("arquivadas-vazio"),
+  statusTokenGh: document.getElementById("status-token-gh"),
+  formGhToken: document.getElementById("form-gh-token"),
+  inputGhToken: document.getElementById("input-gh-token"),
+  btnRemoverToken: document.getElementById("btn-remover-token"),
   viewLeitura: document.getElementById("view-leitura"),
   btnVoltar: document.getElementById("btn-voltar"),
   btnVoltarRodape: document.getElementById("btn-voltar-rodape"),
@@ -122,18 +132,56 @@ function formatarDataAtualizacao(iso) {
   return `Atualizado em ${formatadorAtualizacao.format(new Date(ms))}`;
 }
 
-function detectarUrlActionsGithub() {
+function detectarRepoGithub() {
   const { hostname, pathname } = window.location;
   if (!hostname.endsWith(".github.io")) return null;
-  const usuario = hostname.replace(/\.github\.io$/, "");
-  const primeiroSegmento = pathname.split("/").filter(Boolean)[0];
-  if (!usuario || !primeiroSegmento) return null;
-  return `https://github.com/${encodeURIComponent(usuario)}/${encodeURIComponent(primeiroSegmento)}/actions`;
+  const owner = hostname.replace(/\.github\.io$/, "");
+  const repo = pathname.split("/").filter(Boolean)[0];
+  if (!owner || !repo) return null;
+  return { owner, repo };
+}
+
+function detectarUrlActionsGithub() {
+  const info = detectarRepoGithub();
+  if (!info) return null;
+  return `https://github.com/${encodeURIComponent(info.owner)}/${encodeURIComponent(info.repo)}/actions`;
 }
 
 // ---------------------------------------------------------------------------
 // Persistência local (localStorage)
 // ---------------------------------------------------------------------------
+
+function carregarGhToken() {
+  try {
+    return (localStorage.getItem(STORAGE_GH_TOKEN) || "").trim();
+  } catch {
+    return "";
+  }
+}
+
+function salvarGhToken(token) {
+  state.ghToken = token.trim();
+  try {
+    if (state.ghToken) {
+      localStorage.setItem(STORAGE_GH_TOKEN, state.ghToken);
+    } else {
+      localStorage.removeItem(STORAGE_GH_TOKEN);
+    }
+  } catch {
+    // Mantém em memória caso o armazenamento local esteja bloqueado
+  }
+  atualizarUiToken();
+}
+
+function atualizarUiToken() {
+  const ativo = Boolean(state.ghToken);
+  if (dom.statusTokenGh) {
+    dom.statusTokenGh.textContent = ativo ? "Ativa" : "Opcional";
+  }
+  if (dom.btnRemoverToken) {
+    dom.btnRemoverToken.hidden = !ativo;
+  }
+}
 
 function carregarOcultas() {
   try {
@@ -385,7 +433,46 @@ async function copiarEndereco(url) {
 // Carregamento de dados (data/noticias.json e data/proximo_jogo.json)
 // ---------------------------------------------------------------------------
 
-async function fetchJsonSemCache(caminho) {
+async function fetchJsonSemCache(caminho, { commitSha = null } = {}) {
+  const caminhoLimpo = caminho.replace(/^\.\//, "");
+  const repoInfo = detectarRepoGithub();
+
+  if (repoInfo) {
+    const { owner, repo } = repoInfo;
+    if (commitSha) {
+      const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(commitSha)}/${caminhoLimpo}`;
+      try {
+        const resp = await fetch(rawUrl, {
+          cache: "no-store",
+          signal: AbortSignal.timeout(TEMPO_REQUISICAO_MS),
+        });
+        if (resp.ok) return resp.json();
+      } catch {
+        // Fallback para API ou arquivo local do Pages
+      }
+    }
+
+    const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${caminhoLimpo}?ref=main`;
+    const headers = {
+      Accept: "application/vnd.github.raw+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+    };
+    if (state.ghToken) {
+      headers.Authorization = `Bearer ${state.ghToken}`;
+    }
+
+    try {
+      const resp = await fetch(apiUrl, {
+        headers,
+        cache: "no-store",
+        signal: AbortSignal.timeout(TEMPO_REQUISICAO_MS),
+      });
+      if (resp.ok) return resp.json();
+    } catch {
+      // Fallback silencioso para o arquivo publicado no GitHub Pages
+    }
+  }
+
   const separador = caminho.includes("?") ? "&" : "?";
   const resp = await fetch(`${caminho}${separador}t=${Date.now()}`, {
     cache: "no-store",
@@ -397,19 +484,21 @@ async function fetchJsonSemCache(caminho) {
   return resp.json();
 }
 
-async function carregarDados({ manual = false, tentativa = 1 } = {}) {
-  if (state.carregando && manual) return;
+async function carregarDados({ manual = false, tentativa = 1, commitSha = null, silencioso = false } = {}) {
+  if (state.carregando && manual) return { noticiasOk: false, novas: 0 };
 
   state.carregando = true;
-  dom.btnAtualizar.disabled = true;
-  dom.btnAtualizar.dataset.loading = "true";
+  if (!state.coletandoGithub) {
+    dom.btnAtualizar.disabled = true;
+    dom.btnAtualizar.dataset.loading = "true";
+  }
 
   const idsAnteriores = new Set(state.noticias.map((n) => n.id));
   let noticiasOk = false;
 
   const [resNoticias, resJogo] = await Promise.allSettled([
-    fetchJsonSemCache("./data/noticias.json"),
-    fetchJsonSemCache("./data/proximo_jogo.json"),
+    fetchJsonSemCache("./data/noticias.json", { commitSha }),
+    fetchJsonSemCache("./data/proximo_jogo.json", { commitSha }),
   ]);
 
   if (resNoticias.status === "fulfilled" && resNoticias.value && typeof resNoticias.value === "object") {
@@ -437,31 +526,174 @@ async function carregarDados({ manual = false, tentativa = 1 } = {}) {
   }
 
   state.carregando = false;
-  dom.btnAtualizar.disabled = false;
-  delete dom.btnAtualizar.dataset.loading;
+  if (!state.coletandoGithub) {
+    dom.btnAtualizar.disabled = false;
+    delete dom.btnAtualizar.dataset.loading;
+  }
 
   // Se abrir com lista vazia pela primeira vez, faz uma segunda tentativa limpa
-  if (!manual && tentativa === 1 && noticiasOk && state.noticias.length === 0 && !state.jaCarregouUmaVez) {
+  if (!manual && !silencioso && tentativa === 1 && noticiasOk && state.noticias.length === 0 && !state.jaCarregouUmaVez) {
     state.jaCarregouUmaVez = true;
     renderizarTudo();
-    await carregarDados({ manual: false, tentativa: 2 });
-    return;
+    return carregarDados({ manual: false, tentativa: 2 });
   }
 
   state.jaCarregouUmaVez = true;
   renderizarTudo();
 
-  if (manual) {
+  const novas = state.noticias.filter((n) => !idsAnteriores.has(n.id)).length;
+  if (manual && !silencioso) {
     if (!noticiasOk) {
       mostrarToast("Não foi possível atualizar agora");
-      return;
-    }
-    const novas = state.noticias.filter((n) => !idsAnteriores.has(n.id)).length;
-    if (idsAnteriores.size > 0 && novas > 0) {
+    } else if (idsAnteriores.size > 0 && novas > 0) {
       mostrarToast(novas === 1 ? "1 nova notícia carregada" : `${novas} novas notícias carregadas`);
     } else {
       mostrarToast("Lista atualizada");
     }
+  }
+
+  return { noticiasOk, novas };
+}
+
+function esperar(ms) {
+  return new Promise((resolve) => window.setTimeout(resolve, ms));
+}
+
+async function dispararColetaGithub() {
+  const repoInfo = detectarRepoGithub();
+  if (!repoInfo || !state.ghToken) {
+    await carregarDados({ manual: true });
+    return;
+  }
+  if (state.coletandoGithub) return;
+
+  const { owner, repo } = repoInfo;
+  const idsAntes = new Set(state.noticias.map((n) => n.id));
+  const headersApi = {
+    Accept: "application/vnd.github+json",
+    Authorization: `Bearer ${state.ghToken}`,
+    "X-GitHub-Api-Version": "2022-11-28",
+    "Content-Type": "application/json",
+  };
+  const baseRepo = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+
+  state.coletandoGithub = true;
+  dom.btnAtualizar.disabled = true;
+  dom.btnAtualizar.dataset.loading = "true";
+
+  try {
+    // 1. Garante que já exibimos o que houver de mais novo antes do disparo
+    await carregarDados({ manual: false, silencioso: true });
+    dom.statusAtualizacao.textContent = "Coletando no GitHub...";
+
+    const inicioMs = Date.now() - 15000;
+    const respDispatch = await fetch(
+      `${baseRepo}/actions/workflows/${WORKFLOW_FILE}/dispatches`,
+      {
+        method: "POST",
+        headers: headersApi,
+        body: JSON.stringify({ ref: "main" }),
+        signal: AbortSignal.timeout(TEMPO_REQUISICAO_MS),
+      },
+    );
+
+    if (respDispatch.status === 401 || respDispatch.status === 403 || respDispatch.status === 404) {
+      mostrarToast("Token sem permissão. Confira Actions: Read and write em Coleta pelo GitHub.");
+      return;
+    }
+    if (!respDispatch.ok) {
+      mostrarToast(`Não foi possível iniciar a coleta (HTTP ${respDispatch.status})`);
+      return;
+    }
+
+    mostrarToast("Coleta iniciada no GitHub (~40s)");
+
+    // 2. Acompanha a execução recém-disparada até concluir
+    let concluida = null;
+    for (let i = 0; i < POLL_MAX_TENTATIVAS; i += 1) {
+      await esperar(POLL_INTERVAL_MS);
+      dom.statusAtualizacao.textContent = "Coletando no GitHub...";
+
+      try {
+        const respRuns = await fetch(
+          `${baseRepo}/actions/workflows/${WORKFLOW_FILE}/runs?event=workflow_dispatch&per_page=3`,
+          {
+            headers: {
+              Accept: "application/vnd.github+json",
+              Authorization: `Bearer ${state.ghToken}`,
+              "X-GitHub-Api-Version": "2022-11-28",
+            },
+            cache: "no-store",
+            signal: AbortSignal.timeout(TEMPO_REQUISICAO_MS),
+          },
+        );
+        if (!respRuns.ok) continue;
+
+        const dataRuns = await respRuns.json();
+        const runs = Array.isArray(dataRuns.workflow_runs) ? dataRuns.workflow_runs : [];
+        const recente = runs.find((run) => Date.parse(run.created_at || "") >= inicioMs);
+        if (recente && recente.status === "completed") {
+          concluida = recente;
+          break;
+        }
+      } catch {
+        // Ignora falha transitória de rede durante o polling
+      }
+    }
+
+    if (!concluida) {
+      await carregarDados({ manual: false, silencioso: true });
+      mostrarToast("Coleta ainda em andamento. Toque em Atualizar em instantes.");
+      return;
+    }
+
+    if (concluida.conclusion !== "success") {
+      mostrarToast("A coleta no GitHub falhou. Verifique a aba Actions.");
+      return;
+    }
+
+    // 3. Busca o SHA mais recente da branch main para evitar qualquer cache de CDN
+    let commitSha = null;
+    try {
+      const respCommit = await fetch(`${baseRepo}/commits/main`, {
+        headers: {
+          Accept: "application/vnd.github+json",
+          Authorization: `Bearer ${state.ghToken}`,
+          "X-GitHub-Api-Version": "2022-11-28",
+        },
+        cache: "no-store",
+        signal: AbortSignal.timeout(TEMPO_REQUISICAO_MS),
+      });
+      if (respCommit.ok) {
+        const commitData = await respCommit.json();
+        if (typeof commitData.sha === "string") commitSha = commitData.sha;
+      }
+    } catch {
+      // Sem SHA, carregarDados cai automaticamente na API raw/fallback
+    }
+
+    await carregarDados({ manual: false, commitSha, silencioso: true });
+    const novasTotal = state.noticias.filter((n) => !idsAntes.has(n.id)).length;
+    if (idsAntes.size > 0 && novasTotal > 0) {
+      mostrarToast(novasTotal === 1 ? "Coleta concluída — 1 nova notícia" : `Coleta concluída — ${novasTotal} novas notícias`);
+    } else {
+      mostrarToast("Coleta concluída — tudo em dia");
+    }
+  } catch {
+    mostrarToast("Não foi possível disparar a coleta no GitHub");
+  } finally {
+    state.coletandoGithub = false;
+    dom.btnAtualizar.disabled = false;
+    delete dom.btnAtualizar.dataset.loading;
+    dom.statusAtualizacao.textContent = formatarDataAtualizacao(state.atualizadoEm);
+  }
+}
+
+function aoClicarAtualizar() {
+  if (detectarRepoGithub() && state.ghToken) {
+    dispararColetaGithub();
+  } else {
+    carregarDados({ manual: true });
   }
 }
 
@@ -967,7 +1199,9 @@ function renderizarArquivadas() {
 }
 
 function renderizarTudo() {
-  dom.statusAtualizacao.textContent = formatarDataAtualizacao(state.atualizadoEm);
+  dom.statusAtualizacao.textContent = state.coletandoGithub
+    ? "Coletando no GitHub..."
+    : formatarDataAtualizacao(state.atualizadoEm);
   renderizarProximoJogo();
 
   const ativas = state.noticias.filter((item) => !Object.hasOwn(state.ocultas, item.id));
@@ -981,9 +1215,27 @@ function renderizarTudo() {
 // ---------------------------------------------------------------------------
 
 dom.btnTema.addEventListener("click", alternarTema);
-dom.btnAtualizar.addEventListener("click", () => carregarDados({ manual: true }));
-dom.btnTentarNovamente.addEventListener("click", () => carregarDados({ manual: true }));
+dom.btnAtualizar.addEventListener("click", aoClicarAtualizar);
+dom.btnTentarNovamente.addEventListener("click", aoClicarAtualizar);
 dom.btnRestaurarTodas.addEventListener("click", restaurarTodas);
+
+dom.formGhToken?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const valor = (dom.inputGhToken?.value || "").trim();
+  if (!valor) {
+    mostrarToast("Cole um token válido do GitHub");
+    return;
+  }
+  salvarGhToken(valor);
+  if (dom.inputGhToken) dom.inputGhToken.value = "";
+  mostrarToast("Token salvo neste aparelho");
+});
+
+dom.btnRemoverToken?.addEventListener("click", () => {
+  salvarGhToken("");
+  if (dom.inputGhToken) dom.inputGhToken.value = "";
+  mostrarToast("Token removido deste aparelho");
+});
 
 for (const btn of dom.filterButtons) {
   btn.addEventListener("click", () => {
@@ -1025,6 +1277,9 @@ window.addEventListener("storage", (event) => {
   } else if (event.key === STORAGE_OCULTAS) {
     state.ocultas = carregarOcultas();
     renderizarTudo();
+  } else if (event.key === STORAGE_GH_TOKEN) {
+    state.ghToken = carregarGhToken();
+    atualizarUiToken();
   }
 });
 
@@ -1039,4 +1294,5 @@ if ("serviceWorker" in navigator) {
   }
 }
 
+atualizarUiToken();
 carregarDados();
