@@ -1,13 +1,58 @@
 {
-  "atualizado_em": "2026-12-27T16:53:24.255830-03:00",
+  "atualizado_em": "2026-12-27T20:21:00.443983-03:00",
   "contagem_fontes": {
     "ge": 16,
     "O Globo": 7,
     "FogãoNET": 16,
     "ESPN": 9,
-    "Lance!": 13
+    "Lance!": 12
   },
   "noticias": [
+    {
+      "id": "adf2a62a9f572878",
+      "titulo": "Alvo do Botafogo, Lucas Blondel tem proposta do Argentinos Juniors",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/alvo-botafogo-lucas-blondel-proposta-argentinos-juniors/",
+      "publicado_em": "2026-12-27T20:00:14-03:00",
+      "texto_completo": true,
+      "texto": "Especulado no Botafogo para reforçar a lateral direita em 2027, Lucas Blondel foi alvo de uma proposta do Argentinos Juniors. É o que informa neste domingo (27/12) o jornalista argentino Germán García Grova.\n\nO Argentinos Juniors enviou ao Boca Juniors uma oferta de empréstimo de um ano com opção de compra e estaria à frente de outros dois clubes do país na briga pelo atleta.\n\nNa véspera do Natal, o “GE” publicou que o Botafogo fez sondagem e já tinha sinal verde pela contratação do lateral de 30 anos. O modelo da proposta alvinegra também seria por empréstimo com opção de compra.\n\nBlondel atuou na última temporada pelo Huracán, por empréstimo, com três gols e uma assistência em 29 jogos. O argentino, que atua pela seleção da Suíça, é tido como negociável pelo Boca."
+    },
+    {
+      "id": "afde0a5e8610d5a6",
+      "titulo": "Fluminense ainda tem mais de R$ 30 milhões a pagar ao Botafogo por Savarino, diz canal",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/fluminense-ainda-tem-mais-r-30-milhoes-pagar-botafogo-savarino-diz-canal/",
+      "publicado_em": "2026-12-27T19:24:00-03:00",
+      "texto_completo": true,
+      "texto": "Vendido no início de 2026, Savarino ainda vai gerar dinheiro ao Botafogo. Segundo informação do “Canal do Anderson Motta”, o Fluminense tem uma dívida vencida de R$ 8 milhões com o clube alvinegro e, além disso, ainda tem mais € 3,7 milhões (cerca de R$ 22,4 milhões) a pagar.\n\nEste valor restante não está vencido, por ser um parcelamento a ser pago em periodicidade prevista entre os clubes.\n\nPor conta da dívida de R$ 8 milhões, há a possibilidade de ida de jogadores do Fluminense para o Botafogo. Samuel Lima, Otávio e Lima foram oferecidos, mas não fecharam. O Glorioso tem interesse em Joaquín Lavega."
+    },
+    {
+      "id": "5ecdf480390bb6cc",
+      "titulo": "River Plate intensifica conversas com Botafogo por Álvaro Montoro",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/river-plate-intensifica-conversas-botafogo-alvaro-montoro/",
+      "publicado_em": "2026-12-27T18:55:57-03:00",
+      "texto_completo": true,
+      "texto": "O River Plate intensificou as conversas com o Botafogo pela contratação do meia Álvaro Montoro, informou o jornalista Sebastián Srur no X (ex-Twitter) neste domingo (27/12).\n\nO clube argentino tem a intenção de adquirir parte dos direitos econômicos da joia que, segundo o jornalista, já manifestou a vontade de defender o River Plate.\n\nAlém do River Plate, Montoro tem atraído o interesse de outros clubes, entre eles Fenerbahçe, Milan, Napoli, Betis, Sporting Lisboa, Ajax, PSV, Red Bull Salzburg, Boca Juniors, Vélez Sarsfield e Palmeiras."
+    },
+    {
+      "id": "511df615efa71f0a",
+      "titulo": "Goleiro do Botafogo, Warleson entra na mira de clube da Bélgica",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/goleiro-botafogo-warleson-entra-mira-clube-belgica/",
+      "publicado_em": "2026-12-27T18:49:00-03:00",
+      "texto_completo": true,
+      "texto": "Atual reserva de Gabriel Batista no Botafogo, o goleiro Warleson entrou na mira do Kortrijk (BEL), segundo publicou neste domingo (27/12) o jornal belga “Het Laatste Nieuws”.\n\nA reportagem afirma que o goleiro alvinegro está sendo considerado pela diretoria do Kortrijk, que pode fazer uma proposta em breve. O clube é o lanterninha da Liga Pro da Bélgica.\n\nWarleson tem longa experiência no país, já que, antes de acertar com o Botafogo, atuou por quase seis temporadas no Cercle Brugge. O goleiro fez somente seis jogos pelo Glorioso até aqui."
+    },
+    {
+      "id": "72fe401dfffb1983",
+      "titulo": "VÍDEO: Botafogo tem segundo dia de treino na pré-temporada para 2027",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/video-botafogo-tem-segundo-dia-de-treino-na-pre-temporada-para-2027/",
+      "publicado_em": "2026-12-27T17:32:00-03:00",
+      "texto_completo": false,
+      "texto": null
+    },
     {
       "id": "c61783f88fe102c9",
       "titulo": "‘Fonte muito forte’ do Botafogo nega haver negociação com Pitta, do Red Bull Bragantino, diz canal",
@@ -24,7 +69,7 @@
       "url": "https://www.fogaonet.com/noticias-do-botafogo/emprestado-pelo-botafogo-leo-linck-leva-frangaco-em-goleada-sofrida-pelo-estrela-da-amadora-no-campeonato-portugues/",
       "publicado_em": "2026-12-27T15:49:39-03:00",
       "texto_completo": true,
-      "texto": "Lembra do Léo Linck? Emprestado pelo Botafogo até junho de 2027, o goleiro levou um frango absurdo na derrota do Estrela Amadora por 4 a 0 para o Santa Clara, pelo Campeonato Português.\n\nO frango foi aquele clássico, com a bola passando entre as pernas do goleiro e entrando lentamente no gol.\n\nLéo Linck tem 17 jogos pelo Estrela da Amadora e 31 gols sofridos. Ele foi emprestado no meio de 2026 pelo Botafogo, no qual teve primeiro semestre ruim, marcado por falhas."
+      "texto": "Lembra do Léo Linck? Emprestado pelo Botafogo até junho de 2027, o goleiro levou um frango absurdo na derrota do Estrela da Amadora por 4 a 0 para o Santa Clara, pelo Campeonato Português.\n\nO frango foi aquele clássico, com a bola passando entre as pernas do goleiro e entrando lentamente no gol.\n\nLéo Linck tem 17 jogos pelo Estrela da Amadora e 31 gols sofridos. Ele foi emprestado no meio de 2026 pelo Botafogo, no qual teve primeiro semestre ruim, marcado por falhas."
     },
     {
       "id": "36265e51af37660e",
@@ -64,7 +109,7 @@
     },
     {
       "id": "fe027762b7f10593",
-      "titulo": "De artilheiro a falhas bizarras: veja quem foi destaque positivo e negativo do Botafogo em 2026",
+      "titulo": "Veja quem foi destaque positivo e negativo do Botafogo em 2026",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/27/de-artilheiro-a-falhas-bizarras-veja-quem-foi-destaque-positivo-e-negativo-do-botafogo-em-2026.ghtml",
       "publicado_em": "2026-12-27T13:00:00.596000-03:00",
@@ -160,51 +205,6 @@
       "publicado_em": "2026-12-26T21:43:55-03:00",
       "texto_completo": true,
       "texto": "O Botafogo vai passar por uma profunda reformulação após o rebaixamento para a Série B do Brasileirão. As mudanças acontecerão dentro e fora das quatro linhas.\n\nAs principais trocas até aqui aconteceram fora de campo. Para o lugar de Tite, demitido após o rebaixamento no Brasileirão, a diretoria contratou Paulo Pezzolano, ex-Cruzeiro e Internacional.\n\nJá Rodrigo Caetano é quem deve ser o escolhido para conduzir a reformulação no departamento de futebol. O dirigente está no mercado depois de deixar a Seleção Brasileira.\n\nDentro de campo, as mudanças também serão muitas. A SAF do Botafogo, inclusive, pediu a autorização para negociar 23 jogadores. O volante Danilo Santos, com sondagens de Palmeiras e Santos, é o principal nome da lista, que tem também Montoro, Vitinho e Arthur Cabral.\n\nQuem chega:\n\nPAULO PEZZOLANO (treinador): ex-Cruzeiro e Internacional foi anunciado como novo treinador do Botafogo na última quarta-feira (23)\n\nMATEO PERALTA (meio-campista): jovem promessa do Danubio, do Uruguai, já assinou pré-contrato\n\nJAIR (meio-campista): volante não chegou a acordo de renovação com o Vasco e chega sem custos ao Botafogo, com contrato de dois anos\n\nQuem pode chegar:\n\nRODRIGO CAETANO (CEO): ex-dirigente da Seleção Brasileira tem conversas adiantadas para conduzir uma reformulação no departamento de futebol visando a disputa da Série B do Brasileirão\n\nADEMIR (atacante): jogador não está nos planos do Bahia para 2027 e tem negociação encaminhada para reforçar o time na Série B\n\nQuem sai:\n\nEDENILSON (volante)\n\nTITE (treinador): foi demitido depois da última rodada do Campeonato Brasileiro, quando o Botafogo perdeu para o Santos e teve o rebaixamento decretado para a Série B\n\nQuem pode sair:\n\nDANILO SANTOS (volante): com aval de Abel Ferreira, o jogador é um dos principais alvos do Palmeiras para a próxima temporada, mas Besiktas e Dinamo Moscou também estão interessados\n\nMONTORO (meia)\n\nVITINHO (lateral-direito)\n\nARTHUR CABRAL (atacante)"
-    },
-    {
-      "id": "e15c832fe5063722",
-      "titulo": "Ziyech recebe sondagens da Rússia e do Oriente Médio para deixar o Botafogo",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/ziyech-recebe-sondagens-russia-oriente-medio-deixar-botafogo/",
-      "publicado_em": "2026-12-26T19:01:00-03:00",
-      "texto_completo": true,
-      "texto": "Hakim Ziyech segue com futuro indefinido no Botafogo e recebeu sondagens recentes da Rússia e do Oriente Médio, segundo publicou neste sábado (26/12) o portal emiradense “Erem News“.\n\nPor enquanto, ainda não houve propostas para 2027, apenas consultas sobre as condições para uma eventual negociação. Ziyech também chegou a ser oferecido recentemente ao ML Vitebsk, atual bicampeão de Belarus.\n\nZiyech tem contrato com o Botafogo até 2028, mas sua permanência para a Série B é incerta, a ponto de seu empresário já ter dito em entrevistas que o meia considera outras opções para a sequência da carreira.\n\nO experiente jogador de 33 anos fez apenas nove jogos com a camisa alvinegra (cinco deles como titular) e não marcou gol ou deu assistência."
-    },
-    {
-      "id": "a6497a9878bd0d36",
-      "titulo": "Boavista recusa proposta do Vila Nova e põe preço para vender Crystopher, alvo do Botafogo",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/boavista-recusa-proposta-vila-nova-poe-preco-vender-crystopher-botafogo/",
-      "publicado_em": "2026-12-26T18:37:00-03:00",
-      "texto_completo": true,
-      "texto": "O Boavista recusou uma proposta de R$ 1,2 milhão (€ 200 mil) do Vila Nova pelo meia Crystopher, que se destacou na última Série B pelo clube goiano e está na mira do Botafogo para 2027, segundo o repórter Daniel Leal, do “GE”.\n\nO Vila Nova, que vai disputar a Série A, ofereceu R$ 1 milhão à vista e R$ 200 mil a serem pagos depois. O clube de Saquarema não aceita negociar o jogador por menos de R$ 3 milhões (€ 500 mil).\n\nDe acordo com Daniel Leal, o Botafogo deve “surgir forte” na busca pelo jogador de 28 anos. O Sport chegou a fazer contato com Boavista, mas recuou após saber da pedida do clube da Região dos Lagos.\n\nCrystopher fez nove gols e deu nove assistências em 51 jogos pelo CRB na temporada 2026. O meia se profissionalizou no São José-RS e tem passagens por Criciúma, Paysandu e União Leiria, de Portugal."
-    },
-    {
-      "id": "ce421b26ec21c48a",
-      "titulo": "Executivo de futebol vê Botafogo em melhor condição que Corinthians e outros clubes: ‘Tem perspectivas de se estabilizar rapidamente’",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/executivo-futebol-ve-botafogo-melhor-condicao-corinthians-outros-clubes-perspectivas-se-estabilizar/",
-      "publicado_em": "2026-12-26T18:12:00-03:00",
-      "texto_completo": true,
-      "texto": "O Botafogo caiu para a Série B do Campeonato Brasileiro e está em recuperação judicial. Ainda assim, tem um horizonte melhor que muitos outros clubes. É o que pensa Carlos Amodeo, que trabalhou em Coritiba, Grêmio e Vasco e hoje é CEO da Trofense SAD, em Portugal.\n\n– Eu acho que o Botafogo, entre esses clubes que estão com o maior grau de dificuldade financeira que a gente falou, seja ele o Internacional, o Corinthians, eu acho que ele é o que está, neste momento, na situação mais instável, mas com as melhores perspectivas de se estabilizar rapidamente. Por quê? Porque ele já tem o investidor. Então, ele está com um processo de recuperação judicial em curso, deve ser marcado para os próximos três ou quatro meses, acredito, a Assembleia Geral de Credores. Tendo aprovação, vai para homologação judicial. Tendo a homologação judicial, isso vai facilitar com que o investidor se torne, de fato, proprietário do clube. Mas ele já tem o que é mais difícil, ele já tem o capital externo. E um investidor que já colocou um montante expressivo e que vai continuar colocando um valor expressivo – destacou Carlos Amodeo, ao “Charla Podcast“.\n\nO dirigente citou o exemplo do Corinthians, que tende a ter mais problemas que o Botafogo.\n\n– O que eu vejo com muito mais dificuldade é um Corinthians, embora tenha uma capacidade de geração de receita gigantesca. Há a indefinição de qual caminho ele vai seguir. O que ele vai fazer? Pelas diferentes correntes políticas e visões que tem de SAFiel, não SAFiel, SAF numa outra forma, clube associativo, como é que equaciona esse negócio? Tem que ter uma linha-mestre, porque as coisas não acontecem num estalar de dedos. É um processo de captação de um investidor, demanda um tempo. Pode ser que o cara tropece na rua, se apaixone por um clube e queira comprar? Pode ser, mas isso é uma exceção da exceção. Normalmente é um processo estruturado que demanda de nove a doze meses, quem sabe passa um pouco mais do que isso – explicou.\n\nJá em relação ao Botafogo, há sinais de que pode haver a recuperação a curto prazo.\n\n– Então, eu vejo o Botafogo numa situação desconfortável momentaneamente, mas potencialmente estabilizável num curto espaço de tempo, quando isso se resolver. E, até lá, o grande desafio é a governança. Por que o grande desafio é a governança? Quem investe capital não tem participação no clube, o clube social tem mais de 98%. Então, quem efetivamente tem a legitimidade para mandar é o clube social, mas quem está colocando dinheiro é o potencial investidor. Como é que fica essa governança? Eu acho que esse é o grande desafio que o Botafogo precisa resolver nesse momento. Ele resolvendo esse desafio e tomando as decisões certas na preparação do clube para a Série B e tendo os aportes desse potencial investidor que já vem aí financiando o clube, hoje ele é um financiador que vai se transformar em investidor, o Botafogo tem uma perspectiva positiva ali para a frente – encerrou."
-    },
-    {
-      "id": "5d467394f68182c5",
-      "titulo": "Estafe de Danilo, do Botafogo, prioriza Palmeiras e vê transferência para Turquia como ‘retrocesso’ na carreira, diz site",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/estafe-danilo-botafogo-prioriza-palmeiras-transferencia-turquia-retrocesso-carreira/",
-      "publicado_em": "2026-12-26T17:51:46-03:00",
-      "texto_completo": true,
-      "texto": "A proposta do Trabzonspor, terceiro colocado na liga local e onde atuam Fabinho, Salah e Richarlison, não animou o volante Danilo, do Botafogo, e seu estafe, que consideram uma mudança para o futebol turco um “retrocesso na carreira”, de acordo com o “UOL”.\n\nSegundo o portal, Danilo e seu entorno seguem dando “prioridade total” ao Palmeiras, que teve sua última proposta recusada pelo Botafogo, com negociações travadas no momento.\n\nAinda de acordo com o “UOL”, Danilo decidiu que só volta à Europa para defender um clube de uma das principais ligas e que brigue por títulos. No entanto, o Botafogo ainda não recebeu propostas que agradem.\n\nA última proposta do Palmeiras foi de € 15 milhões mais o meia Rômulo, avaliado pelo clube paulista em € 5 milhões. O Botafogo deseja negociar Danilo por pelo menos € 25 milhões."
-    },
-    {
-      "id": "c96ac30e05d84831",
-      "titulo": "Reforço do Botafogo, Jair não topou renovar com Vasco com redução salarial e tinha sondagens de Grêmio e Internacional",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/reforco-do-botafogo-jair-nao-topou-renovar-com-vasco-com-reducao-salarial-e-tinha-sondagens-de-gremio-e-internacional/",
-      "publicado_em": "2026-12-26T17:33:32-03:00",
-      "texto_completo": true,
-      "texto": "Terceiro reforço encaminhado no Botafogo para 2027, o volante Jair tinha recebido sondagens de Grêmio e Internacional, segundo revelou o portal “GE”.\n\nO jogador havia recebido uma proposta do Vasco para renovar seu contrato, com redução salarial, mas não topou as condições e ficará livre no mercado a partir de 1º de janeiro.\n\nJair assinará contrato com o Botafogo válido até o fim de 2028. O contato de Rodrigo Caetano, com quem trabalhou no Atlético-MG e é o novo executivo de futebol, foi fundamental para o acerto.\n\nAlém de Jair, o Botafogo já fechou as chegadas do meia Mateo Peralta, do Danubio, e do atacante Ademir, do Bahia."
     },
     {
       "id": "3cc5cb734e9b5f89",
@@ -307,7 +307,7 @@
     },
     {
       "id": "d53a786cfcdf9528",
-      "titulo": "Votação: torcida aprova contratação de Pezzolano; veja",
+      "titulo": "Votação: torcida do Botafogo aprova contratação de Pezzolano; veja",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/25/votacao-torcida-do-botafogo-aprova-contratacao-de-pezzolano-veja.ghtml",
       "publicado_em": "2026-12-25T11:00:00.756000-03:00",
@@ -484,15 +484,6 @@
       "publicado_em": "2026-12-21T03:00:00.638000-03:00",
       "texto_completo": true,
       "texto": "Executivo alinha reestruturação com dono da SAF antes de assinar contrato e só deve ser anunciado na virada do ano\n\nA iminente chegada de Rodrigo Caetano ao Botafogo para liderar o projeto do futebol e a reconstrução do clube desde a Série B significa uma ruptura com o clube social e a entrada de vez da SAF sob o comando de seu novo dono, Gabriel de Alba, da GDA.\n\nA expectativa é que o executivo dê um peso diferenciado ao trabalho de gestão da equipe, tanto para trazer um novo técnico como para manter jogadores importantes como Danilo. O meio-campo, que foi para a Copa do Mundo na gestão de Caetano, segue nos planos de Ancelotti, e também caiu nas graças do futuro diretor-geral quando ele era coordenador na CBF.\n\nAlvo do Palmeiras, Danilo tem preço estipulado em 25 milhões de euros para venda, mas a ideia do Botafogo e de Caetano, em conversas preliminares, é que dentro da folha salarial considerada ainda alta para a Série B, até R$ 15 milhões, Danilo possa ser acomodado, e só saia em caso de oferta irrecusável ou para o exterior.\n\nSeparação entre futebol e social é condição\n\nPara acertar a contratação de Rodrigo Caetano, Gabriel de Alba também indicou ao novo CEO do futebol que será ele quem vai tocar a SAF, rompendo de maneira definitiva com o modelo que tem o clube social ainda por trás de algumas decisões ao longo de 2026.\n\nFoi essa condição que fez com que Caetano antecipasse a avaliação sobre o futuro depois de deixar a seleção brasileira e engajasse no projeto do Botafogo. O Alvinegro foi priorizado em detrimento de outras equipes que chegaram a fazer sondagens, como Vasco, Corinthians, Grêmio, Inter, além de alternativas que se avizinhavam no mercado internacional, em Portugal e nos Emirados Árabes.\n\nCom o acordo encaminhado, o dirigente ainda alinha expectativas antes de assinar seu contrato por três anos. Até por que só poderá efetivamente ser anunciado depois do dia 31 de dezembro, quando vence seu contrato com a CBF. Até lá, o novo CEO do futebol tem mantido conversas com executivos da SAF do Botafogo e com Gabriel de Alba sobre o planejamento para a equipe a partir de janeiro.\n\nBusca por técnico\n\nO Botafogo está sem treinador desde o começo de dezembro, quando Tite foi demitido, e internamente havia queixas sobre a demora no planejamento para 2027. Em outra frente, a diretoria também estava tentando acalmar os ânimos diante de atrasos de salários e direitos de imagem dos jogadores em dezembro. Com novo aporte da GDA nos últimos dias, a situação foi normalizada.\n\nAgora, o plano da SAF é estruturar toda a equipe extracampo para comandar o futebol, e isso será liderado por Rodrigo Caetano. O executivo também ficará a cargo da escolha do novo treinador. Antes de fechar com o Botafogo o uruguaio Paulo Pezzolano era uma alternativa, mas a ideia é que Caetano faça valer seu prestígio no mercado para convencer o melhor nome possível para o projeto de acesso à primeira divisão e reorganização financeira do clube. Vale lembrar que Dorival Junior está sem clube e teve parcerias recentes com o executivo, inclusive na seleção. Em princípio, Dorival não indicou o desejo por trabalhar no começo de 2027 após deixar o São Paulo.\n\nMais de Esportes:\n\n- Promes é condenado a oito anos de prisão por tráfico de drogas e por esfaquear o próprio primo\n\n- Final do Campeonato Mexicano feminino reúne 74 mil pessoas no Azteca, e brasileiras são decisivas\n\n- Após saída de Ganso, Savarino e Lucho Acosta disputam a camisa 10 do Fluminense\n\n- Vasco coloca Brenner em lista de negociáveis e atacante aguarda ofertas"
-    },
-    {
-      "id": "15f625446e3f5d6b",
-      "titulo": "Ex-Botafogo, Luiz Henrique lamenta rebaixamento do clube e projeta volta à Série A: 'Sempre'",
-      "fonte": "Lance!",
-      "url": "https://www.lance.com.br/botafogo/ex-botafogo-luiz-henrique-lamenta-rebaixamento-do-clube-e-projeta-volta-a-serie-a-sempre.html",
-      "publicado_em": "2026-12-20T17:58:37-03:00",
-      "texto_completo": true,
-      "texto": "Atacante do Zenit foi campeão da Libertadores e do Brasileirão pelo Glorioso em 2024\n\nO rebaixamento do Botafogo para a Série B do Campeonato Brasileiro em 2026 também repercutiu entre jogadores que fizeram parte de momentos importantes da história recente do clube. Luiz Henrique, atualmente no Zenit, da Rússia, lamentou a queda do Glorioso e demonstrou confiança na recuperação da equipe. O atacante falou sobre o assunto durante participação no Charla Podcast.\n\nCampeão da Libertadores e do Campeonato Brasileiro pelo Botafogo em 2024, o jogador destacou o contraste entre as conquistas recentes e o atual cenário do clube. Luiz Henrique também relembrou a participação da equipe no Mundial de Clubes, quando venceu o PSG.\n\n— Me senti triste pelo Botafogo, porque é um clube que ganhou a Libertadores e o Brasileiro há pouco tempo, também estava disputando o Mundial e ganhou do PSG, que era impossível para todo mundo. E agora cair para a Série B é muito triste — afirmou.\n\nApesar da lamentação, o atacante acredita que o clube conseguirá retornar à elite do futebol brasileiro. Luiz Henrique ressaltou o histórico de dificuldades enfrentadas pelo Botafogo e demonstrou confiança na capacidade de reconstrução da instituição.\n\n— Tenho certeza que o clube vai se reerguer outra vez, porque é um clube que sempre passou por dificuldade, mas nunca deixou de perder sua essência. Então, creio que o Botafogo vai subir para a Série A de novo e vai começar a construir sua história novamente — completou.\n\nLuiz Henrique teve passagem vitoriosa pelo Botafogo\n\nLuiz Henrique foi um dos protagonistas da temporada histórica do Botafogo em 2024. Contratado naquele ano, o atacante participou das campanhas que terminaram com os títulos do Campeonato Brasileiro e da Libertadores, conquistas que marcaram o retorno do clube ao protagonismo nacional e continental. Após o período no futebol brasileiro, o jogador seguiu para o Zenit, da Rússia."
     },
     {
       "id": "c40eab940c6f0a2d",
