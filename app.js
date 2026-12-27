@@ -1,22 +1,203 @@
 /* Central do Botafogo — lógica client-side sem dependências externas.
  * - Ordem estritamente cronológica (mais nova para a mais antiga).
+ * - Busca automática ao vivo nas 5 fontes permitidas (sem token nem ação manual).
  * - Regra de clique único: texto_completo abre leitor interno; caso contrário, link direto.
  * - Swipe horizontal (direita = lida, esquerda = descartar) sem bloquear toques nem scroll vertical.
  * - Estado de lidas/descartadas salvo no localStorage com desfazer e restauração no rodapé.
  */
 
 const FONTES_PERMITIDAS = ["ge", "O Globo", "FogãoNET", "ESPN", "Lance!"];
+const PRIORIDADE_FONTES = {
+  ge: 1,
+  "O Globo": 2,
+  ESPN: 3,
+  "Lance!": 4,
+  "FogãoNET": 5,
+};
+
+const DOMINIOS_FONTE = {
+  ge: ["ge.globo.com"],
+  "O Globo": ["oglobo.globo.com"],
+  "FogãoNET": ["fogaonet.com", "www.fogaonet.com"],
+  ESPN: ["espn.com.br", "www.espn.com.br"],
+  "Lance!": ["lance.com.br", "www.lance.com.br"],
+};
+
+const DOMINIOS_PROIBIDOS = [
+  "botafogo.com.br",
+  "uol.com.br",
+  "terra.com.br",
+  "gazetaesportiva.com",
+  "youtube.com",
+  "youtu.be",
+  "twitter.com",
+  "x.com",
+  "instagram.com",
+  "facebook.com",
+  "tiktok.com",
+  "threads.net",
+  "extra.globo.com",
+  "news.google.com",
+  "google.com",
+];
+
+const PATHS_EXCLUIDOS = {
+  ge: [],
+  "O Globo": [],
+  "FogãoNET": [],
+  ESPN: [
+    "/futebol/time/elenco",
+    "/futebol/time/calendario",
+    "/futebol/time/resultados",
+    "/futebol/time/estatisticas",
+    "/futebol/time/_/id/",
+    "/video/clip/",
+  ],
+  "Lance!": ["/agenda-de-jogos"],
+};
+
+const PARAMS_RASTREAMENTO_EXATOS = new Set([
+  "fbclid",
+  "gclid",
+  "gclsrc",
+  "dclid",
+  "oc",
+  "ref",
+  "ref_src",
+  "ref_url",
+  "guccounter",
+  "guce_referrer",
+  "guce_referrer_sig",
+  "mc_cid",
+  "mc_eid",
+  "mkt_tok",
+  "s_kwcid",
+  "sr_share",
+  "ncid",
+  "cmpid",
+  "icid",
+]);
+
+const STOPWORDS_DEDUP = new Set([
+  "botafogo",
+  "glorioso",
+  "alvinegro",
+  "clube",
+  "time",
+  "equipe",
+  "elenco",
+  "futebol",
+  "contratacao",
+  "contrata",
+  "contratar",
+  "anuncia",
+  "fecha",
+  "acerta",
+  "negocia",
+  "interesse",
+  "quer",
+  "mira",
+  "busca",
+  "define",
+  "tecnico",
+  "treinador",
+  "jogador",
+  "atacante",
+  "volante",
+  "meia",
+  "zagueiro",
+  "lateral",
+  "goleiro",
+  "para",
+  "com",
+  "por",
+  "dos",
+  "das",
+  "que",
+  "nao",
+  "mais",
+  "sobre",
+  "apos",
+  "pelo",
+  "pela",
+  "pode",
+  "deve",
+  "tem",
+  "vai",
+  "foi",
+  "sera",
+  "como",
+  "veja",
+  "confira",
+  "saiba",
+  "video",
+  "serie",
+  "temporada",
+  "2026",
+  "2027",
+]);
+
+// Fontes públicas acessíveis diretamente pelo navegador (CORS aberto, sem preflight)
+const URL_FALKOR_GE =
+  "https://falkor-cda.bastian.globo.com/tenants/ge/instances/6eb9915a-21e1-416a-9305-87d9758a2a25/posts/page/1";
+const URL_FALKOR_OGLOBO =
+  "https://falkor-cda.bastian.globo.com/tenants/oglobo/instances/95f5499c-7720-4894-9970-f3e514c9c2fc/posts/page/1";
+const URL_RSS2JSON_FOGAONET =
+  "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.fogaonet.com%2Ffeed%2F";
+const URL_ESPN_NEWS =
+  "https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/news?team=6086&lang=pt&region=br&limit=20";
+const URL_ESPN_STORY_BASE = "https://now.core.api.espn.com/v1/sports/news/";
+const URL_LANCE_SITEMAP = "https://www.lance.com.br/sitemap/news/today.xml";
+
+const PADRAO_SUFIXO_FONTE =
+  /\s*[-–—|]\s*(ge|globo\s*esporte|o\s*globo|espn\s*brasil|espn|lance!|fog[aã]onet)\s*$/i;
+const PADRAO_ESPN_ID = /\/(?:news|artigo\/_\/id)\/(\d+)/;
+const PADRAO_TAGS_EMBED_ESPN =
+  /<\/?(?:video|photo|inline|tweet|instagram|alsosee|chart|poll|podcast)[0-9]*\s*\/?>/gi;
+const PADROES_LINHA_BOILERPLATE = [
+  /^\s*assine\s+o\s+globo.*$/i,
+  /^\s*j[aá]\s+[eé]\s+assinante\??.*$/i,
+  /^\s*fa[cç]a\s+login\s+para\s+continuar.*$/i,
+  /^\s*exclusivo\s+para\s+assinantes.*$/i,
+  /^\s*para\s+continuar\s+lendo.*$/i,
+  /^\s*conte[uú]do\s+exclusivo\s+para\s+assinantes.*$/i,
+  /^\s*assine\s+para\s+ler.*$/i,
+  /^\s*publicidade\s*$/i,
+  /^\s*continua\s+depois\s+da\s+publicidade\s*$/i,
+  /^\s*clique\s+aqui\s+para\s+seguir.*$/i,
+  /^\s*(?:➡️|\u27a1\ufe0f?|\u27a1)/,
+  /^\s*siga\s+o\s+(?:lance!?|ge|o\s+globo|fog[aã]onet)\b.*$/i,
+  /^\s*receba\s+not[ií]cias\s+do\s+botafogo\b.*$/i,
+  /^\s*(?:leia\s+mais|leia\s+tamb[eé]m|veja\s+tamb[eé]m|confira\s+tamb[eé]m|assista)\s*:.*$/i,
+];
+const PADROES_BYLINE_INICIAL = [
+  /^\s*por\s+o\s+globo\b.*$/i,
+  /^\s*por\s+ge\b.*$/i,
+  /^\s*por\s+reda[cç][aã]o\b.*$/i,
+  /^\s*por\s+.+\s+—\s+.*$/i,
+  /^\s*atualizado\b.*$/i,
+  /^\s*\d{2}\/\d{2}\/\d{4}\s+\d{2}h\d{2}.*$/,
+  /^\s*compartilhar\s*$/i,
+  /^\s*whatsapp\s*$/i,
+];
+const PADRAO_LEGENDA_FOTO_INICIO = /^\s*(?:foto|cr[eé]dito)\s*:/i;
+const PADRAO_LEGENDA_FOTO_MEIO = /(?:—|–|-)\s*foto\s*:/i;
+
 const STORAGE_OCULTAS = "central_botafogo_ocultas_v1";
-const STORAGE_GH_TOKEN = "central_botafogo_gh_token_v1";
 const STORAGE_FONTE = "central_botafogo_fonte_v1";
 const STORAGE_TEMA = "color-scheme";
-const WORKFLOW_FILE = "atualizar.yml";
 const TAMANHOS_FONTE_LEITOR = ["1.00rem", "1.13rem", "1.28rem", "1.44rem"];
 const LIMITE_OCULTAS = 500;
+const MAX_IDADE_DIAS = 10;
+const JANELA_DEDUP_HORAS = 48;
+const MIN_CARACTERES_TEXTO = 350;
+const LIMIAR_SIMILARIDADE = 0.68;
+const MAX_ENRIQUECIMENTO_ESPN = 5;
 const TEMPO_TOAST_MS = 6000;
 const TEMPO_REQUISICAO_MS = 12000;
-const POLL_INTERVAL_MS = 5000;
-const POLL_MAX_TENTATIVAS = 30;
+const TEMPO_LIVE_FETCH_MS = 8000;
+const INTERVALO_AUTO_ATUALIZAR_MS = 2 * 60 * 1000;
+const INTERVALO_REFRESH_ABERTO_MS = 5 * 60 * 1000;
 const TEMPO_MIN_AUTO_LIDA_ROLADA_MS = 1200;
 const TEMPO_MIN_AUTO_LIDA_CURTA_MS = 2500;
 
@@ -62,13 +243,16 @@ const formatadorAtualizacao = new Intl.DateTimeFormat("pt-BR", {
 // ---------------------------------------------------------------------------
 
 const state = {
+  baseNoticias: [],
+  baseAtualizadoEm: "",
   noticias: [],
   atualizadoEm: "",
+  verificadoAoVivoEm: "",
+  ultimaVerificacaoAoVivoMs: 0,
   contagemBruta: Object.fromEntries(FONTES_PERMITIDAS.map((f) => [f, 0])),
   proximoJogo: null,
   filtroAtivo: "Todas",
   ocultas: carregarOcultas(),
-  ghToken: carregarGhToken(),
   tamanhoFonteIdx: carregarTamanhoFonte(),
   savedScrollY: 0,
   lastFocusedId: null,
@@ -78,7 +262,8 @@ const state = {
   leituraObserver: null,
   leituraAutoTimer: null,
   carregando: false,
-  coletandoGithub: false,
+  atualizandoAoVivo: false,
+  liveSyncToken: 0,
   jaCarregouUmaVez: false,
   toastAtivo: null,
   toastTimer: null,
@@ -107,10 +292,6 @@ const dom = {
   btnRestaurarTodas: document.getElementById("btn-restaurar-todas"),
   listaArquivadas: document.getElementById("lista-arquivadas"),
   arquivadasVazio: document.getElementById("arquivadas-vazio"),
-  statusTokenGh: document.getElementById("status-token-gh"),
-  formGhToken: document.getElementById("form-gh-token"),
-  inputGhToken: document.getElementById("input-gh-token"),
-  btnRemoverToken: document.getElementById("btn-remover-token"),
   viewLeitura: document.getElementById("view-leitura"),
   btnVoltar: document.getElementById("btn-voltar"),
   btnVoltarRodape: document.getElementById("btn-voltar-rodape"),
@@ -293,38 +474,6 @@ function aplicarTamanhoFonte(idx) {
     localStorage.setItem(STORAGE_FONTE, String(seguro));
   } catch {
     // Mantém apenas em memória se o armazenamento estiver bloqueado
-  }
-}
-
-function carregarGhToken() {
-  try {
-    return (localStorage.getItem(STORAGE_GH_TOKEN) || "").trim();
-  } catch {
-    return "";
-  }
-}
-
-function salvarGhToken(token) {
-  state.ghToken = token.trim();
-  try {
-    if (state.ghToken) {
-      localStorage.setItem(STORAGE_GH_TOKEN, state.ghToken);
-    } else {
-      localStorage.removeItem(STORAGE_GH_TOKEN);
-    }
-  } catch {
-    // Mantém em memória caso o armazenamento local esteja bloqueado
-  }
-  atualizarUiToken();
-}
-
-function atualizarUiToken() {
-  const ativo = Boolean(state.ghToken);
-  if (dom.statusTokenGh) {
-    dom.statusTokenGh.textContent = ativo ? "Ativa" : "Opcional";
-  }
-  if (dom.btnRemoverToken) {
-    dom.btnRemoverToken.hidden = !ativo;
   }
 }
 
@@ -575,40 +724,631 @@ async function copiarEndereco(url) {
 }
 
 // ---------------------------------------------------------------------------
-// Carregamento de dados (data/noticias.json e data/proximo_jogo.json)
+// Normalização, validação estrita e deduplicação (paridade com coletor.py)
 // ---------------------------------------------------------------------------
 
-async function fetchJsonSemCache(caminho, { commitSha = null } = {}) {
+function removerAcentos(texto) {
+  return String(texto || "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+function normalizarTextoComparacao(texto) {
+  return removerAcentos(decodificarEntidadesHtml(texto))
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function decodificarEntidadesHtml(texto) {
+  const bruto = String(texto || "");
+  if (!bruto || !bruto.includes("&")) return bruto;
+  try {
+    const doc = new DOMParser().parseFromString(bruto, "text/html");
+    return doc.documentElement.textContent || bruto;
+  } catch {
+    return bruto;
+  }
+}
+
+function limparTitulo(titulo) {
+  if (!titulo) return "";
+  return decodificarEntidadesHtml(titulo)
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(PADRAO_SUFIXO_FONTE, "")
+    .replace(/\s*[-–—|]\s*$/, "")
+    .trim();
+}
+
+function dominioCorresponde(hostname, alvo) {
+  const host = String(hostname || "").toLowerCase().replace(/\.$/, "");
+  const domAlvo = String(alvo || "").toLowerCase().replace(/\.$/, "");
+  return host === domAlvo || host.endsWith(`.${domAlvo}`);
+}
+
+function urlProibida(url) {
+  try {
+    const host = new URL(url).hostname.toLowerCase();
+    if (!host) return true;
+    return DOMINIOS_PROIBIDOS.some((dom) => dominioCorresponde(host, dom));
+  } catch {
+    return true;
+  }
+}
+
+function normalizarUrl(url) {
+  if (typeof url !== "string" || !url.trim()) return "";
+  try {
+    const parsed = new URL(url.trim());
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return "";
+    parsed.hash = "";
+    const chavesRemover = [];
+    for (const key of parsed.searchParams.keys()) {
+      const kLower = key.toLowerCase();
+      if (kLower.startsWith("utm_") || PARAMS_RASTREAMENTO_EXATOS.has(kLower)) {
+        chavesRemover.push(key);
+      }
+    }
+    for (const key of chavesRemover) {
+      parsed.searchParams.delete(key);
+    }
+    return parsed.href;
+  } catch {
+    return "";
+  }
+}
+
+function urlValidaParaFonte(url, fonte) {
+  if (!url || !FONTES_PERMITIDAS.includes(fonte) || urlProibida(url)) return false;
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.toLowerCase();
+    const path = parsed.pathname.toLowerCase();
+    const dominios = DOMINIOS_FONTE[fonte] || [];
+    if (!dominios.some((dom) => dominioCorresponde(host, dom))) return false;
+    if (fonte === "O Globo" && host.includes("extra.globo.com")) return false;
+    if ((PATHS_EXCLUIDOS[fonte] || []).some((trecho) => path.includes(trecho))) return false;
+    if (!path || path === "/") return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function ehBotafogoRj(titulo, url, fonte) {
+  const tituloNorm = normalizarTextoComparacao(titulo);
+  let pathNorm = "";
+  try {
+    pathNorm = removerAcentos(new URL(url).pathname).toLowerCase();
+  } catch {
+    return false;
+  }
+  const textoCheck = `${tituloNorm} ${pathNorm}`;
+  const homonimos = [
+    "botafogo sp",
+    "botafogo-sp",
+    "botafogo pb",
+    "botafogo-pb",
+    "botafogo de ribeirao",
+    "botafogo da paraiba",
+  ];
+  if (
+    homonimos.some((h) => textoCheck.includes(h)) &&
+    !textoCheck.includes("botafogo rj") &&
+    !textoCheck.includes("botafogo-rj") &&
+    !textoCheck.includes("glorioso")
+  ) {
+    return false;
+  }
+
+  const termos = ["botafogo", "glorioso", "alvinegro", "nilton santos", "engenhao"];
+  if (fonte === "ge") {
+    if (pathNorm.includes("/futebol/times/botafogo")) return true;
+    return termos.some((t) => tituloNorm.includes(t));
+  }
+  if (fonte === "FogãoNET") return true;
+  return termos.some((t) => tituloNorm.includes(t) || pathNorm.includes(t));
+}
+
+function parseIsoSeguro(valor) {
+  const limpo = String(valor || "").trim();
+  if (limpo.length < 10) return "";
+  const ms = Date.parse(limpo);
+  return Number.isFinite(ms) ? new Date(ms).toISOString() : "";
+}
+
+function parsePubDateRss2Json(valor) {
+  const limpo = String(valor || "").trim();
+  if (!limpo) return "";
+  // rss2json devolve pubDate em UTC sem sufixo "Z" (ex.: "2026-12-27 14:05:00")
+  if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(limpo)) {
+    return parseIsoSeguro(`${limpo.replace(" ", "T")}Z`);
+  }
+  return parseIsoSeguro(limpo);
+}
+
+function extrairEspnId(texto) {
+  const match = String(texto || "").match(PADRAO_ESPN_ID);
+  return match ? match[1] : null;
+}
+
+async function gerarIdNoticia(url) {
+  const alvo = String(url || "");
+  if (globalThis.crypto?.subtle && typeof TextEncoder === "function") {
+    try {
+      const bytes = new TextEncoder().encode(alvo);
+      const digest = await globalThis.crypto.subtle.digest("SHA-256", bytes);
+      return Array.from(new Uint8Array(digest))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("")
+        .slice(0, 16);
+    } catch {
+      // Cai no fallback determinístico abaixo
+    }
+  }
+  let h1 = 0xdeadbeef ^ alvo.length;
+  let h2 = 0x41c6ce57 ^ alvo.length;
+  for (let i = 0; i < alvo.length; i += 1) {
+    const ch = alvo.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+}
+
+function extrairTokensChave(titulo) {
+  const norm = normalizarTextoComparacao(titulo);
+  return new Set(
+    norm.split(" ").filter((tok) => tok.length >= 3 && !STOPWORDS_DEDUP.has(tok)),
+  );
+}
+
+function similaridadeBigramas(a, b) {
+  if (!a || !b) return 0;
+  if (a === b) return 1;
+  if (a.length < 2 || b.length < 2) return 0;
+  const mapaA = new Map();
+  for (let i = 0; i < a.length - 1; i += 1) {
+    const bi = a.slice(i, i + 2);
+    mapaA.set(bi, (mapaA.get(bi) || 0) + 1);
+  }
+  let intersecao = 0;
+  for (let i = 0; i < b.length - 1; i += 1) {
+    const bi = b.slice(i, i + 2);
+    const qtd = mapaA.get(bi) || 0;
+    if (qtd > 0) {
+      intersecao += 1;
+      mapaA.set(bi, qtd - 1);
+    }
+  }
+  return (2 * intersecao) / (a.length + b.length - 2);
+}
+
+function saoDuplicatas(normA, tokensA, msA, normB, tokensB, msB) {
+  const sim = similaridadeBigramas(normA, normB);
+  if (sim >= LIMIAR_SIMILARIDADE) return true;
+  if (Math.abs(msA - msB) / 3600000 > JANELA_DEDUP_HORAS) return false;
+  if (tokensA.size < 2 || tokensB.size < 2) return false;
+
+  let inter = 0;
+  for (const tok of tokensA) {
+    if (tokensB.has(tok)) inter += 1;
+  }
+  if (inter < 2) return false;
+
+  const contencao = inter / Math.min(tokensA.size, tokensB.size);
+  const jaccard = inter / (tokensA.size + tokensB.size - inter);
+  return contencao >= 0.65 && (sim >= 0.45 || jaccard >= 0.5);
+}
+
+function extrairTextoLimpoEspnHtml(storyHtml, titulo = "") {
+  const bruto = String(storyHtml || "").trim();
+  if (!bruto) return null;
+
+  const semEmbeds = bruto.replace(PADRAO_TAGS_EMBED_ESPN, "");
+  let doc;
+  try {
+    doc = new DOMParser().parseFromString(`<div>${semEmbeds}</div>`, "text/html");
+  } catch {
+    return null;
+  }
+
+  const paragrafos = [];
+  for (const el of doc.querySelectorAll("p, h2, h3, li")) {
+    const linha = (el.textContent || "").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
+    if (!linha) continue;
+    if (PADROES_LINHA_BOILERPLATE.some((padrao) => padrao.test(linha))) continue;
+    if (
+      linha.length < 220 &&
+      (PADRAO_LEGENDA_FOTO_INICIO.test(linha) || PADRAO_LEGENDA_FOTO_MEIO.test(linha))
+    ) {
+      continue;
+    }
+    paragrafos.push(linha);
+  }
+
+  const tituloNorm = normalizarTextoComparacao(titulo);
+  let inicio = 0;
+  while (inicio < paragrafos.length && inicio < 5) {
+    const atual = paragrafos[inicio];
+    if (
+      inicio === 0 &&
+      tituloNorm &&
+      similaridadeBigramas(normalizarTextoComparacao(atual), tituloNorm) >= 0.85
+    ) {
+      inicio += 1;
+      continue;
+    }
+    if (PADROES_BYLINE_INICIAL.some((padrao) => padrao.test(atual))) {
+      inicio += 1;
+      continue;
+    }
+    break;
+  }
+
+  const finais = paragrafos.slice(inicio);
+  if (
+    finais.length > 0 &&
+    tituloNorm &&
+    similaridadeBigramas(normalizarTextoComparacao(finais[0]), tituloNorm) >= 0.85
+  ) {
+    finais.shift();
+  }
+
+  const texto = finais.join("\n\n").trim();
+  return texto.length >= MIN_CARACTERES_TEXTO ? texto : null;
+}
+
+// ---------------------------------------------------------------------------
+// Busca ao vivo nas 5 fontes permitidas (direto do navegador, sem token)
+// ---------------------------------------------------------------------------
+
+async function fetchComTimeout(url, options = {}, timeoutMs = TEMPO_LIVE_FETCH_MS) {
+  // Evita cache: 'no-store' em CORS para não disparar preflight OPTIONS com Cache-Control/Pragma
+  const resp = await fetch(url, {
+    referrerPolicy: "no-referrer",
+    ...options,
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!resp.ok) {
+    throw new Error(`HTTP ${resp.status}`);
+  }
+  return resp;
+}
+
+function mapearItensFalkor(dados, fonte) {
+  const items = Array.isArray(dados?.items) ? dados.items : [];
+  const lista = [];
+  for (const item of items) {
+    if (!item || item.type !== "materia") continue;
+    const titulo = limparTitulo(item.content?.title || "");
+    const url = normalizarUrl(item.content?.url || "");
+    const publicado_em = parseIsoSeguro(item.publication || "");
+    if (!titulo || !url || !publicado_em) continue;
+    lista.push({ titulo, fonte, url, publicado_em });
+  }
+  return lista;
+}
+
+function mapearItensRss2Json(dados, fonte) {
+  if (dados?.status !== "ok" || !Array.isArray(dados.items)) return [];
+  const lista = [];
+  for (const item of dados.items) {
+    const titulo = limparTitulo(item?.title || "");
+    const url = normalizarUrl(item?.link || "");
+    const publicado_em = parsePubDateRss2Json(item?.pubDate || "");
+    if (!titulo || !url || !publicado_em) continue;
+    lista.push({ titulo, fonte, url, publicado_em });
+  }
+  return lista;
+}
+
+async function buscarAoVivoGe() {
+  const resp = await fetchComTimeout(URL_FALKOR_GE);
+  const dados = await resp.json();
+  return { ok: true, itens: mapearItensFalkor(dados, "ge") };
+}
+
+async function buscarAoVivoOGlobo() {
+  const resp = await fetchComTimeout(URL_FALKOR_OGLOBO);
+  const dados = await resp.json();
+  return { ok: true, itens: mapearItensFalkor(dados, "O Globo") };
+}
+
+async function buscarAoVivoFogaoNet() {
+  const resp = await fetchComTimeout(URL_RSS2JSON_FOGAONET);
+  const dados = await resp.json();
+  if (dados?.status !== "ok") throw new Error("rss2json indisponível");
+  return { ok: true, itens: mapearItensRss2Json(dados, "FogãoNET") };
+}
+
+async function buscarAoVivoEspn() {
+  const resp = await fetchComTimeout(URL_ESPN_NEWS);
+  const dados = await resp.json();
+  const articles = Array.isArray(dados?.articles) ? dados.articles : [];
+  const itens = [];
+  for (const art of articles) {
+    if (!art || art.type === "Media") continue;
+    const titulo = limparTitulo(art.headline || "");
+    const url = normalizarUrl(art.links?.web?.href || "");
+    const publicado_em = parseIsoSeguro(art.published || "");
+    if (!titulo || !url || !publicado_em) continue;
+    const apiSelf = art.links?.api?.self?.href || "";
+    const apiNews = art.links?.api?.news?.href || "";
+    const espnId = extrairEspnId(apiSelf) || extrairEspnId(apiNews) || extrairEspnId(url);
+    itens.push({ titulo, fonte: "ESPN", url, publicado_em, espnId });
+  }
+  return { ok: true, itens };
+}
+
+async function buscarAoVivoLance() {
+  const resp = await fetchComTimeout(`${URL_LANCE_SITEMAP}?t=${Math.floor(Date.now() / 60000)}`);
+  const xmlText = await resp.text();
+  const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+  const urlNodes = Array.from(doc.getElementsByTagNameNS("*", "url"));
+  const itens = [];
+
+  for (const node of urlNodes) {
+    const loc = (node.getElementsByTagNameNS("*", "loc")[0]?.textContent || "").trim();
+    const titleRaw = node.getElementsByTagNameNS("*", "title")[0]?.textContent || "";
+    const pubRaw = (node.getElementsByTagNameNS("*", "publication_date")[0]?.textContent || "").trim();
+    const url = normalizarUrl(loc);
+    const titulo = limparTitulo(titleRaw);
+    const publicado_em = parseIsoSeguro(pubRaw);
+    if (!titulo || !url || !publicado_em) continue;
+    itens.push({ titulo, fonte: "Lance!", url, publicado_em });
+  }
+  return { ok: true, itens };
+}
+
+async function enriquecerNoticiaEspn(item) {
+  const espnId = item.espnId || extrairEspnId(item.url);
+  if (!espnId) return item;
+  try {
+    const resp = await fetchComTimeout(
+      `${URL_ESPN_STORY_BASE}${encodeURIComponent(espnId)}?lang=pt&region=br`,
+    );
+    const dados = await resp.json();
+    const hl = Array.isArray(dados?.headlines) && dados.headlines[0] ? dados.headlines[0] : dados;
+    const texto = extrairTextoLimpoEspnHtml(hl?.story || "", item.titulo);
+    let publicado_em = item.publicado_em;
+    const pubRefinado = parseIsoSeguro(hl?.published || "");
+    if (pubRefinado) {
+      const msRef = timestampSeguro(pubRefinado);
+      const msAtual = timestampSeguro(item.publicado_em);
+      if (msRef <= Date.now() + 10 * 60000 && Math.abs(msRef - msAtual) <= 7 * 86400000) {
+        publicado_em = pubRefinado;
+      }
+    }
+    if (texto) {
+      return { ...item, publicado_em, texto_completo: true, texto };
+    }
+    return { ...item, publicado_em };
+  } catch {
+    return item;
+  }
+}
+
+async function coletarFontesAoVivo() {
+  const resultados = await Promise.allSettled([
+    buscarAoVivoGe(),
+    buscarAoVivoOGlobo(),
+    buscarAoVivoFogaoNet(),
+    buscarAoVivoEspn(),
+    buscarAoVivoLance(),
+  ]);
+
+  const candidatos = [];
+  let fontesOk = 0;
+  for (const res of resultados) {
+    if (res.status === "fulfilled" && res.value?.ok) {
+      fontesOk += 1;
+      candidatos.push(...(res.value.itens || []));
+    }
+  }
+  return { candidatos, fontesOk, fontesTotal: resultados.length };
+}
+
+function atualizarContagemBruta(lista) {
+  const contagem = Object.fromEntries(FONTES_PERMITIDAS.map((f) => [f, 0]));
+  for (const item of lista) {
+    if (Object.hasOwn(contagem, item.fonte)) {
+      contagem[item.fonte] += 1;
+    }
+  }
+  return contagem;
+}
+
+function obterTimestampExibicao() {
+  const msBase = timestampSeguro(state.baseAtualizadoEm);
+  const msLive = timestampSeguro(state.verificadoAoVivoEm);
+  if (msLive > msBase) return state.verificadoAoVivoEm;
+  return state.baseAtualizadoEm || state.verificadoAoVivoEm || "";
+}
+
+async function mesclarComNoticiasAoVivo(baseNoticias, liveCandidatos) {
+  const mapaBasePorId = new Map();
+  const mapaBasePorUrl = new Map();
+  const assinaturasBase = [];
+
+  for (const item of baseNoticias) {
+    const urlNorm = normalizarUrl(item.url) || item.url;
+    mapaBasePorId.set(item.id, item);
+    if (urlNorm) mapaBasePorUrl.set(urlNorm, item);
+    assinaturasBase.push({
+      item,
+      norm: normalizarTextoComparacao(item.titulo),
+      tokens: extrairTokensChave(item.titulo),
+      ms: timestampSeguro(item.publicado_em),
+    });
+  }
+
+  const agora = Date.now();
+  const limiteIdadeMs = agora - MAX_IDADE_DIAS * 86400000;
+  const limiteFuturoMs = agora + 10 * 60000;
+
+  const liveFiltrados = [];
+  const urlsLiveVistas = new Set();
+  for (const cand of liveCandidatos) {
+    if (!cand || !FONTES_PERMITIDAS.includes(cand.fonte)) continue;
+    const url = normalizarUrl(cand.url);
+    if (!url || urlsLiveVistas.has(url)) continue;
+    if (!urlValidaParaFonte(url, cand.fonte)) continue;
+    if (!ehBotafogoRj(cand.titulo, url, cand.fonte)) continue;
+    const ms = timestampSeguro(cand.publicado_em);
+    if (!ms || ms < limiteIdadeMs || ms > limiteFuturoMs) continue;
+    urlsLiveVistas.add(url);
+    liveFiltrados.push({ ...cand, url, ms });
+  }
+
+  const liveComId = await Promise.all(
+    liveFiltrados.map(async (cand) => ({
+      ...cand,
+      id: await gerarIdNoticia(cand.url),
+    })),
+  );
+
+  // Ordena por prioridade editorial e depois por horário mais recente
+  liveComId.sort((a, b) => {
+    const prioDiff = (PRIORIDADE_FONTES[a.fonte] || 99) - (PRIORIDADE_FONTES[b.fonte] || 99);
+    if (prioDiff !== 0) return prioDiff;
+    return b.ms - a.ms;
+  });
+
+  const idsSubstituidos = new Set();
+  const idsEspnBaseEnriquecer = new Map();
+  const novosAceitos = [];
+  const assinaturasNovos = [];
+
+  for (const cand of liveComId) {
+    const existente = mapaBasePorId.get(cand.id) || mapaBasePorUrl.get(cand.url);
+    if (existente) {
+      if (cand.fonte === "ESPN" && !existente.texto_completo && cand.espnId) {
+        idsEspnBaseEnriquecer.set(existente.id, cand.espnId);
+      }
+      continue;
+    }
+
+    const norm = normalizarTextoComparacao(cand.titulo);
+    const tokens = extrairTokensChave(cand.titulo);
+    if (!norm) continue;
+
+    // Descarta se duplicar um novo item já aceito com maior/igual prioridade
+    const dupNovo = assinaturasNovos.some((a) =>
+      saoDuplicatas(norm, tokens, cand.ms, a.norm, a.tokens, a.ms),
+    );
+    if (dupNovo) continue;
+
+    // Verifica colisão com itens já presentes em data/noticias.json
+    let descartarPorBase = false;
+    const substituirCandidatos = [];
+    for (const entry of assinaturasBase) {
+      if (!saoDuplicatas(norm, tokens, cand.ms, entry.norm, entry.tokens, entry.ms)) continue;
+      const baseItem = entry.item;
+      const prioCand = PRIORIDADE_FONTES[cand.fonte] || 99;
+      const prioBase = PRIORIDADE_FONTES[baseItem.fonte] || 99;
+      if (
+        prioBase <= prioCand ||
+        baseItem.texto_completo === true ||
+        Object.hasOwn(state.ocultas, baseItem.id)
+      ) {
+        descartarPorBase = true;
+        break;
+      }
+      substituirCandidatos.push(baseItem.id);
+    }
+
+    if (descartarPorBase) continue;
+
+    for (const idSub of substituirCandidatos) {
+      idsSubstituidos.add(idSub);
+    }
+
+    const novoItem = {
+      id: cand.id,
+      titulo: cand.titulo,
+      fonte: cand.fonte,
+      url: cand.url,
+      publicado_em: cand.publicado_em,
+      texto_completo: false,
+      texto: null,
+      ...(cand.espnId ? { espnId: cand.espnId } : {}),
+    };
+    novosAceitos.push(novoItem);
+    assinaturasNovos.push({ norm, tokens, ms: cand.ms });
+  }
+
+  // Enriquece até 5 matérias novas da ESPN com texto completo pela API pública
+  let orcamentoEspn = MAX_ENRIQUECIMENTO_ESPN;
+  const novosEnriquecidos = await Promise.all(
+    novosAceitos.map(async (item) => {
+      if (item.fonte === "ESPN" && item.espnId && orcamentoEspn > 0) {
+        orcamentoEspn -= 1;
+        return enriquecerNoticiaEspn(item);
+      }
+      return item;
+    }),
+  );
+
+  const listaBaseAjustada = await Promise.all(
+    baseNoticias
+      .filter((item) => !idsSubstituidos.has(item.id))
+      .map(async (item) => {
+        const espnId = idsEspnBaseEnriquecer.get(item.id);
+        if (espnId && !item.texto_completo && orcamentoEspn > 0) {
+          orcamentoEspn -= 1;
+          const enriquecida = await enriquecerNoticiaEspn({ ...item, espnId });
+          delete enriquecida.espnId;
+          return enriquecida;
+        }
+        return item;
+      }),
+  );
+
+  const novosLimpos = novosEnriquecidos.map((item) => {
+    const copia = { ...item };
+    delete copia.espnId;
+    return copia;
+  });
+
+  return [...novosLimpos, ...listaBaseAjustada].toSorted(
+    (a, b) => timestampSeguro(b.publicado_em) - timestampSeguro(a.publicado_em),
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Carregamento de dados (data/noticias.json, data/proximo_jogo.json e fontes ao vivo)
+// ---------------------------------------------------------------------------
+
+async function fetchJsonSemCache(caminho) {
   const caminhoLimpo = caminho.replace(/^\.\//, "");
   const repoInfo = detectarRepoGithub();
 
   if (repoInfo) {
     const { owner, repo } = repoInfo;
-    if (commitSha) {
-      const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(commitSha)}/${caminhoLimpo}`;
-      try {
-        const resp = await fetch(rawUrl, {
-          cache: "no-store",
-          signal: AbortSignal.timeout(TEMPO_REQUISICAO_MS),
-        });
-        if (resp.ok) return resp.json();
-      } catch {
-        // Fallback para API ou arquivo local do Pages
-      }
-    }
 
     const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${caminhoLimpo}?ref=main`;
-    const headers = {
-      Accept: "application/vnd.github.raw+json",
-      "X-GitHub-Api-Version": "2022-11-28",
-    };
-    if (state.ghToken) {
-      headers.Authorization = `Bearer ${state.ghToken}`;
-    }
-
     try {
       const resp = await fetch(apiUrl, {
-        headers,
+        headers: {
+          Accept: "application/vnd.github.raw+json",
+          "X-GitHub-Api-Version": "2022-11-28",
+        },
+        cache: "no-store",
+        signal: AbortSignal.timeout(TEMPO_REQUISICAO_MS),
+      });
+      if (resp.ok) return resp.json();
+    } catch {
+      // Fallback para raw.githubusercontent.com
+    }
+
+    const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/main/${caminhoLimpo}?t=${Date.now()}`;
+    try {
+      const resp = await fetch(rawUrl, {
         cache: "no-store",
         signal: AbortSignal.timeout(TEMPO_REQUISICAO_MS),
       });
@@ -629,216 +1369,190 @@ async function fetchJsonSemCache(caminho, { commitSha = null } = {}) {
   return resp.json();
 }
 
-async function carregarDados({ manual = false, tentativa = 1, commitSha = null, silencioso = false } = {}) {
-  if (state.carregando && manual) return { noticiasOk: false, novas: 0 };
-
-  state.carregando = true;
-  if (!state.coletandoGithub) {
-    dom.btnAtualizar.disabled = true;
-    dom.btnAtualizar.dataset.loading = "true";
-  }
-
-  const idsAnteriores = new Set(state.noticias.map((n) => n.id));
+function aplicarPayloadBase(resNoticias, resJogo) {
   let noticiasOk = false;
-
-  const [resNoticias, resJogo] = await Promise.allSettled([
-    fetchJsonSemCache("./data/noticias.json", { commitSha }),
-    fetchJsonSemCache("./data/proximo_jogo.json", { commitSha }),
-  ]);
-
-  if (resNoticias.status === "fulfilled" && resNoticias.value && typeof resNoticias.value === "object") {
+  if (
+    resNoticias.status === "fulfilled" &&
+    resNoticias.value &&
+    typeof resNoticias.value === "object"
+  ) {
     noticiasOk = true;
     const payload = resNoticias.value;
     const listaBruta = Array.isArray(payload.noticias) ? payload.noticias : [];
-
-    // Garante estritamente as 5 fontes permitidas e ordenação cronológica decrescente
-    const listaValida = listaBruta
+    state.baseNoticias = listaBruta
       .filter((item) => item && typeof item.id === "string" && FONTES_PERMITIDAS.includes(item.fonte))
       .toSorted((a, b) => timestampSeguro(b.publicado_em) - timestampSeguro(a.publicado_em));
-
-    state.noticias = listaValida;
-    state.atualizadoEm = typeof payload.atualizado_em === "string" ? payload.atualizado_em : "";
-
-    const contagem = Object.fromEntries(FONTES_PERMITIDAS.map((f) => [f, 0]));
-    for (const item of listaValida) {
-      contagem[item.fonte] += 1;
-    }
-    state.contagemBruta = contagem;
+    state.baseAtualizadoEm = typeof payload.atualizado_em === "string" ? payload.atualizado_em : "";
   }
 
   if (resJogo.status === "fulfilled" && resJogo.value && typeof resJogo.value === "object") {
     state.proximoJogo = resJogo.value;
   }
 
-  state.carregando = false;
-  if (!state.coletandoGithub) {
-    dom.btnAtualizar.disabled = false;
-    delete dom.btnAtualizar.dataset.loading;
-  }
+  return noticiasOk;
+}
 
-  // Se abrir com lista vazia pela primeira vez, faz uma segunda tentativa limpa
-  if (!manual && !silencioso && tentativa === 1 && noticiasOk && state.noticias.length === 0 && !state.jaCarregouUmaVez) {
-    state.jaCarregouUmaVez = true;
+function atualizarEstadoNoticiasMescladas(mescladas, { renderizar = true } = {}) {
+  state.noticias = mescladas;
+  state.contagemBruta = atualizarContagemBruta(mescladas);
+  state.atualizadoEm = obterTimestampExibicao();
+  if (renderizar && dom.viewLeitura.hidden) {
     renderizarTudo();
-    return carregarDados({ manual: false, tentativa: 2 });
+  } else {
+    dom.statusAtualizacao.textContent = state.carregando
+      ? "Buscando novidades..."
+      : formatarDataAtualizacao(state.atualizadoEm);
   }
-
-  state.jaCarregouUmaVez = true;
-  renderizarTudo();
-
-  const novas = state.noticias.filter((n) => !idsAnteriores.has(n.id)).length;
-  if (manual && !silencioso) {
-    if (!noticiasOk) {
-      mostrarToast("Não foi possível atualizar agora");
-    } else if (idsAnteriores.size > 0 && novas > 0) {
-      mostrarToast(novas === 1 ? "1 nova notícia carregada" : `${novas} novas notícias carregadas`);
-    } else {
-      mostrarToast("Lista atualizada");
-    }
-  }
-
-  return { noticiasOk, novas };
 }
 
-function esperar(ms) {
-  return new Promise((resolve) => window.setTimeout(resolve, ms));
-}
+async function sincronizarFontesAoVivo({ silencioso = false } = {}) {
+  if (state.atualizandoAoVivo) return { fontesOk: 0, novas: 0 };
 
-async function dispararColetaGithub() {
-  const repoInfo = detectarRepoGithub();
-  if (!repoInfo || !state.ghToken) {
-    await carregarDados({ manual: true });
-    return;
-  }
-  if (state.coletandoGithub) return;
-
-  const { owner, repo } = repoInfo;
-  const idsAntes = new Set(state.noticias.map((n) => n.id));
-  const headersApi = {
-    Accept: "application/vnd.github+json",
-    Authorization: `Bearer ${state.ghToken}`,
-    "X-GitHub-Api-Version": "2022-11-28",
-    "Content-Type": "application/json",
-  };
-  const baseRepo = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
-
-  state.coletandoGithub = true;
-  dom.btnAtualizar.disabled = true;
-  dom.btnAtualizar.dataset.loading = "true";
+  const token = ++state.liveSyncToken;
+  const idsAnteriores = new Set(state.noticias.map((n) => n.id));
+  state.atualizandoAoVivo = true;
 
   try {
-    // 1. Garante que já exibimos o que houver de mais novo antes do disparo
-    await carregarDados({ manual: false, silencioso: true });
-    dom.statusAtualizacao.textContent = "Coletando no GitHub...";
+    const { candidatos, fontesOk } = await coletarFontesAoVivo();
+    if (token !== state.liveSyncToken) return { fontesOk: 0, novas: 0 };
 
-    const inicioMs = Date.now() - 15000;
-    const respDispatch = await fetch(
-      `${baseRepo}/actions/workflows/${WORKFLOW_FILE}/dispatches`,
-      {
-        method: "POST",
-        headers: headersApi,
-        body: JSON.stringify({ ref: "main" }),
-        signal: AbortSignal.timeout(TEMPO_REQUISICAO_MS),
-      },
-    );
-
-    if (respDispatch.status === 401 || respDispatch.status === 403 || respDispatch.status === 404) {
-      mostrarToast("Token sem permissão. Confira Actions: Read and write em Coleta pelo GitHub.");
-      return;
-    }
-    if (!respDispatch.ok) {
-      mostrarToast(`Não foi possível iniciar a coleta (HTTP ${respDispatch.status})`);
-      return;
+    if (fontesOk > 0) {
+      state.ultimaVerificacaoAoVivoMs = Date.now();
+      state.verificadoAoVivoEm = new Date().toISOString();
     }
 
-    mostrarToast("Coleta iniciada no GitHub (~40s)");
-
-    // 2. Acompanha a execução recém-disparada até concluir
-    let concluida = null;
-    for (let i = 0; i < POLL_MAX_TENTATIVAS; i += 1) {
-      await esperar(POLL_INTERVAL_MS);
-      dom.statusAtualizacao.textContent = "Coletando no GitHub...";
-
-      try {
-        const respRuns = await fetch(
-          `${baseRepo}/actions/workflows/${WORKFLOW_FILE}/runs?event=workflow_dispatch&per_page=3`,
-          {
-            headers: {
-              Accept: "application/vnd.github+json",
-              Authorization: `Bearer ${state.ghToken}`,
-              "X-GitHub-Api-Version": "2022-11-28",
-            },
-            cache: "no-store",
-            signal: AbortSignal.timeout(TEMPO_REQUISICAO_MS),
-          },
-        );
-        if (!respRuns.ok) continue;
-
-        const dataRuns = await respRuns.json();
-        const runs = Array.isArray(dataRuns.workflow_runs) ? dataRuns.workflow_runs : [];
-        const recente = runs.find((run) => Date.parse(run.created_at || "") >= inicioMs);
-        if (recente && recente.status === "completed") {
-          concluida = recente;
-          break;
-        }
-      } catch {
-        // Ignora falha transitória de rede durante o polling
+    if (candidatos.length > 0) {
+      const mescladas = await mesclarComNoticiasAoVivo(state.baseNoticias, candidatos);
+      if (token !== state.liveSyncToken) return { fontesOk, novas: 0 };
+      const novas = mescladas.filter((n) => !idsAnteriores.has(n.id)).length;
+      atualizarEstadoNoticiasMescladas(mescladas, { renderizar: true });
+      if (!silencioso && idsAnteriores.size > 0 && novas > 0 && dom.viewLeitura.hidden) {
+        mostrarToast(novas === 1 ? "1 nova notícia" : `${novas} novas notícias`);
       }
+      return { fontesOk, novas };
     }
 
-    if (!concluida) {
-      await carregarDados({ manual: false, silencioso: true });
-      mostrarToast("Coleta ainda em andamento. Toque em Atualizar em instantes.");
-      return;
-    }
-
-    if (concluida.conclusion !== "success") {
-      mostrarToast("A coleta no GitHub falhou. Verifique a aba Actions.");
-      return;
-    }
-
-    // 3. Busca o SHA mais recente da branch main para evitar qualquer cache de CDN
-    let commitSha = null;
-    try {
-      const respCommit = await fetch(`${baseRepo}/commits/main`, {
-        headers: {
-          Accept: "application/vnd.github+json",
-          Authorization: `Bearer ${state.ghToken}`,
-          "X-GitHub-Api-Version": "2022-11-28",
-        },
-        cache: "no-store",
-        signal: AbortSignal.timeout(TEMPO_REQUISICAO_MS),
-      });
-      if (respCommit.ok) {
-        const commitData = await respCommit.json();
-        if (typeof commitData.sha === "string") commitSha = commitData.sha;
-      }
-    } catch {
-      // Sem SHA, carregarDados cai automaticamente na API raw/fallback
-    }
-
-    await carregarDados({ manual: false, commitSha, silencioso: true });
-    const novasTotal = state.noticias.filter((n) => !idsAntes.has(n.id)).length;
-    if (idsAntes.size > 0 && novasTotal > 0) {
-      mostrarToast(novasTotal === 1 ? "Coleta concluída — 1 nova notícia" : `Coleta concluída — ${novasTotal} novas notícias`);
-    } else {
-      mostrarToast("Coleta concluída — tudo em dia");
-    }
-  } catch {
-    mostrarToast("Não foi possível disparar a coleta no GitHub");
-  } finally {
-    state.coletandoGithub = false;
-    dom.btnAtualizar.disabled = false;
-    delete dom.btnAtualizar.dataset.loading;
+    state.atualizadoEm = obterTimestampExibicao();
     dom.statusAtualizacao.textContent = formatarDataAtualizacao(state.atualizadoEm);
+    return { fontesOk, novas: 0 };
+  } finally {
+    if (token === state.liveSyncToken) {
+      state.atualizandoAoVivo = false;
+    }
   }
+}
+
+async function carregarDados({ manual = false, silencioso = false, esperarAoVivo = false } = {}) {
+  if (state.carregando && manual) return { noticiasOk: false, fontesOk: 0, novas: 0 };
+
+  const idsAntes = new Set(state.noticias.map((n) => n.id));
+  const token = ++state.liveSyncToken;
+  state.carregando = true;
+
+  if (manual) {
+    dom.btnAtualizar.disabled = true;
+    dom.btnAtualizar.dataset.loading = "true";
+    dom.statusAtualizacao.textContent = "Buscando novidades...";
+  }
+
+  let noticiasOk = false;
+  let fontesOk = 0;
+
+  try {
+    if (manual || esperarAoVivo) {
+      const [resNoticias, resJogo, resLive] = await Promise.allSettled([
+        fetchJsonSemCache("./data/noticias.json"),
+        fetchJsonSemCache("./data/proximo_jogo.json"),
+        coletarFontesAoVivo(),
+      ]);
+      if (token !== state.liveSyncToken) return { noticiasOk: false, fontesOk: 0, novas: 0 };
+
+      noticiasOk = aplicarPayloadBase(
+        resNoticias.status === "fulfilled" ? { status: "fulfilled", value: resNoticias.value } : { status: "rejected" },
+        resJogo.status === "fulfilled" ? { status: "fulfilled", value: resJogo.value } : { status: "rejected" },
+      );
+
+      let candidatos = [];
+      if (resLive.status === "fulfilled" && resLive.value) {
+        fontesOk = resLive.value.fontesOk || 0;
+        candidatos = resLive.value.candidatos || [];
+        if (fontesOk > 0) {
+          state.ultimaVerificacaoAoVivoMs = Date.now();
+          state.verificadoAoVivoEm = new Date().toISOString();
+        }
+      }
+
+      const mescladas =
+        candidatos.length > 0
+          ? await mesclarComNoticiasAoVivo(state.baseNoticias, candidatos)
+          : state.baseNoticias;
+      if (token !== state.liveSyncToken) return { noticiasOk, fontesOk, novas: 0 };
+
+      state.carregando = false;
+      state.jaCarregouUmaVez = true;
+      atualizarEstadoNoticiasMescladas(mescladas, { renderizar: true });
+    } else {
+      // Abertura inicial: exibe o JSON imediatamente e busca novidades ao vivo logo em seguida
+      const [resNoticias, resJogo] = await Promise.allSettled([
+        fetchJsonSemCache("./data/noticias.json"),
+        fetchJsonSemCache("./data/proximo_jogo.json"),
+      ]);
+      if (token !== state.liveSyncToken) return { noticiasOk: false, fontesOk: 0, novas: 0 };
+
+      noticiasOk = aplicarPayloadBase(resNoticias, resJogo);
+      state.carregando = false;
+      state.jaCarregouUmaVez = true;
+      atualizarEstadoNoticiasMescladas(state.baseNoticias, { renderizar: true });
+
+      // Dispara checagem ao vivo sem bloquear a primeira pintura
+      sincronizarFontesAoVivo({ silencioso });
+      return { noticiasOk, fontesOk: 0, novas: 0 };
+    }
+  } finally {
+    if (token === state.liveSyncToken) {
+      state.carregando = false;
+    }
+    if (manual) {
+      dom.btnAtualizar.disabled = false;
+      delete dom.btnAtualizar.dataset.loading;
+      dom.statusAtualizacao.textContent = formatarDataAtualizacao(state.atualizadoEm);
+    }
+  }
+
+  const novas = state.noticias.filter((n) => !idsAntes.has(n.id)).length;
+  if (manual && !silencioso) {
+    if (idsAntes.size > 0 && novas > 0) {
+      mostrarToast(novas === 1 ? "1 nova notícia carregada" : `${novas} novas notícias carregadas`);
+    } else if (fontesOk > 0) {
+      mostrarToast("Tudo em dia");
+    } else if (noticiasOk) {
+      mostrarToast("Última coleta carregada");
+    } else {
+      mostrarToast("Não foi possível atualizar agora");
+    }
+  }
+
+  return { noticiasOk, fontesOk, novas };
 }
 
 function aoClicarAtualizar() {
-  if (detectarRepoGithub() && state.ghToken) {
-    dispararColetaGithub();
-  } else {
-    carregarDados({ manual: true });
+  carregarDados({ manual: true });
+}
+
+function verificarAtualizacaoAutomatica() {
+  if (document.visibilityState !== "visible") return;
+  if (state.carregando || state.atualizandoAoVivo) return;
+  if (Date.now() - state.ultimaVerificacaoAoVivoMs < INTERVALO_AUTO_ATUALIZAR_MS) return;
+  carregarDados({ manual: false, silencioso: true, esperarAoVivo: true });
+}
+
+function atualizarTemposRelativosVisiveis() {
+  if (document.visibilityState !== "visible" || !dom.viewLeitura.hidden) return;
+  for (const timeEl of dom.listaNoticias.querySelectorAll("time[data-pub-iso]")) {
+    const iso = timeEl.dataset.pubIso;
+    if (iso) {
+      timeEl.textContent = formatarDataHumana(iso);
+    }
   }
 }
 
@@ -1307,6 +2021,7 @@ function criarItemNoticia(item) {
 
   const timeEl = document.createElement("time");
   timeEl.dateTime = item.publicado_em || "";
+  timeEl.dataset.pubIso = item.publicado_em || "";
   timeEl.title = formatarData(item.publicado_em);
   timeEl.textContent = formatarDataHumana(item.publicado_em);
 
@@ -1492,8 +2207,8 @@ function renderizarArquivadas() {
 }
 
 function renderizarTudo() {
-  dom.statusAtualizacao.textContent = state.coletandoGithub
-    ? "Coletando no GitHub..."
+  dom.statusAtualizacao.textContent = state.carregando
+    ? "Buscando novidades..."
     : formatarDataAtualizacao(state.atualizadoEm);
   renderizarProximoJogo();
 
@@ -1518,24 +2233,6 @@ dom.btnFonteMenor?.addEventListener("click", () => {
 
 dom.btnFonteMaior?.addEventListener("click", () => {
   aplicarTamanhoFonte(state.tamanhoFonteIdx + 1);
-});
-
-dom.formGhToken?.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const valor = (dom.inputGhToken?.value || "").trim();
-  if (!valor) {
-    mostrarToast("Cole um token válido do GitHub");
-    return;
-  }
-  salvarGhToken(valor);
-  if (dom.inputGhToken) dom.inputGhToken.value = "";
-  mostrarToast("Token salvo neste aparelho");
-});
-
-dom.btnRemoverToken?.addEventListener("click", () => {
-  salvarGhToken("");
-  if (dom.inputGhToken) dom.inputGhToken.value = "";
-  mostrarToast("Token removido deste aparelho");
 });
 
 for (const btn of dom.filterButtons) {
@@ -1590,13 +2287,33 @@ window.addEventListener("storage", (event) => {
     state.ocultas = carregarOcultas();
     atualizarBotaoLidaLeitor();
     renderizarTudo();
-  } else if (event.key === STORAGE_GH_TOKEN) {
-    state.ghToken = carregarGhToken();
-    atualizarUiToken();
   } else if (event.key === STORAGE_FONTE) {
     aplicarTamanhoFonte(carregarTamanhoFonte());
   }
 });
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    verificarAtualizacaoAutomatica();
+  }
+});
+
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) {
+    verificarAtualizacaoAutomatica();
+  }
+});
+
+window.setInterval(() => {
+  atualizarTemposRelativosVisiveis();
+  if (
+    document.visibilityState === "visible" &&
+    dom.viewLeitura.hidden &&
+    Date.now() - state.ultimaVerificacaoAoVivoMs >= INTERVALO_REFRESH_ABERTO_MS
+  ) {
+    verificarAtualizacaoAutomatica();
+  }
+}, 60 * 1000);
 
 if ("serviceWorker" in navigator) {
   const { protocol, hostname } = window.location;
@@ -1628,5 +2345,4 @@ if ("serviceWorker" in navigator) {
 }
 
 aplicarTamanhoFonte(state.tamanhoFonteIdx);
-atualizarUiToken();
 carregarDados();

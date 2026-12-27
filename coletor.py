@@ -38,6 +38,7 @@ import time
 from typing import Any
 import unicodedata
 from urllib.parse import parse_qsl, quote, urlencode, urlparse, urlunparse
+import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 
 import feedparser
@@ -198,6 +199,9 @@ PARAMS_RASTREAMENTO_EXATOS = {
 FONTES_CONFIG: dict[str, dict[str, Any]] = {
     "ge": {
         "dominios": {"ge.globo.com"},
+        "falkor_urls": [
+            "https://falkor-cda.bastian.globo.com/tenants/ge/instances/6eb9915a-21e1-416a-9305-87d9758a2a25/posts/page/1",
+        ],
         "rss_direto": ["https://ge.globo.com/rss/ge/futebol/times/botafogo/"],
         "rss_google": [
             "https://news.google.com/rss/search?"
@@ -213,6 +217,10 @@ FONTES_CONFIG: dict[str, dict[str, Any]] = {
     },
     "O Globo": {
         "dominios": {"oglobo.globo.com"},
+        "falkor_urls": [
+            "https://falkor-cda.bastian.globo.com/tenants/oglobo/instances/95f5499c-7720-4894-9970-f3e514c9c2fc/posts/page/1",
+            "https://falkor-cda.bastian.globo.com/tenants/oglobo/instances/95f5499c-7720-4894-9970-f3e514c9c2fc/posts/page/2",
+        ],
         "rss_direto": [],
         "rss_google": [
             "https://news.google.com/rss/search?"
@@ -238,6 +246,10 @@ FONTES_CONFIG: dict[str, dict[str, Any]] = {
     },
     "ESPN": {
         "dominios": {"espn.com.br", "www.espn.com.br"},
+        "espn_news_url": (
+            "https://site.api.espn.com/apis/site/v2/sports/soccer/all/news"
+            "?team=6086&lang=pt&region=br&limit=20"
+        ),
         "rss_direto": [],
         "rss_google": [
             "https://news.google.com/rss/search?"
@@ -255,10 +267,12 @@ FONTES_CONFIG: dict[str, dict[str, Any]] = {
             "/futebol/time/resultados",
             "/futebol/time/estatisticas",
             "/futebol/time/_/id/",
+            "/video/clip/",
         ),
     },
     "Lance!": {
         "dominios": {"lance.com.br", "www.lance.com.br"},
+        "news_sitemap_url": "https://www.lance.com.br/sitemap-news.xml",
         "rss_direto": [],
         "rss_google": [
             "https://news.google.com/rss/search?"
@@ -272,12 +286,21 @@ FONTES_CONFIG: dict[str, dict[str, Any]] = {
             "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
         ],
         "dedicada": False,
+        "complementar_com_google": True,
         "complementar_se_menor_que": 3,
         "paths_excluidos": (
             "/agenda-de-jogos",
         ),
     },
 }
+
+# API pública da ESPN para corpo completo da reportagem e limpeza de tags de embed
+URL_ESPN_STORY_TEMPLATE = "https://now.core.api.espn.com/v1/sports/news/{espn_id}?lang=pt&region=br"
+PADRAO_ESPN_ID = re.compile(r"/(?:news|artigo/_/id)/(\d+)")
+PADRAO_TAGS_EMBED_ESPN = re.compile(
+    r"</?(?:video|photo|inline|tweet|instagram|alsosee|chart|poll|podcast)[0-9]*\s*/?>",
+    flags=re.IGNORECASE,
+)
 
 # Sufixos adicionados pelo Google Notícias ao final dos títulos
 PADROES_SUFIXO_FONTE = re.compile(
@@ -712,13 +735,142 @@ def baixar_feed(url: str, sessao: requests.Session) -> list[dict[str, Any]]:
     return itens
 
 
+def baixar_falkor(url: str, sessao: requests.Session) -> list[dict[str, Any]]:
+    """Baixa notícias diretamente da API pública Falkor (ge e O Globo)."""
+    resp = sessao.get(url, timeout=TIMEOUT_HTTP)
+    resp.raise_for_status()
+    dados = resp.json()
+
+    itens: list[dict[str, Any]] = []
+    for item in dados.get("items", []):
+        if not isinstance(item, dict) or item.get("type") != "materia":
+            continue
+        conteudo = item.get("content") or {}
+        if not isinstance(conteudo, dict):
+            continue
+        titulo = limpar_titulo(str(conteudo.get("title", "")))
+        link = str(conteudo.get("url", "")).strip()
+        dt_pub = _parse_iso_seguro(str(item.get("publication", "")))
+
+        if not titulo or not link or dt_pub is None:
+            continue
+        itens.append({"titulo": titulo, "link": link, "dt": dt_pub})
+    return itens
+
+
+def _extrair_espn_id(texto: str) -> str | None:
+    """Extrai o identificador numérico de uma matéria da ESPN a partir de URL ou API."""
+    if not texto:
+        return None
+    match = PADRAO_ESPN_ID.search(texto)
+    return match.group(1) if match else None
+
+
+def baixar_espn_news_api(url: str, sessao: requests.Session) -> list[dict[str, Any]]:
+    """Baixa notícias do Botafogo diretamente da API pública de notícias da ESPN."""
+    resp = sessao.get(url, timeout=TIMEOUT_HTTP)
+    resp.raise_for_status()
+    dados = resp.json()
+
+    itens: list[dict[str, Any]] = []
+    for art in dados.get("articles", []):
+        if not isinstance(art, dict):
+            continue
+        if art.get("type") == "Media":
+            continue
+        titulo = limpar_titulo(str(art.get("headline", "")))
+        links = art.get("links") or {}
+        link = str((links.get("web") or {}).get("href", "")).strip()
+        dt_pub = _parse_iso_seguro(str(art.get("published", "")))
+
+        if not titulo or not link or dt_pub is None:
+            continue
+
+        api_links = links.get("api") or {}
+        api_self = str((api_links.get("self") or {}).get("href", ""))
+        api_news = str((api_links.get("news") or {}).get("href", ""))
+        espn_id = _extrair_espn_id(api_self) or _extrair_espn_id(api_news) or _extrair_espn_id(link)
+
+        itens.append({"titulo": titulo, "link": link, "dt": dt_pub, "espn_id": espn_id})
+    return itens
+
+
+def baixar_news_sitemap(url: str, sessao: requests.Session) -> list[dict[str, Any]]:
+    """Baixa e interpreta um sitemap Google News XML oficial (ex.: Lance!)."""
+    resp = sessao.get(url, timeout=TIMEOUT_HTTP)
+    resp.raise_for_status()
+    root = ET.fromstring(resp.content)
+    ns = {
+        "sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
+        "news": "http://www.google.com/schemas/sitemap-news/0.9",
+    }
+
+    itens: list[dict[str, Any]] = []
+    for url_el in root.findall("sm:url", ns):
+        link = (url_el.findtext("sm:loc", "", ns) or "").strip()
+        titulo = limpar_titulo(url_el.findtext("news:news/news:title", "", ns) or "")
+        pub_str = (url_el.findtext("news:news/news:publication_date", "", ns) or "").strip()
+        dt_pub = _parse_iso_seguro(pub_str)
+
+        if not titulo or not link or dt_pub is None:
+            continue
+        itens.append({"titulo": titulo, "link": link, "dt": dt_pub})
+    return itens
+
+
+def _contar_pre_validos(brutos: list[dict[str, Any]], cfg: dict[str, Any]) -> int:
+    """Conta itens brutos com menção ao Botafogo (evita que ruído trave o fallback)."""
+    if cfg.get("dedicada"):
+        return len(brutos)
+    termos = ("botafogo", "glorioso", "alvinegro", "nilton santos", "engenhao")
+    vistos: set[str] = set()
+    total = 0
+    for item in brutos:
+        link = item.get("link", "")
+        if link in vistos:
+            continue
+        t_norm = normalizar_titulo(item.get("titulo", ""))
+        p_norm = remover_acentos(urlparse(link).path).lower()
+        if any(t in t_norm or t in p_norm for t in termos):
+            vistos.add(link)
+            total += 1
+    return total
+
+
 def coletar_fonte(fonte: str) -> list[dict[str, Any]]:
     """Coleta, resolve URLs e valida itens de uma única fonte."""
     cfg = FONTES_CONFIG[fonte]
     sessao = obter_sessao()
     brutos: list[dict[str, Any]] = []
 
-    # Tenta feeds RSS diretos primeiro
+    # 1. APIs diretas em JSON (Globo Falkor para ge e O Globo)
+    for falkor_url in cfg.get("falkor_urls", []):
+        try:
+            encontrados = baixar_falkor(falkor_url, sessao)
+            brutos.extend(encontrados)
+            logger.info("[%s] Falkor JSON retornou %d matérias.", fonte, len(encontrados))
+        except Exception as exc:
+            logger.warning("[%s] Falha no Falkor JSON (%s): %s", fonte, falkor_url, exc)
+
+    # 2. API pública de notícias da ESPN
+    if cfg.get("espn_news_url"):
+        try:
+            encontrados = baixar_espn_news_api(cfg["espn_news_url"], sessao)
+            brutos.extend(encontrados)
+            logger.info("[%s] ESPN News API retornou %d matérias.", fonte, len(encontrados))
+        except Exception as exc:
+            logger.warning("[%s] Falha na ESPN News API: %s", fonte, exc)
+
+    # 3. Sitemap Google News oficial (Lance!)
+    if cfg.get("news_sitemap_url"):
+        try:
+            encontrados = baixar_news_sitemap(cfg["news_sitemap_url"], sessao)
+            brutos.extend(encontrados)
+            logger.info("[%s] Sitemap de notícias retornou %d itens brutos.", fonte, len(encontrados))
+        except Exception as exc:
+            logger.warning("[%s] Falha no sitemap de notícias: %s", fonte, exc)
+
+    # 4. Feeds RSS diretos (ge e FogãoNET)
     for rss_url in cfg.get("rss_direto", []):
         try:
             encontrados = baixar_feed(rss_url, sessao)
@@ -727,11 +879,18 @@ def coletar_fonte(fonte: str) -> list[dict[str, Any]]:
         except Exception as exc:
             logger.warning("[%s] Falha no RSS direto (%s): %s", fonte, rss_url, exc)
 
-    # Usa Google Notícias RSS se não houver RSS direto ou se o direto falhou/veio vazio
-    if not brutos and cfg.get("rss_google"):
-        minimo = cfg.get("complementar_se_menor_que", 0)
+    # 5. Google Notícias RSS como fallback ou complemento (ex.: histórico >48h do Lance!)
+    minimo = cfg.get("complementar_se_menor_que", 0)
+    pre_validos = _contar_pre_validos(brutos, cfg)
+    precisa_google = bool(cfg.get("rss_google")) and (
+        not brutos
+        or (cfg.get("complementar_com_google") and pre_validos < MAX_ITENS_POR_FONTE)
+        or pre_validos < minimo
+    )
+    if precisa_google:
         for idx, rss_url in enumerate(cfg["rss_google"]):
-            if idx > 0 and len(brutos) >= minimo:
+            pre_validos = _contar_pre_validos(brutos, cfg)
+            if idx > 0 and pre_validos >= minimo:
                 break
             try:
                 encontrados = baixar_feed(rss_url, sessao)
@@ -753,13 +912,18 @@ def coletar_fonte(fonte: str) -> list[dict[str, Any]]:
     for item in brutos:
         if item["dt"] < limite_idade:
             continue
-        if item["link"] in vistos_brutos:
+        link_chave = normalizar_url(item["link"]) or item["link"]
+        if link_chave in vistos_brutos:
             continue
-        vistos_brutos.add(item["link"])
-        # Pré-filtro de título para evitar resolver URLs claramente fora de assunto
+        vistos_brutos.add(link_chave)
+        # Pré-filtro de título/caminho para evitar resolver URLs claramente fora de assunto
         if not cfg.get("dedicada"):
             t_norm = normalizar_titulo(item["titulo"])
-            if not any(termo in t_norm for termo in ("botafogo", "glorioso", "alvinegro", "nilton santos", "engenhao")):
+            p_norm = remover_acentos(urlparse(item["link"]).path).lower()
+            if not any(
+                termo in t_norm or termo in p_norm
+                for termo in ("botafogo", "glorioso", "alvinegro", "nilton santos", "engenhao")
+            ):
                 continue
         filtrados_pre.append(item)
         if len(filtrados_pre) >= MAX_ITENS_POR_FONTE:
@@ -779,15 +943,19 @@ def coletar_fonte(fonte: str) -> list[dict[str, Any]]:
             logger.debug("[%s] Item descartado (não é Botafogo-RJ): %s", fonte, item["titulo"])
             continue
 
-        candidatos.append(
-            {
-                "titulo": item["titulo"],
-                "fonte": fonte,
-                "url": url_final,
-                "dt": item["dt"],
-                "publicado_em": item["dt"].isoformat(),
-            }
-        )
+        cand: dict[str, Any] = {
+            "titulo": item["titulo"],
+            "fonte": fonte,
+            "url": url_final,
+            "dt": item["dt"],
+            "publicado_em": item["dt"].isoformat(),
+        }
+        if fonte == "ESPN":
+            espn_id = item.get("espn_id") or _extrair_espn_id(url_final)
+            if espn_id:
+                cand["espn_id"] = espn_id
+
+        candidatos.append(cand)
 
     logger.info("[%s] %d itens válidos após resolução e validação.", fonte, len(candidatos))
     return candidatos
@@ -1042,38 +1210,97 @@ def limpar_texto_extraido(texto: str | None, titulo: str = "") -> str | None:
     return resultado
 
 
+def extrair_texto_espn_api(
+    espn_id: str,
+    titulo: str,
+    dt_atual: datetime,
+    sessao: requests.Session,
+) -> tuple[str | None, datetime]:
+    """Extrai o texto completo de matérias da ESPN pela API pública now.core.api.espn.com."""
+    url_story = URL_ESPN_STORY_TEMPLATE.format(espn_id=espn_id)
+    resp = sessao.get(url_story, timeout=TIMEOUT_HTTP)
+    if resp.status_code >= 400:
+        return None, dt_atual
+
+    dados = resp.json()
+    headlines = dados.get("headlines") or []
+    hl = headlines[0] if isinstance(headlines, list) and headlines else dados
+    if not isinstance(hl, dict):
+        return None, dt_atual
+
+    dt_refinado = dt_atual
+    dt_pub = _parse_iso_seguro(str(hl.get("published", "")))
+    if dt_pub is not None:
+        agora = datetime.now(FUSO_BRASILIA)
+        if dt_pub <= agora + timedelta(minutes=10) and abs((dt_pub - dt_atual).total_seconds()) <= 7 * 86400:
+            dt_refinado = dt_pub
+
+    story_html = str(hl.get("story") or "").strip()
+    if not story_html:
+        return None, dt_refinado
+
+    story_html = PADRAO_TAGS_EMBED_ESPN.sub("", story_html)
+    try:
+        tree = lxml_html.fromstring(f"<div>{story_html}</div>")
+    except Exception:
+        return None, dt_refinado
+
+    blocos: list[str] = []
+    for el in tree.xpath("//p | //h2 | //h3 | //li"):
+        texto = el.text_content().replace("\xa0", " ")
+        texto = re.sub(r"\s+", " ", texto).strip()
+        if texto:
+            blocos.append(texto)
+
+    texto_limpo = limpar_texto_extraido("\n".join(blocos), titulo=titulo)
+    return texto_limpo, dt_refinado
+
+
 def extrair_texto_completo(item: dict[str, Any]) -> dict[str, Any]:
-    """Baixa a página com User-Agent iPhone/Safari, refina a data e extrai texto limpo."""
+    """Baixa a página com User-Agent iPhone/Safari (ou API pública ESPN), refina data e extrai texto."""
     sessao = obter_sessao()
     url = item["url"]
     texto_limpo: str | None = None
     publicado_em = item["publicado_em"]
 
-    try:
-        resp = sessao.get(url, timeout=TIMEOUT_HTTP, allow_redirects=True)
-        # Se redirecionar para um domínio proibido ou paywall/erro HTTP, não extrai
-        if resp.status_code < 400 and not url_proibida(resp.url):
-            # Garante decodificação UTF-8 correta quando o servidor omite charset
-            if resp.encoding is None or resp.encoding.lower() == "iso-8859-1":
-                resp.encoding = resp.apparent_encoding or "utf-8"
+    # Para ESPN, a API pública devolve o texto integral sem bloqueio WAF CloudFront 202
+    if item["fonte"] == "ESPN":
+        espn_id = item.get("espn_id") or _extrair_espn_id(url)
+        if espn_id:
+            try:
+                texto_espn, dt_espn = extrair_texto_espn_api(espn_id, item["titulo"], item["dt"], sessao)
+                publicado_em = dt_espn.isoformat()
+                if texto_espn:
+                    texto_limpo = texto_espn
+            except Exception as exc:
+                logger.debug("[ESPN] Falha ao extrair texto via API (%s): %s", espn_id, exc)
 
-            html_bruto = resp.text
-            dt_refinado = extrair_data_da_pagina(html_bruto, item["dt"])
-            publicado_em = dt_refinado.isoformat()
+    if not texto_limpo:
+        try:
+            resp = sessao.get(url, timeout=TIMEOUT_HTTP, allow_redirects=True)
+            # Se redirecionar para um domínio proibido ou paywall/erro HTTP, não extrai
+            if resp.status_code < 400 and not url_proibida(resp.url):
+                # Garante decodificação UTF-8 correta quando o servidor omite charset
+                if resp.encoding is None or resp.encoding.lower() == "iso-8859-1":
+                    resp.encoding = resp.apparent_encoding or "utf-8"
 
-            html_limpo = limpar_html_antes_extracao(html_bruto)
-            extraido = trafilatura.extract(
-                html_limpo,
-                url=url,
-                include_comments=False,
-                include_tables=False,
-                no_fallback=False,
-                favor_precision=True,
-                deduplicate=True,
-            )
-            texto_limpo = limpar_texto_extraido(extraido, titulo=item["titulo"])
-    except Exception as exc:
-        logger.debug("[%s] Falha ao extrair texto de %s: %s", item["fonte"], url, exc)
+                html_bruto = resp.text
+                dt_refinado = extrair_data_da_pagina(html_bruto, item["dt"])
+                publicado_em = dt_refinado.isoformat()
+
+                html_limpo = limpar_html_antes_extracao(html_bruto)
+                extraido = trafilatura.extract(
+                    html_limpo,
+                    url=url,
+                    include_comments=False,
+                    include_tables=False,
+                    no_fallback=False,
+                    favor_precision=True,
+                    deduplicate=True,
+                )
+                texto_limpo = limpar_texto_extraido(extraido, titulo=item["titulo"])
+        except Exception as exc:
+            logger.debug("[%s] Falha ao extrair texto de %s: %s", item["fonte"], url, exc)
 
     doc_id = hashlib.sha256(url.encode("utf-8")).hexdigest()[:16]
     return {

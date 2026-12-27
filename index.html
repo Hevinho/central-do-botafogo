@@ -34,8 +34,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="app.js?v=4" type="module"></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="app.js?v=5" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Ir para o conteúdo</a>
@@ -146,40 +146,6 @@
               </div>
               <ul id="lista-arquivadas" class="archive-list"></ul>
               <p id="arquivadas-vazio" class="archive-empty">Nenhuma notícia lida ou descartada.</p>
-            </div>
-          </details>
-
-          <details id="secao-coleta-remota" class="archive-details">
-            <summary class="archive-summary">
-              <span class="archive-summary-label">Coleta pelo GitHub</span>
-              <span id="status-token-gh" class="archive-count">Opcional</span>
-            </summary>
-            <div class="archive-body">
-              <p class="token-hint">
-                Salve um token Fine-Grained do GitHub (apenas com permissão <strong>Actions: Read and write</strong> neste repositório) para que o botão <strong>Atualizar</strong> dispare uma nova coleta na hora. O token fica salvo somente neste aparelho.
-              </p>
-              <form id="form-gh-token" class="token-form">
-                <label for="input-gh-token" class="token-label">Token do GitHub</label>
-                <input
-                  type="password"
-                  id="input-gh-token"
-                  class="token-input"
-                  autocomplete="off"
-                  spellcheck="false"
-                  autocapitalize="off"
-                  placeholder="github_pat_..."
-                >
-                <div class="token-actions">
-                  <button type="submit" class="refresh-btn">Salvar token</button>
-                  <button type="button" id="btn-remover-token" class="secondary-btn" hidden>Remover</button>
-                  <a
-                    class="micro-action token-link"
-                    href="https://github.com/settings/personal-access-tokens/new"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >Criar token no GitHub <span aria-hidden="true">↗</span></a>
-                </div>
-              </form>
             </div>
           </details>
         </footer>

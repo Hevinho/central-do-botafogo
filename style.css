@@ -769,7 +769,7 @@
     }
   }
 
-  /* Seções recolhidas no rodapé: Lidas / Descartadas e Coleta pelo GitHub */
+  /* Seção recolhida no rodapé: Lidas / Descartadas */
   .archive-footer {
     margin-block-start: 1.75rem;
     display: flex;
@@ -782,54 +782,6 @@
     border-radius: var(--radius-md);
     background-color: var(--surface);
     overflow: clip;
-  }
-
-  .token-hint {
-    padding-block-start: 0.85rem;
-    font-size: 0.82rem;
-    line-height: 1.48;
-    color: var(--ink-2);
-  }
-
-  .token-form {
-    margin-block-start: 0.85rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .token-label {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--ink);
-  }
-
-  .token-input {
-    inline-size: 100%;
-    min-block-size: 2.5rem;
-    padding: 0.5rem 0.75rem;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-sm);
-    background-color: var(--bg);
-    color: var(--ink);
-    font-size: 0.9rem;
-
-    &::placeholder {
-      color: var(--ink-3);
-    }
-  }
-
-  .token-actions {
-    margin-block-start: 0.25rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.55rem 0.75rem;
-  }
-
-  .token-link {
-    font-size: 0.78rem;
-    color: var(--ink-2);
   }
 
   .archive-summary {

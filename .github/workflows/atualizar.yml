@@ -2,10 +2,8 @@ name: Atualizar notícias do Botafogo
 
 on:
   schedule:
-    # A cada 30 min das 06h17 às 23h47 (horário de Brasília, UTC-3)
-    - cron: "17,47 0-2,9-23 * * *"
-    # Coleta extra na madrugada (02h17 BRT) para jogos noturnos
-    - cron: "17 5 * * *"
+    # A cada 30 min em minutos fora de pico (:25 e :55) para reduzir fila no GitHub Actions
+    - cron: "25,55 * * * *"
   workflow_dispatch: {}
 
 permissions:
