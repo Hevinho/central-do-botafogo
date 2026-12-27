@@ -138,6 +138,9 @@ const STOPWORDS_DEDUP = new Set([
 ]);
 
 // Fontes públicas acessíveis diretamente pelo navegador (CORS aberto, sem preflight)
+const URL_CORS_PROXY_PREFIX = "https://proxy.cors.dev/";
+const URL_RSS_FOGAONET = "https://www.fogaonet.com/feed/";
+const URL_RSS_GE = "https://ge.globo.com/rss/ge/futebol/times/botafogo/";
 const URL_FALKOR_GE =
   "https://falkor-cda.bastian.globo.com/tenants/ge/instances/6eb9915a-21e1-416a-9305-87d9758a2a25/posts/page/1";
 const URL_FALKOR_OGLOBO =
@@ -171,17 +174,30 @@ const PADROES_LINHA_BOILERPLATE = [
   /^\s*(?:leia\s+mais|leia\s+tamb[eé]m|veja\s+tamb[eé]m|confira\s+tamb[eé]m|assista)\s*:.*$/i,
 ];
 const PADROES_BYLINE_INICIAL = [
+  /^\s*por:\s*fog[aã]onet\b.*$/i,
   /^\s*por\s+o\s+globo\b.*$/i,
   /^\s*por\s+ge\b.*$/i,
   /^\s*por\s+reda[cç][aã]o\b.*$/i,
   /^\s*por\s+.+\s+—\s+.*$/i,
   /^\s*atualizado\b.*$/i,
+  /^\s*\d{2}\/\d{2}\/\d{2,4}\s+[àa]s\s+\d{2}:\d{2}.*$/i,
   /^\s*\d{2}\/\d{2}\/\d{4}\s+\d{2}h\d{2}.*$/,
   /^\s*compartilhar\s*$/i,
   /^\s*whatsapp\s*$/i,
 ];
 const PADRAO_LEGENDA_FOTO_INICIO = /^\s*(?:foto|cr[eé]dito)\s*:/i;
 const PADRAO_LEGENDA_FOTO_MEIO = /(?:—|–|-)\s*foto\s*:/i;
+const TERMOS_PAYWALL_BLOCO = [
+  "exclusivo para assinantes",
+  "assine para continuar lendo",
+  "cadastre-se gratuitamente para ler",
+  "faça login para ler esta matéria",
+  "você atingiu o limite de matérias",
+  "este conteúdo é exclusivo para assinantes",
+  "enable javascript and cookies to continue",
+  "just a moment...",
+  "acesso negado",
+];
 
 const STORAGE_OCULTAS = "central_botafogo_ocultas_v1";
 const STORAGE_FONTE = "central_botafogo_fonte_v1";
@@ -192,7 +208,7 @@ const MAX_IDADE_DIAS = 10;
 const JANELA_DEDUP_HORAS = 48;
 const MIN_CARACTERES_TEXTO = 350;
 const LIMIAR_SIMILARIDADE = 0.68;
-const MAX_ENRIQUECIMENTO_ESPN = 5;
+const MAX_ENRIQUECIMENTO_AO_VIVO = 6;
 const TEMPO_TOAST_MS = 6000;
 const TEMPO_TOAST_AUTO_LIDA_MS = 2200;
 const TEMPO_REQUISICAO_MS = 12000;
@@ -948,21 +964,15 @@ function saoDuplicatas(normA, tokensA, msA, normB, tokensB, msB) {
   return contencao >= 0.65 && (sim >= 0.45 || jaccard >= 0.5);
 }
 
-function extrairTextoLimpoEspnHtml(storyHtml, titulo = "") {
-  const bruto = String(storyHtml || "").trim();
-  if (!bruto) return null;
-
-  const semEmbeds = bruto.replace(PADRAO_TAGS_EMBED_ESPN, "");
-  let doc;
-  try {
-    doc = new DOMParser().parseFromString(`<div>${semEmbeds}</div>`, "text/html");
-  } catch {
+function limparParagrafosExtraidos(paragrafosBrutos, titulo = "") {
+  const brutoJunto = paragrafosBrutos.join(" ").toLowerCase();
+  if (brutoJunto.length < 900 && TERMOS_PAYWALL_BLOCO.some((t) => brutoJunto.includes(t))) {
     return null;
   }
 
   const paragrafos = [];
-  for (const el of doc.querySelectorAll("p, h2, h3, li")) {
-    const linha = (el.textContent || "").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
+  for (const bruto of paragrafosBrutos) {
+    const linha = String(bruto || "").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
     if (!linha) continue;
     if (PADROES_LINHA_BOILERPLATE.some((padrao) => padrao.test(linha))) continue;
     if (
@@ -1003,7 +1013,30 @@ function extrairTextoLimpoEspnHtml(storyHtml, titulo = "") {
   }
 
   const texto = finais.join("\n\n").trim();
-  return texto.length >= MIN_CARACTERES_TEXTO ? texto : null;
+  if (texto.length < MIN_CARACTERES_TEXTO) return null;
+  const topoLower = texto.toLowerCase().slice(0, 400);
+  if (texto.length < 700 && TERMOS_PAYWALL_BLOCO.some((t) => topoLower.includes(t))) {
+    return null;
+  }
+  return texto;
+}
+
+function extrairTextoLimpoEspnHtml(storyHtml, titulo = "") {
+  const bruto = String(storyHtml || "").trim();
+  if (!bruto) return null;
+
+  const semEmbeds = bruto.replace(PADRAO_TAGS_EMBED_ESPN, "");
+  let doc;
+  try {
+    doc = new DOMParser().parseFromString(`<div>${semEmbeds}</div>`, "text/html");
+  } catch {
+    return null;
+  }
+
+  const paragrafosBrutos = Array.from(doc.querySelectorAll("p, h2, h3, li")).map(
+    (el) => el.textContent || "",
+  );
+  return limparParagrafosExtraidos(paragrafosBrutos, titulo);
 }
 
 // ---------------------------------------------------------------------------
@@ -1050,10 +1083,50 @@ function mapearItensRss2Json(dados, fonte) {
   return lista;
 }
 
+function parseXmlRss(xmlText, fonte) {
+  const doc = new DOMParser().parseFromString(String(xmlText || ""), "text/xml");
+  if (doc.querySelector("parsererror")) {
+    throw new Error(`XML RSS inválido para ${fonte}`);
+  }
+
+  const lista = [];
+  for (const node of doc.querySelectorAll("item")) {
+    const titulo = limparTitulo(node.querySelector("title")?.textContent || "");
+    const url = normalizarUrl((node.querySelector("link")?.textContent || "").trim());
+    const pubRaw = (node.querySelector("pubDate")?.textContent || "").trim();
+    const publicado_em = parseIsoSeguro(pubRaw);
+    if (!titulo || !url || !publicado_em) continue;
+    lista.push({ titulo, fonte, url, publicado_em });
+  }
+  return lista;
+}
+
 async function buscarAoVivoGe() {
-  const resp = await fetchComTimeout(URL_FALKOR_GE);
-  const dados = await resp.json();
-  return { ok: true, itens: mapearItensFalkor(dados, "ge") };
+  const rssUrl = `${URL_CORS_PROXY_PREFIX}${URL_RSS_GE}?t=${Math.floor(Date.now() / 30000)}`;
+  const [resFalkor, resRss] = await Promise.allSettled([
+    fetchComTimeout(URL_FALKOR_GE).then((r) => r.json()),
+    fetchComTimeout(rssUrl).then((r) => r.text()),
+  ]);
+
+  const itens = [];
+  let ok = false;
+  if (resFalkor.status === "fulfilled") {
+    ok = true;
+    itens.push(...mapearItensFalkor(resFalkor.value, "ge"));
+  }
+  if (resRss.status === "fulfilled") {
+    try {
+      const rssItens = parseXmlRss(resRss.value, "ge");
+      if (rssItens.length > 0) {
+        ok = true;
+        itens.push(...rssItens);
+      }
+    } catch {
+      // Mantém resultados do Falkor se o XML falhar
+    }
+  }
+  if (!ok) throw new Error("ge indisponível");
+  return { ok: true, itens };
 }
 
 async function buscarAoVivoOGlobo() {
@@ -1063,6 +1136,19 @@ async function buscarAoVivoOGlobo() {
 }
 
 async function buscarAoVivoFogaoNet() {
+  // Primário: RSS XML direto via proxy.cors.dev (sem cache de 1h do rss2json)
+  try {
+    const rssUrl = `${URL_CORS_PROXY_PREFIX}${URL_RSS_FOGAONET}?t=${Math.floor(Date.now() / 15000)}`;
+    const resp = await fetchComTimeout(rssUrl);
+    const xmlText = await resp.text();
+    const itens = parseXmlRss(xmlText, "FogãoNET");
+    if (itens.length > 0) {
+      return { ok: true, itens };
+    }
+  } catch {
+    // Fallback para rss2json se o proxy oscilar
+  }
+
   const resp = await fetchComTimeout(URL_RSS2JSON_FOGAONET);
   const dados = await resp.json();
   if (dados?.status !== "ok") throw new Error("rss2json indisponível");
@@ -1106,6 +1192,39 @@ async function buscarAoVivoLance() {
     itens.push({ titulo, fonte: "Lance!", url, publicado_em });
   }
   return { ok: true, itens };
+}
+
+async function enriquecerNoticiaHtmlAoVivo(item) {
+  if (!item || (item.fonte !== "FogãoNET" && item.fonte !== "ge")) return item;
+  try {
+    const resp = await fetchComTimeout(`${URL_CORS_PROXY_PREFIX}${item.url}`, {}, 6000);
+    const htmlText = await resp.text();
+    const doc = new DOMParser().parseFromString(htmlText, "text/html");
+    for (const el of doc.querySelectorAll("script, style, aside, nav, footer, figcaption, figure, iframe")) {
+      el.remove();
+    }
+
+    let nodes = [];
+    if (item.fonte === "FogãoNET") {
+      nodes = Array.from(doc.querySelectorAll(".fn-post__content p, .fn-post-body p"));
+      if (nodes.length === 0) {
+        nodes = Array.from(doc.querySelectorAll("article p"));
+      }
+    } else if (item.fonte === "ge") {
+      nodes = Array.from(doc.querySelectorAll("article p.content-text__container"));
+    }
+
+    const texto = limparParagrafosExtraidos(
+      nodes.map((el) => el.textContent || ""),
+      item.titulo,
+    );
+    if (texto) {
+      return { ...item, texto_completo: true, texto };
+    }
+    return item;
+  } catch {
+    return item;
+  }
 }
 
 async function enriquecerNoticiaEspn(item) {
@@ -1285,13 +1404,18 @@ async function mesclarComNoticiasAoVivo(baseNoticias, liveCandidatos) {
     assinaturasNovos.push({ norm, tokens, ms: cand.ms });
   }
 
-  // Enriquece até 5 matérias novas da ESPN com texto completo pela API pública
-  let orcamentoEspn = MAX_ENRIQUECIMENTO_ESPN;
+  // Enriquece até 6 matérias novas ao vivo (ESPN via API, FogãoNET e ge via HTML limpo)
+  let orcamentoAoVivo = MAX_ENRIQUECIMENTO_AO_VIVO;
   const novosEnriquecidos = await Promise.all(
     novosAceitos.map(async (item) => {
-      if (item.fonte === "ESPN" && item.espnId && orcamentoEspn > 0) {
-        orcamentoEspn -= 1;
+      if (orcamentoAoVivo <= 0) return item;
+      if (item.fonte === "ESPN" && item.espnId) {
+        orcamentoAoVivo -= 1;
         return enriquecerNoticiaEspn(item);
+      }
+      if (item.fonte === "FogãoNET" || item.fonte === "ge") {
+        orcamentoAoVivo -= 1;
+        return enriquecerNoticiaHtmlAoVivo(item);
       }
       return item;
     }),
@@ -1302,8 +1426,8 @@ async function mesclarComNoticiasAoVivo(baseNoticias, liveCandidatos) {
       .filter((item) => !idsSubstituidos.has(item.id))
       .map(async (item) => {
         const espnId = idsEspnBaseEnriquecer.get(item.id);
-        if (espnId && !item.texto_completo && orcamentoEspn > 0) {
-          orcamentoEspn -= 1;
+        if (espnId && !item.texto_completo && orcamentoAoVivo > 0) {
+          orcamentoAoVivo -= 1;
           const enriquecida = await enriquecerNoticiaEspn({ ...item, espnId });
           delete enriquecida.espnId;
           return enriquecida;
