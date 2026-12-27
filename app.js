@@ -194,6 +194,7 @@ const MIN_CARACTERES_TEXTO = 350;
 const LIMIAR_SIMILARIDADE = 0.68;
 const MAX_ENRIQUECIMENTO_ESPN = 5;
 const TEMPO_TOAST_MS = 6000;
+const TEMPO_TOAST_AUTO_LIDA_MS = 2200;
 const TEMPO_REQUISICAO_MS = 12000;
 const TEMPO_LIVE_FETCH_MS = 8000;
 const INTERVALO_AUTO_ATUALIZAR_MS = 2 * 60 * 1000;
@@ -267,6 +268,7 @@ const state = {
   jaCarregouUmaVez: false,
   toastAtivo: null,
   toastTimer: null,
+  toastDuracaoMs: TEMPO_TOAST_MS,
   toastPausado: false,
   focoAntesToast: null,
 };
@@ -577,7 +579,7 @@ function agendarFechamentoToast() {
     if (!state.toastPausado && state.toastAtivo) {
       fecharToast(false);
     }
-  }, TEMPO_TOAST_MS);
+  }, state.toastDuracaoMs);
 }
 
 function fecharToast(manual = false) {
@@ -606,8 +608,9 @@ function fecharToast(manual = false) {
   state.focoAntesToast = null;
 }
 
-function mostrarToast(mensagem, { labelAcao, onAcao } = {}) {
+function mostrarToast(mensagem, { labelAcao, onAcao, duracaoMs = TEMPO_TOAST_MS } = {}) {
   fecharToast(false);
+  state.toastDuracaoMs = duracaoMs;
   state.focoAntesToast = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 
   const toast = document.createElement("div");
@@ -1766,6 +1769,7 @@ function marcarLidaAutomaticamente(item) {
 
   mostrarToast("Marcada como lida", {
     labelAcao: "Desfazer",
+    duracaoMs: TEMPO_TOAST_AUTO_LIDA_MS,
     onAcao: () => {
       state.autoLidaSuprimida = true;
       delete state.ocultas[item.id];
