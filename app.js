@@ -209,6 +209,7 @@ const JANELA_DEDUP_HORAS = 48;
 const MIN_CARACTERES_TEXTO = 350;
 const LIMIAR_SIMILARIDADE = 0.68;
 const MAX_ENRIQUECIMENTO_AO_VIVO = 6;
+const MAX_ITENS_AO_VIVO_POR_FONTE = 18;
 const TEMPO_TOAST_MS = 6000;
 const TEMPO_TOAST_AUTO_LIDA_MS = 2200;
 const TEMPO_REQUISICAO_MS = 12000;
@@ -1296,16 +1297,25 @@ async function mesclarComNoticiasAoVivo(baseNoticias, liveCandidatos) {
   const mapaBasePorId = new Map();
   const mapaBasePorUrl = new Map();
   const assinaturasBase = [];
+  const qtdBasePorFonte = Object.fromEntries(FONTES_PERMITIDAS.map((f) => [f, 0]));
+  const minMsPorFonte = Object.fromEntries(FONTES_PERMITIDAS.map((f) => [f, Infinity]));
 
   for (const item of baseNoticias) {
     const urlNorm = normalizarUrl(item.url) || item.url;
+    const ms = timestampSeguro(item.publicado_em);
     mapaBasePorId.set(item.id, item);
     if (urlNorm) mapaBasePorUrl.set(urlNorm, item);
+    if (Object.hasOwn(qtdBasePorFonte, item.fonte)) {
+      qtdBasePorFonte[item.fonte] += 1;
+      if (ms && ms < minMsPorFonte[item.fonte]) {
+        minMsPorFonte[item.fonte] = ms;
+      }
+    }
     assinaturasBase.push({
       item,
       norm: normalizarTextoComparacao(item.titulo),
       tokens: extrairTokensChave(item.titulo),
-      ms: timestampSeguro(item.publicado_em),
+      ms,
     });
   }
 
@@ -1313,7 +1323,7 @@ async function mesclarComNoticiasAoVivo(baseNoticias, liveCandidatos) {
   const limiteIdadeMs = agora - MAX_IDADE_DIAS * 86400000;
   const limiteFuturoMs = agora + 10 * 60000;
 
-  const liveFiltrados = [];
+  const livePorFonte = Object.fromEntries(FONTES_PERMITIDAS.map((f) => [f, []]));
   const urlsLiveVistas = new Set();
   for (const cand of liveCandidatos) {
     if (!cand || !FONTES_PERMITIDAS.includes(cand.fonte)) continue;
@@ -1323,8 +1333,15 @@ async function mesclarComNoticiasAoVivo(baseNoticias, liveCandidatos) {
     if (!ehBotafogoRj(cand.titulo, url, cand.fonte)) continue;
     const ms = timestampSeguro(cand.publicado_em);
     if (!ms || ms < limiteIdadeMs || ms > limiteFuturoMs) continue;
+    if (qtdBasePorFonte[cand.fonte] >= 12 && ms < minMsPorFonte[cand.fonte]) continue;
     urlsLiveVistas.add(url);
-    liveFiltrados.push({ ...cand, url, ms });
+    livePorFonte[cand.fonte].push({ ...cand, url, ms });
+  }
+
+  const liveFiltrados = [];
+  for (const fonte of FONTES_PERMITIDAS) {
+    const ordenados = livePorFonte[fonte].toSorted((a, b) => b.ms - a.ms);
+    liveFiltrados.push(...ordenados.slice(0, MAX_ITENS_AO_VIVO_POR_FONTE));
   }
 
   const liveComId = await Promise.all(
@@ -1403,6 +1420,9 @@ async function mesclarComNoticiasAoVivo(baseNoticias, liveCandidatos) {
     novosAceitos.push(novoItem);
     assinaturasNovos.push({ norm, tokens, ms: cand.ms });
   }
+
+  // Prioriza as matérias mais recentes ao gastar o orçamento de enriquecimento ao vivo
+  novosAceitos.sort((a, b) => timestampSeguro(b.publicado_em) - timestampSeguro(a.publicado_em));
 
   // Enriquece até 6 matérias novas ao vivo (ESPN via API, FogãoNET e ge via HTML limpo)
   let orcamentoAoVivo = MAX_ENRIQUECIMENTO_AO_VIVO;
