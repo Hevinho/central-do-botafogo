@@ -1116,6 +1116,24 @@
     }
   }
 
+  .reader-end-sentinel {
+    block-size: 1px;
+    inline-size: 100%;
+    pointer-events: none;
+  }
+
+  .secondary-btn.is-read-state {
+    background-color: var(--accent-bg);
+    border-color: var(--accent-bg);
+    color: var(--accent-fg);
+    font-weight: 600;
+
+    &:hover {
+      opacity: 0.88;
+      background-color: var(--accent-bg);
+    }
+  }
+
   .reader-footer {
     margin-block-start: 2rem;
     padding-block-start: 1.25rem;

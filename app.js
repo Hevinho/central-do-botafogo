@@ -11,12 +11,14 @@ const STORAGE_GH_TOKEN = "central_botafogo_gh_token_v1";
 const STORAGE_FONTE = "central_botafogo_fonte_v1";
 const STORAGE_TEMA = "color-scheme";
 const WORKFLOW_FILE = "atualizar.yml";
-const TAMANHOS_FONTE_LEITOR = ["1.04rem", "1.13rem", "1.26rem"];
+const TAMANHOS_FONTE_LEITOR = ["1.00rem", "1.13rem", "1.28rem", "1.44rem"];
 const LIMITE_OCULTAS = 500;
 const TEMPO_TOAST_MS = 6000;
 const TEMPO_REQUISICAO_MS = 12000;
 const POLL_INTERVAL_MS = 5000;
 const POLL_MAX_TENTATIVAS = 30;
+const TEMPO_MIN_AUTO_LIDA_ROLADA_MS = 1200;
+const TEMPO_MIN_AUTO_LIDA_CURTA_MS = 2500;
 
 const SUPORTA_POPOVER = Object.hasOwn(HTMLElement.prototype, "popover");
 
@@ -71,6 +73,10 @@ const state = {
   savedScrollY: 0,
   lastFocusedId: null,
   leituraAtual: null,
+  leituraAbertaEm: 0,
+  autoLidaSuprimida: false,
+  leituraObserver: null,
+  leituraAutoTimer: null,
   carregando: false,
   coletandoGithub: false,
   jaCarregouUmaVez: false,
@@ -115,6 +121,7 @@ const dom = {
   leituraTempo: document.getElementById("leitura-tempo"),
   leituraTitulo: document.getElementById("leitura-titulo"),
   leituraCorpo: document.getElementById("leitura-corpo"),
+  leituraFimSentinela: document.getElementById("leitura-fim-sentinela"),
   leituraLinkOriginal: document.getElementById("leitura-link-original"),
   leituraBtnCopiar: document.getElementById("leitura-btn-copiar"),
   leituraBtnLida: document.getElementById("leitura-btn-lida"),
@@ -1008,12 +1015,109 @@ function conectarSwipe(articleEl, surfaceEl, item) {
 // Navegação da tela de leitura interna (preservando filtro e rolagem)
 // ---------------------------------------------------------------------------
 
+function pararObservadorLeitura() {
+  if (state.leituraAutoTimer) {
+    window.clearTimeout(state.leituraAutoTimer);
+    state.leituraAutoTimer = null;
+  }
+  if (state.leituraObserver) {
+    state.leituraObserver.disconnect();
+    state.leituraObserver = null;
+  }
+}
+
+function atualizarBotaoLidaLeitor() {
+  const item = state.leituraAtual;
+  if (!dom.leituraBtnLida) return;
+  const jaLida = Boolean(item && Object.hasOwn(state.ocultas, item.id));
+  dom.leituraBtnLida.textContent = jaLida ? "✓ Lida · Desmarcar" : "Marcar como lida";
+  dom.leituraBtnLida.setAttribute("aria-pressed", String(jaLida));
+  dom.leituraBtnLida.classList.toggle("is-read-state", jaLida);
+}
+
+function marcarLidaAutomaticamente(item) {
+  if (!item || state.leituraAtual?.id !== item.id) return;
+  if (state.autoLidaSuprimida || Object.hasOwn(state.ocultas, item.id)) return;
+
+  state.ocultas[item.id] = {
+    status: "lida",
+    timestamp: Date.now(),
+    titulo: item.titulo,
+    fonte: item.fonte,
+    url: item.url,
+    publicado_em: item.publicado_em,
+  };
+  salvarOcultas();
+  atualizarBotaoLidaLeitor();
+
+  mostrarToast("Marcada como lida", {
+    labelAcao: "Desfazer",
+    onAcao: () => {
+      state.autoLidaSuprimida = true;
+      delete state.ocultas[item.id];
+      salvarOcultas();
+      if (state.leituraAtual?.id === item.id) {
+        atualizarBotaoLidaLeitor();
+      }
+      renderizarTudo();
+    },
+  });
+}
+
+function iniciarObservadorLeitura(item) {
+  pararObservadorLeitura();
+  if (!dom.leituraFimSentinela || typeof IntersectionObserver !== "function") return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const entry = entries[0];
+      if (!entry) return;
+
+      if (!entry.isIntersecting) {
+        if (state.leituraAutoTimer) {
+          window.clearTimeout(state.leituraAutoTimer);
+          state.leituraAutoTimer = null;
+        }
+        return;
+      }
+
+      if (
+        state.leituraAtual?.id !== item.id ||
+        state.autoLidaSuprimida ||
+        Object.hasOwn(state.ocultas, item.id) ||
+        state.leituraAutoTimer
+      ) {
+        return;
+      }
+
+      const decorrido = performance.now() - state.leituraAbertaEm;
+      const houveRolagem = window.scrollY > 40;
+      const espera = houveRolagem
+        ? Math.max(0, TEMPO_MIN_AUTO_LIDA_ROLADA_MS - decorrido)
+        : Math.max(0, TEMPO_MIN_AUTO_LIDA_CURTA_MS - decorrido);
+
+      state.leituraAutoTimer = window.setTimeout(() => {
+        state.leituraAutoTimer = null;
+        if (document.visibilityState !== "visible") return;
+        marcarLidaAutomaticamente(item);
+      }, espera);
+    },
+    { threshold: 0.1 },
+  );
+
+  observer.observe(dom.leituraFimSentinela);
+  state.leituraObserver = observer;
+}
+
 function abrirLeitura(item) {
   if (!item || !item.texto_completo || !item.texto) return;
 
+  pararObservadorLeitura();
   state.savedScrollY = window.scrollY;
   state.lastFocusedId = item.id;
   state.leituraAtual = item;
+  state.leituraAbertaEm = performance.now();
+  state.autoLidaSuprimida = false;
 
   dom.leituraFonte.textContent = item.fonte;
   dom.leituraData.dateTime = item.publicado_em || "";
@@ -1036,6 +1140,7 @@ function abrirLeitura(item) {
 
   dom.leituraCorpo.replaceChildren(...paragrafos);
   aplicarTamanhoFonte(state.tamanhoFonteIdx);
+  atualizarBotaoLidaLeitor();
 
   dom.viewLista.hidden = true;
   dom.viewLeitura.hidden = false;
@@ -1048,15 +1153,24 @@ function abrirLeitura(item) {
 
   window.scrollTo({ top: 0, behavior: "instant" });
   dom.leituraTitulo.focus({ preventScroll: true });
+
+  window.requestAnimationFrame(() => {
+    if (state.leituraAtual?.id === item.id) {
+      iniciarObservadorLeitura(item);
+    }
+  });
 }
 
 function fecharLeitura({ fromPopstate = false } = {}) {
   if (dom.viewLeitura.hidden) return;
 
+  pararObservadorLeitura();
+
   const lastId = state.lastFocusedId;
   const targetY = state.savedScrollY;
 
   state.leituraAtual = null;
+  state.autoLidaSuprimida = false;
   dom.viewLeitura.hidden = true;
   dom.viewLista.hidden = false;
 
@@ -1067,6 +1181,9 @@ function fecharLeitura({ fromPopstate = false } = {}) {
       // Silencioso
     }
   }
+
+  // Atualiza a lista (contadores, seção Lidas / Descartadas) antes de restaurar a rolagem
+  renderizarTudo();
 
   // Restaura posição exata de rolagem (inclusive após repintura no Safari iOS)
   window.scrollTo({ top: targetY, behavior: "instant" });
@@ -1438,9 +1555,20 @@ dom.leituraBtnCopiar.addEventListener("click", () => {
 });
 
 dom.leituraBtnLida.addEventListener("click", () => {
-  if (state.leituraAtual) {
-    ocultarNoticia(state.leituraAtual, "lida", { fecharLeitor: true });
+  const item = state.leituraAtual;
+  if (!item) return;
+
+  if (Object.hasOwn(state.ocultas, item.id)) {
+    state.autoLidaSuprimida = true;
+    delete state.ocultas[item.id];
+    salvarOcultas();
+    atualizarBotaoLidaLeitor();
+    renderizarTudo();
+    mostrarToast("Desmarcada como lida");
+    return;
   }
+
+  ocultarNoticia(item, "lida", { fecharLeitor: true });
 });
 
 dom.leituraBtnDescartar.addEventListener("click", () => {
@@ -1460,6 +1588,7 @@ window.addEventListener("storage", (event) => {
     aplicarMetaTema(event.newValue);
   } else if (event.key === STORAGE_OCULTAS) {
     state.ocultas = carregarOcultas();
+    atualizarBotaoLidaLeitor();
     renderizarTudo();
   } else if (event.key === STORAGE_GH_TOKEN) {
     state.ghToken = carregarGhToken();
@@ -1472,10 +1601,28 @@ window.addEventListener("storage", (event) => {
 if ("serviceWorker" in navigator) {
   const { protocol, hostname } = window.location;
   if (protocol === "https:" || hostname === "localhost" || hostname === "127.0.0.1") {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let recarregandoPorSw = false;
+
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || recarregandoPorSw) return;
+      recarregandoPorSw = true;
+      window.location.reload();
+    });
+
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {
-        // Falha silenciosa não impede o uso da aplicação
-      });
+      navigator.serviceWorker
+        .register("./sw.js", { updateViaCache: "none" })
+        .then((reg) => {
+          document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === "visible") {
+              reg.update().catch(() => {});
+            }
+          });
+        })
+        .catch(() => {
+          // Falha silenciosa não impede o uso da aplicação
+        });
     });
   }
 }

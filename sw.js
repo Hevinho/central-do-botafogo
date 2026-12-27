@@ -1,14 +1,15 @@
-/* Service Worker leve da Central do Botafogo.
+/* Service Worker da Central do Botafogo (v4).
  * - Dados (data/*.json): network-first com cache: 'no-store' (fallback offline).
- * - Shell da aplicação: stale-while-revalidate para abertura rápida no iPhone.
+ * - Shell (HTML/CSS/JS/manifest/navigate): network-first com cache: 'no-cache' (evita versão presa no iPhone).
+ * - Ícones (icons/*): cache-first com fallback de rede.
  */
 
-const CACHE_NAME = "central-botafogo-v3";
+const CACHE_NAME = "central-botafogo-v4";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
-  "./style.css",
-  "./app.js",
+  "./style.css?v=4",
+  "./app.js?v=4",
   "./manifest.json",
   "./icons/icon.svg",
   "./icons/icon-192.png",
@@ -20,7 +21,18 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(SHELL_ASSETS))
+      .then((cache) =>
+        Promise.all(
+          SHELL_ASSETS.map((asset) =>
+            fetch(new Request(asset, { cache: "reload" })).then((resp) => {
+              if (resp.ok) {
+                return cache.put(asset, resp);
+              }
+              return undefined;
+            }),
+          ),
+        ),
+      )
       .then(() => self.skipWaiting()),
   );
 });
@@ -57,7 +69,6 @@ self.addEventListener("fetch", (event) => {
         .then((response) => {
           if (response.ok) {
             const clone = response.clone();
-            // Armazena sempre na chave sem query string para fallback offline confiável
             const cacheKey = new URL(url.pathname, url.origin).toString();
             caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, clone));
           }
@@ -71,10 +82,35 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Stale-while-revalidate para o shell estático
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      const networkFetch = fetch(request)
+  const ehIcone = url.pathname.includes("/icons/");
+  if (ehIcone) {
+    event.respondWith(
+      caches.match(request).then(
+        (cached) =>
+          cached ||
+          fetch(request).then((response) => {
+            if (response.ok) {
+              const clone = response.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+            }
+            return response;
+          }),
+      ),
+    );
+    return;
+  }
+
+  const ehShell =
+    request.mode === "navigate" ||
+    url.pathname.endsWith("/") ||
+    url.pathname.endsWith("/index.html") ||
+    url.pathname.endsWith("/style.css") ||
+    url.pathname.endsWith("/app.js") ||
+    url.pathname.endsWith("/manifest.json");
+
+  if (ehShell) {
+    event.respondWith(
+      fetch(request, { cache: "no-cache" })
         .then((response) => {
           if (response.ok) {
             const clone = response.clone();
@@ -82,9 +118,25 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(() => cached);
+        .catch(() =>
+          caches.match(request).then(
+            (cached) => cached || caches.match("./index.html"),
+          ),
+        ),
+    );
+    return;
+  }
 
-      return cached || networkFetch;
-    }),
+  // Fallback padrão: rede primeiro, cache se offline
+  event.respondWith(
+    fetch(request)
+      .then((response) => {
+        if (response.ok) {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+        }
+        return response;
+      })
+      .catch(() => caches.match(request)),
   );
 });
