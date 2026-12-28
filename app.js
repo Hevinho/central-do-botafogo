@@ -200,11 +200,14 @@ const TERMOS_PAYWALL_BLOCO = [
 ];
 
 const STORAGE_OCULTAS = "central_botafogo_ocultas_v1";
+const STORAGE_VISTAS = "central_botafogo_vistas_v1";
 const STORAGE_FONTE = "central_botafogo_fonte_v1";
 const STORAGE_TEMA = "color-scheme";
 const TAMANHOS_FONTE_LEITOR = ["1.00rem", "1.13rem", "1.28rem", "1.44rem"];
 const LIMITE_OCULTAS = 500;
+const LIMITE_VISTAS = 300;
 const MAX_IDADE_DIAS = 10;
+const JANELA_GRACA_AO_VIVO_MS = 12 * 60 * 60 * 1000;
 const JANELA_DEDUP_HORAS = 48;
 const MIN_CARACTERES_TEXTO = 350;
 const LIMIAR_SIMILARIDADE = 0.68;
@@ -271,6 +274,8 @@ const state = {
   proximoJogo: null,
   filtroAtivo: "Todas",
   ocultas: carregarOcultas(),
+  vistas: carregarVistas(),
+  liveCache: new Map(),
   tamanhoFonteIdx: carregarTamanhoFonte(),
   savedScrollY: 0,
   lastFocusedId: null,
@@ -519,6 +524,40 @@ function salvarOcultas() {
     localStorage.setItem(STORAGE_OCULTAS, JSON.stringify(state.ocultas));
   } catch {
     // Silencioso caso o navegador bloqueie armazenamento local
+  }
+}
+
+function carregarVistas() {
+  try {
+    const bruto = localStorage.getItem(STORAGE_VISTAS);
+    if (!bruto) return new Set();
+    const parsed = JSON.parse(bruto);
+    if (!Array.isArray(parsed)) return new Set();
+    return new Set(parsed.filter((v) => typeof v === "string"));
+  } catch {
+    return new Set();
+  }
+}
+
+function registrarVistas(lista) {
+  if (!Array.isArray(lista) || lista.length === 0) return;
+  let alterou = false;
+  for (const item of lista) {
+    if (item && typeof item.id === "string" && item.id && !state.vistas.has(item.id)) {
+      state.vistas.add(item.id);
+      alterou = true;
+    }
+  }
+  if (!alterou) return;
+
+  if (state.vistas.size > LIMITE_VISTAS) {
+    state.vistas = new Set(Array.from(state.vistas).slice(-LIMITE_VISTAS));
+  }
+
+  try {
+    localStorage.setItem(STORAGE_VISTAS, JSON.stringify(Array.from(state.vistas)));
+  } catch {
+    // Mantém apenas em memória caso o armazenamento esteja bloqueado
   }
 }
 
@@ -1322,10 +1361,53 @@ async function mesclarComNoticiasAoVivo(baseNoticias, liveCandidatos) {
   const agora = Date.now();
   const limiteIdadeMs = agora - MAX_IDADE_DIAS * 86400000;
   const limiteFuturoMs = agora + 10 * 60000;
+  const msBaseAtualizado = timestampSeguro(state.baseAtualizadoEm);
+  const limiteRecenteAoVivoMs = msBaseAtualizado
+    ? msBaseAtualizado - JANELA_GRACA_AO_VIVO_MS
+    : 0;
+
+  // Higieniza o cache ao vivo da sessão para evitar oscilação entre atualizações
+  for (const [urlCached, cached] of Array.from(state.liveCache.entries())) {
+    if (!cached || timestampSeguro(cached.publicado_em) < limiteIdadeMs) {
+      state.liveCache.delete(urlCached);
+      continue;
+    }
+    const baseItem = mapaBasePorId.get(cached.id) || mapaBasePorUrl.get(urlCached);
+    if (baseItem) {
+      const temTextoEnriquecido = cached.texto_completo === true && Boolean(cached.texto);
+      if (!(temTextoEnriquecido && !baseItem.texto_completo)) {
+        state.liveCache.delete(urlCached);
+      }
+    }
+  }
+
+  // Combina candidatos recém-buscados com itens ao vivo já validados na sessão
+  const candidatosCombinados = [];
+  const urlsNoLote = new Set();
+  for (const cand of liveCandidatos) {
+    if (!cand) continue;
+    const urlNorm = normalizarUrl(cand.url);
+    if (urlNorm) urlsNoLote.add(urlNorm);
+    const cached = urlNorm ? state.liveCache.get(urlNorm) : null;
+    if (cached && cached.texto_completo === true && cached.texto) {
+      candidatosCombinados.push({
+        ...cand,
+        texto_completo: true,
+        texto: cached.texto,
+      });
+    } else {
+      candidatosCombinados.push(cand);
+    }
+  }
+  for (const [urlCached, cached] of state.liveCache.entries()) {
+    if (!urlsNoLote.has(urlCached)) {
+      candidatosCombinados.push(cached);
+    }
+  }
 
   const livePorFonte = Object.fromEntries(FONTES_PERMITIDAS.map((f) => [f, []]));
   const urlsLiveVistas = new Set();
-  for (const cand of liveCandidatos) {
+  for (const cand of candidatosCombinados) {
     if (!cand || !FONTES_PERMITIDAS.includes(cand.fonte)) continue;
     const url = normalizarUrl(cand.url);
     if (!url || urlsLiveVistas.has(url)) continue;
@@ -1334,6 +1416,9 @@ async function mesclarComNoticiasAoVivo(baseNoticias, liveCandidatos) {
     const ms = timestampSeguro(cand.publicado_em);
     if (!ms || ms < limiteIdadeMs || ms > limiteFuturoMs) continue;
     if (qtdBasePorFonte[cand.fonte] >= 12 && ms < minMsPorFonte[cand.fonte]) continue;
+    if (qtdBasePorFonte[cand.fonte] > 0 && limiteRecenteAoVivoMs && ms < limiteRecenteAoVivoMs) {
+      continue;
+    }
     urlsLiveVistas.add(url);
     livePorFonte[cand.fonte].push({ ...cand, url, ms });
   }
@@ -1407,14 +1492,15 @@ async function mesclarComNoticiasAoVivo(baseNoticias, liveCandidatos) {
       idsSubstituidos.add(idSub);
     }
 
+    const jaEnriquecido = cand.texto_completo === true && Boolean(cand.texto);
     const novoItem = {
       id: cand.id,
       titulo: cand.titulo,
       fonte: cand.fonte,
       url: cand.url,
       publicado_em: cand.publicado_em,
-      texto_completo: false,
-      texto: null,
+      texto_completo: jaEnriquecido,
+      texto: jaEnriquecido ? cand.texto : null,
       ...(cand.espnId ? { espnId: cand.espnId } : {}),
     };
     novosAceitos.push(novoItem);
@@ -1428,6 +1514,7 @@ async function mesclarComNoticiasAoVivo(baseNoticias, liveCandidatos) {
   let orcamentoAoVivo = MAX_ENRIQUECIMENTO_AO_VIVO;
   const novosEnriquecidos = await Promise.all(
     novosAceitos.map(async (item) => {
+      if (item.texto_completo === true && item.texto) return item;
       if (orcamentoAoVivo <= 0) return item;
       if (item.fonte === "ESPN" && item.espnId) {
         orcamentoAoVivo -= 1;
@@ -1445,6 +1532,13 @@ async function mesclarComNoticiasAoVivo(baseNoticias, liveCandidatos) {
     baseNoticias
       .filter((item) => !idsSubstituidos.has(item.id))
       .map(async (item) => {
+        if (!item.texto_completo) {
+          const urlNorm = normalizarUrl(item.url) || item.url;
+          const cachedBase = urlNorm ? state.liveCache.get(urlNorm) : null;
+          if (cachedBase && cachedBase.texto_completo === true && cachedBase.texto) {
+            return { ...item, texto_completo: true, texto: cachedBase.texto };
+          }
+        }
         const espnId = idsEspnBaseEnriquecer.get(item.id);
         if (espnId && !item.texto_completo && orcamentoAoVivo > 0) {
           orcamentoAoVivo -= 1;
@@ -1462,9 +1556,113 @@ async function mesclarComNoticiasAoVivo(baseNoticias, liveCandidatos) {
     return copia;
   });
 
+  // Atualiza cache da sessão com os itens novos (cap de 80 mais recentes)
+  for (const item of novosLimpos) {
+    state.liveCache.set(item.url, item);
+  }
+  if (state.liveCache.size > 80) {
+    const mantidos = Array.from(state.liveCache.entries())
+      .toSorted((a, b) => timestampSeguro(b[1].publicado_em) - timestampSeguro(a[1].publicado_em))
+      .slice(0, 80);
+    state.liveCache = new Map(mantidos);
+  }
+
   return [...novosLimpos, ...listaBaseAjustada].toSorted(
     (a, b) => timestampSeguro(b.publicado_em) - timestampSeguro(a.publicado_em),
   );
+}
+
+function obterNovasVisiveis(noticiasAntes, noticiasDepois, vistasAntes) {
+  const idsAntes = new Set();
+  const urlsAntes = new Set();
+  const assinaturasAntes = [];
+
+  for (const item of noticiasAntes) {
+    if (!item) continue;
+    idsAntes.add(item.id);
+    const urlNorm = normalizarUrl(item.url) || item.url;
+    if (urlNorm) urlsAntes.add(urlNorm);
+    const norm = normalizarTextoComparacao(item.titulo);
+    if (norm) {
+      assinaturasAntes.push({
+        norm,
+        tokens: extrairTokensChave(item.titulo),
+        ms: timestampSeguro(item.publicado_em),
+      });
+    }
+  }
+
+  const urlsOcultas = new Set();
+  const assinaturasOcultas = [];
+  for (const entry of Object.values(state.ocultas)) {
+    if (!entry) continue;
+    const urlNorm = normalizarUrl(entry.url) || entry.url;
+    if (urlNorm) urlsOcultas.add(urlNorm);
+    if (entry.titulo) {
+      const norm = normalizarTextoComparacao(entry.titulo);
+      if (norm) {
+        assinaturasOcultas.push({
+          norm,
+          tokens: extrairTokensChave(entry.titulo),
+          ms: timestampSeguro(entry.publicado_em),
+        });
+      }
+    }
+  }
+
+  return noticiasDepois.filter((item) => {
+    if (!item) return false;
+    if (Object.hasOwn(state.ocultas, item.id)) return false;
+    const urlNorm = normalizarUrl(item.url) || item.url;
+    if (urlNorm && urlsOcultas.has(urlNorm)) return false;
+    if (idsAntes.has(item.id)) return false;
+    if (urlNorm && urlsAntes.has(urlNorm)) return false;
+    if (vistasAntes && vistasAntes.has(item.id)) return false;
+
+    const norm = normalizarTextoComparacao(item.titulo);
+    if (norm) {
+      const tokens = extrairTokensChave(item.titulo);
+      const ms = timestampSeguro(item.publicado_em);
+      const dupAntes = assinaturasAntes.some((entry) =>
+        saoDuplicatas(norm, tokens, ms, entry.norm, entry.tokens, entry.ms),
+      );
+      if (dupAntes) return false;
+      const dupOculta = assinaturasOcultas.some((entry) =>
+        saoDuplicatas(norm, tokens, ms, entry.norm, entry.tokens, entry.ms),
+      );
+      if (dupOculta) return false;
+    }
+
+    return true;
+  });
+}
+
+function formatarMensagemNovasNoticias(novasLista, manual) {
+  const total = novasLista.length;
+  if (state.filtroAtivo === "Todas") {
+    if (manual) {
+      return total === 1 ? "1 nova notícia carregada" : `${total} novas notícias carregadas`;
+    }
+    return total === 1 ? "1 nova notícia" : `${total} novas notícias`;
+  }
+
+  const noFiltro = novasLista.filter((item) => item.fonte === state.filtroAtivo).length;
+  if (noFiltro === total) {
+    return noFiltro === 1
+      ? `1 nova notícia em ${state.filtroAtivo}`
+      : `${noFiltro} novas notícias em ${state.filtroAtivo}`;
+  }
+  if (noFiltro > 0) {
+    return `${total} novas notícias (${noFiltro} em ${state.filtroAtivo})`;
+  }
+
+  const fontes = [...new Set(novasLista.map((item) => item.fonte))];
+  if (fontes.length === 1) {
+    return total === 1
+      ? `1 nova notícia em ${fontes[0]}`
+      : `${total} novas notícias em ${fontes[0]}`;
+  }
+  return `${total} novas notícias em outras fontes`;
 }
 
 // ---------------------------------------------------------------------------
@@ -1541,6 +1739,7 @@ function aplicarPayloadBase(resNoticias, resJogo) {
 
 function atualizarEstadoNoticiasMescladas(mescladas, { renderizar = true } = {}) {
   state.noticias = mescladas;
+  registrarVistas(mescladas);
   state.contagemBruta = atualizarContagemBruta(mescladas);
   state.atualizadoEm = obterTimestampExibicao();
   if (renderizar && dom.viewLeitura.hidden) {
@@ -1556,7 +1755,8 @@ async function sincronizarFontesAoVivo({ silencioso = false } = {}) {
   if (state.atualizandoAoVivo) return { fontesOk: 0, novas: 0 };
 
   const token = ++state.liveSyncToken;
-  const idsAnteriores = new Set(state.noticias.map((n) => n.id));
+  const noticiasAntes = state.noticias.slice();
+  const vistasAntes = new Set(state.vistas);
   state.atualizandoAoVivo = true;
 
   try {
@@ -1568,13 +1768,14 @@ async function sincronizarFontesAoVivo({ silencioso = false } = {}) {
       state.verificadoAoVivoEm = new Date().toISOString();
     }
 
-    if (candidatos.length > 0) {
+    if (candidatos.length > 0 || state.liveCache.size > 0) {
       const mescladas = await mesclarComNoticiasAoVivo(state.baseNoticias, candidatos);
       if (token !== state.liveSyncToken) return { fontesOk, novas: 0 };
-      const novas = mescladas.filter((n) => !idsAnteriores.has(n.id)).length;
+      const novasLista = obterNovasVisiveis(noticiasAntes, mescladas, vistasAntes);
+      const novas = novasLista.length;
       atualizarEstadoNoticiasMescladas(mescladas, { renderizar: true });
-      if (!silencioso && idsAnteriores.size > 0 && novas > 0 && dom.viewLeitura.hidden) {
-        mostrarToast(novas === 1 ? "1 nova notícia" : `${novas} novas notícias`);
+      if (!silencioso && noticiasAntes.length > 0 && novas > 0 && dom.viewLeitura.hidden) {
+        mostrarToast(formatarMensagemNovasNoticias(novasLista, false));
       }
       return { fontesOk, novas };
     }
@@ -1592,7 +1793,8 @@ async function sincronizarFontesAoVivo({ silencioso = false } = {}) {
 async function carregarDados({ manual = false, silencioso = false, esperarAoVivo = false } = {}) {
   if (state.carregando && manual) return { noticiasOk: false, fontesOk: 0, novas: 0 };
 
-  const idsAntes = new Set(state.noticias.map((n) => n.id));
+  const noticiasAntes = state.noticias.slice();
+  const vistasAntes = new Set(state.vistas);
   const token = ++state.liveSyncToken;
   state.carregando = true;
 
@@ -1630,7 +1832,7 @@ async function carregarDados({ manual = false, silencioso = false, esperarAoVivo
       }
 
       const mescladas =
-        candidatos.length > 0
+        candidatos.length > 0 || state.liveCache.size > 0
           ? await mesclarComNoticiasAoVivo(state.baseNoticias, candidatos)
           : state.baseNoticias;
       if (token !== state.liveSyncToken) return { noticiasOk, fontesOk, novas: 0 };
@@ -1666,10 +1868,11 @@ async function carregarDados({ manual = false, silencioso = false, esperarAoVivo
     }
   }
 
-  const novas = state.noticias.filter((n) => !idsAntes.has(n.id)).length;
+  const novasLista = obterNovasVisiveis(noticiasAntes, state.noticias, vistasAntes);
+  const novas = novasLista.length;
   if (manual && !silencioso) {
-    if (idsAntes.size > 0 && novas > 0) {
-      mostrarToast(novas === 1 ? "1 nova notícia carregada" : `${novas} novas notícias carregadas`);
+    if (noticiasAntes.length > 0 && novas > 0) {
+      mostrarToast(formatarMensagemNovasNoticias(novasLista, true));
     } else if (fontesOk > 0) {
       mostrarToast("Tudo em dia");
     } else if (noticiasOk) {
@@ -2493,4 +2696,4 @@ if ("serviceWorker" in navigator) {
 }
 
 aplicarTamanhoFonte(state.tamanhoFonteIdx);
-carregarDados();
+carregarDados({ silencioso: true });

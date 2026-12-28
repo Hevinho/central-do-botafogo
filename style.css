@@ -86,6 +86,8 @@
     --raw-ink-3-light: #6e6e69;
     --raw-border-light: #e5e4de;
     --raw-border-strong-light: #cfcec6;
+    --raw-control-bg-light: #ffffff;
+    --raw-control-border-light: #6e6e69;
     --raw-accent-bg-light: #111111;
     --raw-accent-fg-light: #ffffff;
     --raw-swipe-read-light: #e9e9e3;
@@ -104,6 +106,8 @@
     --raw-ink-3-dark: #86867f;
     --raw-border-dark: #272725;
     --raw-border-strong-dark: #3b3b38;
+    --raw-control-bg-dark: #1d1d1b;
+    --raw-control-border-dark: #7c7c75;
     --raw-accent-bg-dark: #f2f2ee;
     --raw-accent-fg-dark: #0e0e0e;
     --raw-swipe-read-dark: #252523;
@@ -123,6 +127,8 @@
     --ink-3: var(--raw-ink-3-light);
     --border: var(--raw-border-light);
     --border-strong: var(--raw-border-strong-light);
+    --control-bg: var(--raw-control-bg-light);
+    --control-border: var(--raw-control-border-light);
     --accent-bg: var(--raw-accent-bg-light);
     --accent-fg: var(--raw-accent-fg-light);
     --swipe-read-bg: var(--raw-swipe-read-light);
@@ -145,6 +151,8 @@
       --ink-3: var(--raw-ink-3-dark);
       --border: var(--raw-border-dark);
       --border-strong: var(--raw-border-strong-dark);
+      --control-bg: var(--raw-control-bg-dark);
+      --control-border: var(--raw-control-border-dark);
       --accent-bg: var(--raw-accent-bg-dark);
       --accent-fg: var(--raw-accent-fg-dark);
       --swipe-read-bg: var(--raw-swipe-read-dark);
@@ -168,6 +176,8 @@
       --ink-3: light-dark(var(--raw-ink-3-light), var(--raw-ink-3-dark));
       --border: light-dark(var(--raw-border-light), var(--raw-border-dark));
       --border-strong: light-dark(var(--raw-border-strong-light), var(--raw-border-strong-dark));
+      --control-bg: light-dark(var(--raw-control-bg-light), var(--raw-control-bg-dark));
+      --control-border: light-dark(var(--raw-control-border-light), var(--raw-control-border-dark));
       --accent-bg: light-dark(var(--raw-accent-bg-light), var(--raw-accent-bg-dark));
       --accent-fg: light-dark(var(--raw-accent-fg-light), var(--raw-accent-fg-dark));
       --swipe-read-bg: light-dark(var(--raw-swipe-read-light), var(--raw-swipe-read-dark));
@@ -228,6 +238,10 @@
  * Base e tipografia
  * -------------------------------------------------------------------------- */
 @layer base {
+  html {
+    scroll-padding-block-start: 7rem;
+  }
+
   html,
   body {
     background-color: var(--bg);
@@ -701,18 +715,18 @@
   }
 
   .micro-action {
-    min-block-size: 2rem;
+    min-block-size: 2.15rem;
     display: inline-flex;
     align-items: center;
-    gap: 0.28rem;
-    font-size: 0.74rem;
-    color: var(--ink-3);
-    opacity: 0.82;
+    gap: 0.3rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink-2);
+    opacity: 1;
     padding-block: 0.15rem;
 
     &:hover,
     &:focus-visible {
-      opacity: 1;
       color: var(--ink);
       text-decoration: underline;
       text-underline-offset: 2px;
@@ -720,8 +734,8 @@
   }
 
   .micro-icon {
-    inline-size: 13px;
-    block-size: 13px;
+    inline-size: 14px;
+    block-size: 14px;
   }
 
   /* Estado vazio */
@@ -939,19 +953,20 @@
     z-index: 20;
     background-color: var(--bg);
     border-block-end: 1px solid var(--border);
-    padding-block: 0.65rem;
+    padding-block: 0.7rem;
     margin-block-start: -1rem;
     margin-block-end: 1.35rem;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem 0.75rem;
-    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    text-align: center;
   }
 
   .reader-back-btn {
     min-block-size: 2.35rem;
-    padding-inline: 0.85rem;
+    padding-inline: 0.9rem;
     border-radius: var(--radius-pill);
     background-color: var(--accent-bg);
     color: var(--accent-fg);
@@ -969,57 +984,82 @@
   .reader-bar-actions {
     display: flex;
     align-items: center;
-    gap: 0.55rem;
+    justify-content: center;
+    gap: 0.5rem;
     flex-wrap: wrap;
   }
 
   .reader-font-controls {
     display: inline-flex;
     align-items: center;
-    border: 1px solid var(--border);
+    border: 1px solid var(--control-border);
     border-radius: var(--radius-pill);
-    background-color: var(--surface);
+    background-color: var(--control-bg);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
     overflow: clip;
   }
 
   .font-size-btn {
-    min-inline-size: 2.15rem;
-    min-block-size: 2rem;
-    padding-inline: 0.45rem;
-    font-size: 0.78rem;
-    font-weight: 600;
+    min-inline-size: 2.65rem;
+    min-block-size: 2.35rem;
+    padding-inline: 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
     color: var(--ink);
     display: inline-flex;
     align-items: center;
     justify-content: center;
 
     &:not(:last-child) {
-      border-inline-end: 1px solid var(--border);
+      border-inline-end: 1px solid var(--control-border);
     }
 
     &:hover:not(:disabled) {
       background-color: var(--subtle);
     }
 
+    &:active:not(:disabled) {
+      background-color: var(--hover);
+    }
+
     &:disabled {
-      opacity: 0.35;
+      opacity: 0.36;
       cursor: default;
     }
   }
 
   .reader-action-link,
   .reader-action-btn {
-    min-block-size: 2.2rem;
+    min-block-size: 2.35rem;
+    padding-inline: 0.85rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--control-border);
+    background-color: var(--control-bg);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
-    font-size: 0.8rem;
-    color: var(--ink-2);
+    justify-content: center;
+    gap: 0.3rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
 
     &:hover {
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 2px;
+      background-color: var(--subtle);
+    }
+
+    &:active {
+      background-color: var(--hover);
+    }
+  }
+
+  @media (pointer: coarse) {
+    .font-size-btn,
+    .reader-action-link,
+    .reader-action-btn {
+      min-block-size: 2.55rem;
     }
   }
 
