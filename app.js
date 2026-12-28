@@ -286,7 +286,7 @@ const state = {
   vistas: carregarVistas(),
   liveCache: new Map(),
   operacoesSupabaseEmAndamento: new Map(),
-  sincronizandoStatusSupabase: false,
+  promessaSyncSupabase: null,
   tamanhoFonteIdx: carregarTamanhoFonte(),
   savedScrollY: 0,
   lastFocusedId: null,
@@ -639,7 +639,7 @@ function enriquecerMetadadosOcultas() {
  */
 async function buscarStatusSupabase() {
   try {
-    const url = `${SUPABASE_ENDPOINT_STATUS}?select=id_noticia,status`;
+    const url = `${SUPABASE_ENDPOINT_STATUS}?select=id_noticia,status&order=atualizado_em.desc&limit=${LIMITE_OCULTAS}`;
     const resp = await fetch(url, {
       method: "GET",
       headers: criarHeadersSupabase({ Accept: "application/json" }),
@@ -745,31 +745,112 @@ function mesclarStatusSupabase(registros) {
 }
 
 /**
- * Executa um ciclo de leitura + mesclagem com o Supabase e atualiza a interface
- * quando houver mudanças (sem bloquear nem quebrar o fluxo local).
+ * Envia em lotes para o Supabase quaisquer itens locais (lidas/descartadas)
+ * que ainda não foram sincronizados — ex.: histórico salvo no localStorage
+ * antes da integração ou marcações feitas offline.
  */
-async function sincronizarStatusSupabase({ renderizar = true } = {}) {
-  if (state.sincronizandoStatusSupabase) return false;
-  state.sincronizandoStatusSupabase = true;
+async function enviarPendentesSupabase() {
+  const pendentes = Object.entries(state.ocultas).filter(
+    ([id, entry]) =>
+      entry &&
+      entry.sincronizado !== true &&
+      (entry.status === "lida" || entry.status === "descartada") &&
+      !state.operacoesSupabaseEmAndamento.has(id),
+  );
+  if (pendentes.length === 0) return 0;
 
-  try {
-    const registros = await buscarStatusSupabase();
-    if (registros === null) return false;
+  let enviados = 0;
+  const TAMANHO_LOTE = 100;
 
-    const alterou = mesclarStatusSupabase(registros);
-    if (alterou) {
-      atualizarBotaoLidaLeitor();
-      if (renderizar && dom.viewLeitura.hidden) {
-        renderizarTudo();
+  for (let i = 0; i < pendentes.length; i += TAMANHO_LOTE) {
+    const lote = pendentes.slice(i, i + TAMANHO_LOTE);
+    for (const [id] of lote) {
+      state.operacoesSupabaseEmAndamento.set(id, "upsert");
+    }
+
+    try {
+      const corpo = lote.map(([id, entry]) => ({
+        id_noticia: id,
+        status: entry.status,
+        atualizado_em:
+          Number.isFinite(entry.timestamp) && entry.timestamp > 0
+            ? new Date(entry.timestamp).toISOString()
+            : new Date().toISOString(),
+      }));
+
+      const resp = await fetch(SUPABASE_ENDPOINT_STATUS, {
+        method: "POST",
+        headers: criarHeadersSupabase({
+          "Content-Type": "application/json",
+          Prefer: "resolution=merge-duplicates",
+        }),
+        body: JSON.stringify(corpo),
+        signal: AbortSignal.timeout(TEMPO_SUPABASE_MS),
+      });
+
+      if (resp.ok) {
+        let alterouLocal = false;
+        for (const [id, entry] of lote) {
+          if (state.ocultas[id] && state.ocultas[id].status === entry.status) {
+            state.ocultas[id].sincronizado = true;
+            alterouLocal = true;
+            enviados += 1;
+          }
+        }
+        if (alterouLocal) {
+          salvarOcultas();
+        }
+      } else {
+        console.warn(`[Supabase] Falha ao enviar lote pendente (HTTP ${resp.status}).`);
+      }
+    } catch (err) {
+      console.warn("[Supabase] Erro de rede ao enviar lote pendente:", err);
+    } finally {
+      for (const [id] of lote) {
+        if (state.operacoesSupabaseEmAndamento.get(id) === "upsert") {
+          state.operacoesSupabaseEmAndamento.delete(id);
+        }
       }
     }
-    return alterou;
-  } catch (err) {
-    console.warn("[Supabase] Erro ao sincronizar status_noticias:", err);
-    return false;
-  } finally {
-    state.sincronizandoStatusSupabase = false;
   }
+
+  return enviados;
+}
+
+/**
+ * Executa um ciclo completo de sincronização com o Supabase:
+ * 1) Sobe itens locais ainda não enviados (`enviarPendentesSupabase`).
+ * 2) Consulta o estado remoto (`buscarStatusSupabase`) e mescla localmente.
+ * 3) Atualiza a interface se houver novidades (sem bloquear o fluxo local).
+ */
+async function sincronizarStatusSupabase({ renderizar = true } = {}) {
+  if (state.promessaSyncSupabase) {
+    return state.promessaSyncSupabase;
+  }
+
+  state.promessaSyncSupabase = (async () => {
+    try {
+      await enviarPendentesSupabase();
+      const registros = await buscarStatusSupabase();
+      if (registros === null) return false;
+
+      const alterou = mesclarStatusSupabase(registros);
+      if (alterou) {
+        atualizarBotaoLidaLeitor();
+        if (renderizar && dom.viewLeitura.hidden) {
+          renderizarTudo();
+        }
+      }
+      return alterou;
+    } catch (err) {
+      console.warn("[Supabase] Erro ao sincronizar status_noticias:", err);
+      return false;
+    } finally {
+      state.promessaSyncSupabase = null;
+    }
+  })();
+
+  return state.promessaSyncSupabase;
 }
 
 /**
