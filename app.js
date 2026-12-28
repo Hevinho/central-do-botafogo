@@ -3161,6 +3161,31 @@ window.addEventListener("popstate", () => {
   }
 });
 
+// Atalhos de teclado no modo leitura: Alt + ← ou Alt + < para voltar à lista
+window.addEventListener("keydown", (event) => {
+  if (dom.viewLeitura.hidden) return;
+  if (!event.altKey || event.ctrlKey || event.metaKey) return;
+
+  const alvo = event.target;
+  if (
+    alvo instanceof HTMLElement &&
+    (alvo.isContentEditable ||
+      alvo.tagName === "INPUT" ||
+      alvo.tagName === "TEXTAREA" ||
+      alvo.tagName === "SELECT")
+  ) {
+    return;
+  }
+
+  const ehAltSetaEsquerda = !event.shiftKey && event.key === "ArrowLeft";
+  const ehAltMenorQue = event.key === "<" || event.code === "Comma";
+
+  if (ehAltSetaEsquerda || ehAltMenorQue) {
+    event.preventDefault();
+    fecharLeitura();
+  }
+});
+
 window.addEventListener("storage", (event) => {
   if (event.key === STORAGE_TEMA) {
     aplicarMetaTema(event.newValue);
