@@ -222,6 +222,15 @@ const INTERVALO_REFRESH_ABERTO_MS = 5 * 60 * 1000;
 const TEMPO_MIN_AUTO_LIDA_ROLADA_MS = 1200;
 const TEMPO_MIN_AUTO_LIDA_CURTA_MS = 2500;
 
+// ---------------------------------------------------------------------------
+// Configuração do Supabase (sincronização de lidas/descartadas entre dispositivos)
+// ---------------------------------------------------------------------------
+const SUPABASE_URL = "https://hciinamkgxlsvpqzwhjl.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_LuC2zd9XeF9PGwnXMpkm9A_rjl8hCFn";
+const SUPABASE_TABELA_STATUS = "status_noticias";
+const SUPABASE_ENDPOINT_STATUS = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABELA_STATUS}`;
+const TEMPO_SUPABASE_MS = 8000;
+
 const SUPORTA_POPOVER = Object.hasOwn(HTMLElement.prototype, "popover");
 
 const formatadorDataHora = new Intl.DateTimeFormat("pt-BR", {
@@ -276,6 +285,8 @@ const state = {
   ocultas: carregarOcultas(),
   vistas: carregarVistas(),
   liveCache: new Map(),
+  operacoesSupabaseEmAndamento: new Map(),
+  sincronizandoStatusSupabase: false,
   tamanhoFonteIdx: carregarTamanhoFonte(),
   savedScrollY: 0,
   lastFocusedId: null,
@@ -558,6 +569,315 @@ function registrarVistas(lista) {
     localStorage.setItem(STORAGE_VISTAS, JSON.stringify(Array.from(state.vistas)));
   } catch {
     // Mantém apenas em memória caso o armazenamento esteja bloqueado
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Sincronização de status (lidas/descartadas) com o Supabase via REST API
+// ---------------------------------------------------------------------------
+
+/**
+ * Monta os cabeçalhos para chamadas REST ao Supabase.
+ * Chaves novas (`sb_publishable_*`) não são JWT e devem ser enviadas apenas
+ * no header `apikey` (evitando `Authorization: Bearer sb_publishable_...`).
+ */
+function criarHeadersSupabase(extras = {}) {
+  const headers = {
+    apikey: SUPABASE_ANON_KEY,
+    ...extras,
+  };
+  if (!SUPABASE_ANON_KEY.startsWith("sb_")) {
+    headers.Authorization = `Bearer ${SUPABASE_ANON_KEY}`;
+  }
+  return headers;
+}
+
+/**
+ * Indexa notícias conhecidas (coleta base + itens ao vivo) por ID para
+ * preencher metadados quando um status chega de outro dispositivo.
+ */
+function buscarMapaNoticiasConhecidas() {
+  const mapa = new Map();
+  for (const item of state.baseNoticias) {
+    if (item?.id) mapa.set(item.id, item);
+  }
+  for (const item of state.noticias) {
+    if (item?.id) mapa.set(item.id, item);
+  }
+  return mapa;
+}
+
+/**
+ * Completa título, fonte, URL e data em itens arquivados sincronizados do
+ * Supabase que ainda não tinham metadados locais quando chegaram.
+ */
+function enriquecerMetadadosOcultas() {
+  const mapaNoticias = buscarMapaNoticiasConhecidas();
+  if (mapaNoticias.size === 0) return;
+
+  let alterou = false;
+  for (const [id, entry] of Object.entries(state.ocultas)) {
+    if (!entry || entry.titulo) continue;
+    const noticia = mapaNoticias.get(id);
+    if (!noticia) continue;
+    entry.titulo = noticia.titulo || "";
+    entry.fonte = noticia.fonte || "";
+    entry.url = noticia.url || "";
+    entry.publicado_em = noticia.publicado_em || "";
+    alterou = true;
+  }
+
+  if (alterou) {
+    salvarOcultas();
+  }
+}
+
+/**
+ * Busca todos os registros de `status_noticias` no Supabase (GET).
+ * Em caso de falha de rede ou erro HTTP, registra aviso e retorna null
+ * para preservar o funcionamento local via localStorage.
+ */
+async function buscarStatusSupabase() {
+  try {
+    const url = `${SUPABASE_ENDPOINT_STATUS}?select=id_noticia,status`;
+    const resp = await fetch(url, {
+      method: "GET",
+      headers: criarHeadersSupabase({ Accept: "application/json" }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(TEMPO_SUPABASE_MS),
+    });
+
+    if (!resp.ok) {
+      console.warn(`[Supabase] Falha no GET de status_noticias (HTTP ${resp.status}).`);
+      return null;
+    }
+
+    const dados = await resp.json();
+    if (!Array.isArray(dados)) {
+      console.warn("[Supabase] Resposta inesperada ao consultar status_noticias.");
+      return null;
+    }
+
+    return dados.filter(
+      (row) =>
+        row &&
+        typeof row.id_noticia === "string" &&
+        row.id_noticia.trim().length > 0 &&
+        (row.status === "lida" || row.status === "descartada"),
+    );
+  } catch (err) {
+    console.warn("[Supabase] Erro de rede ao buscar status_noticias:", err);
+    return null;
+  }
+}
+
+/**
+ * Mescla os registros remotos do Supabase com `state.ocultas` (localStorage).
+ * - Preserva operações locais em andamento (`operacoesSupabaseEmAndamento`).
+ * - Aplica inclusões/alterações vindas de outros dispositivos.
+ * - Remove itens já sincronizados que foram restaurados em outro dispositivo.
+ * - Mantém itens locais ainda não sincronizados (offline/legado).
+ */
+function mesclarStatusSupabase(registros) {
+  const mapaRemoto = new Map();
+  for (const row of registros) {
+    mapaRemoto.set(row.id_noticia, row.status);
+  }
+
+  const mapaNoticias = buscarMapaNoticiasConhecidas();
+  let alterou = false;
+
+  // 1) Remoto -> Local (novos ou atualizados em outro dispositivo)
+  for (const [id, statusRemoto] of mapaRemoto.entries()) {
+    const operacaoLocal = state.operacoesSupabaseEmAndamento.get(id);
+    if (operacaoLocal === "delete") continue;
+
+    const local = state.ocultas[id];
+    const noticia = mapaNoticias.get(id);
+
+    if (!local) {
+      state.ocultas[id] = {
+        status: statusRemoto,
+        timestamp: Date.now(),
+        titulo: noticia?.titulo || "",
+        fonte: noticia?.fonte || "",
+        url: noticia?.url || "",
+        publicado_em: noticia?.publicado_em || "",
+        sincronizado: true,
+      };
+      alterou = true;
+      continue;
+    }
+
+    if (local.status !== statusRemoto && operacaoLocal !== "upsert") {
+      local.status = statusRemoto;
+      alterou = true;
+    }
+    if (!local.sincronizado) {
+      local.sincronizado = true;
+      alterou = true;
+    }
+    if (!local.titulo && noticia?.titulo) {
+      local.titulo = noticia.titulo;
+      local.fonte = noticia.fonte || "";
+      local.url = noticia.url || "";
+      local.publicado_em = noticia.publicado_em || "";
+      alterou = true;
+    }
+  }
+
+  // 2) Restaurações feitas em outro dispositivo (apenas para itens já sincronizados)
+  for (const [id, entry] of Object.entries(state.ocultas)) {
+    if (
+      entry?.sincronizado === true &&
+      !mapaRemoto.has(id) &&
+      !state.operacoesSupabaseEmAndamento.has(id)
+    ) {
+      delete state.ocultas[id];
+      alterou = true;
+    }
+  }
+
+  if (alterou) {
+    salvarOcultas();
+  }
+  return alterou;
+}
+
+/**
+ * Executa um ciclo de leitura + mesclagem com o Supabase e atualiza a interface
+ * quando houver mudanças (sem bloquear nem quebrar o fluxo local).
+ */
+async function sincronizarStatusSupabase({ renderizar = true } = {}) {
+  if (state.sincronizandoStatusSupabase) return false;
+  state.sincronizandoStatusSupabase = true;
+
+  try {
+    const registros = await buscarStatusSupabase();
+    if (registros === null) return false;
+
+    const alterou = mesclarStatusSupabase(registros);
+    if (alterou) {
+      atualizarBotaoLidaLeitor();
+      if (renderizar && dom.viewLeitura.hidden) {
+        renderizarTudo();
+      }
+    }
+    return alterou;
+  } catch (err) {
+    console.warn("[Supabase] Erro ao sincronizar status_noticias:", err);
+    return false;
+  } finally {
+    state.sincronizandoStatusSupabase = false;
+  }
+}
+
+/**
+ * Grava ou atualiza (upsert) o status de uma notícia no Supabase via POST.
+ * Usa `Prefer: resolution=merge-duplicates` para resolver conflito na PK `id_noticia`.
+ */
+async function enviarStatusSupabase(id, status) {
+  if (!id || (status !== "lida" && status !== "descartada")) return;
+
+  state.operacoesSupabaseEmAndamento.set(id, "upsert");
+  try {
+    const resp = await fetch(SUPABASE_ENDPOINT_STATUS, {
+      method: "POST",
+      headers: criarHeadersSupabase({
+        "Content-Type": "application/json",
+        Prefer: "resolution=merge-duplicates",
+      }),
+      body: JSON.stringify({
+        id_noticia: id,
+        status,
+        atualizado_em: new Date().toISOString(),
+      }),
+      signal: AbortSignal.timeout(TEMPO_SUPABASE_MS),
+    });
+
+    if (resp.ok) {
+      if (state.ocultas[id] && state.ocultas[id].status === status) {
+        state.ocultas[id].sincronizado = true;
+        salvarOcultas();
+      }
+    } else {
+      console.warn(`[Supabase] Falha ao gravar status (${id}, HTTP ${resp.status}).`);
+    }
+  } catch (err) {
+    console.warn(`[Supabase] Erro de rede ao gravar status (${id}):`, err);
+  } finally {
+    if (state.operacoesSupabaseEmAndamento.get(id) === "upsert") {
+      state.operacoesSupabaseEmAndamento.delete(id);
+    }
+  }
+}
+
+/**
+ * Remove o registro de uma notícia no Supabase (DELETE) ao restaurar ou desfazer.
+ */
+async function removerStatusSupabase(id) {
+  if (!id) return;
+
+  state.operacoesSupabaseEmAndamento.set(id, "delete");
+  try {
+    const url = `${SUPABASE_ENDPOINT_STATUS}?id_noticia=eq.${encodeURIComponent(id)}`;
+    const resp = await fetch(url, {
+      method: "DELETE",
+      headers: criarHeadersSupabase(),
+      signal: AbortSignal.timeout(TEMPO_SUPABASE_MS),
+    });
+
+    if (!resp.ok) {
+      console.warn(`[Supabase] Falha ao remover status (${id}, HTTP ${resp.status}).`);
+    }
+  } catch (err) {
+    console.warn(`[Supabase] Erro de rede ao remover status (${id}):`, err);
+  } finally {
+    if (state.operacoesSupabaseEmAndamento.get(id) === "delete") {
+      state.operacoesSupabaseEmAndamento.delete(id);
+    }
+  }
+}
+
+/**
+ * Remove vários registros no Supabase em lotes (usado em "Restaurar todas").
+ */
+async function removerVariosStatusSupabase(ids) {
+  const unicos = [...new Set((ids || []).filter((id) => typeof id === "string" && id.trim()))];
+  if (unicos.length === 0) return;
+  if (unicos.length === 1) {
+    await removerStatusSupabase(unicos[0]);
+    return;
+  }
+
+  const TAMANHO_LOTE = 40;
+  for (let i = 0; i < unicos.length; i += TAMANHO_LOTE) {
+    const lote = unicos.slice(i, i + TAMANHO_LOTE);
+    for (const id of lote) {
+      state.operacoesSupabaseEmAndamento.set(id, "delete");
+    }
+    try {
+      const listaIn = lote
+        .map((id) => `"${String(id).replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`)
+        .join(",");
+      const url = `${SUPABASE_ENDPOINT_STATUS}?id_noticia=in.(${encodeURIComponent(listaIn)})`;
+      const resp = await fetch(url, {
+        method: "DELETE",
+        headers: criarHeadersSupabase(),
+        signal: AbortSignal.timeout(TEMPO_SUPABASE_MS),
+      });
+      if (!resp.ok) {
+        console.warn(`[Supabase] Falha ao remover lote de status (HTTP ${resp.status}).`);
+      }
+    } catch (err) {
+      console.warn("[Supabase] Erro de rede ao remover lote de status:", err);
+    } finally {
+      for (const id of lote) {
+        if (state.operacoesSupabaseEmAndamento.get(id) === "delete") {
+          state.operacoesSupabaseEmAndamento.delete(id);
+        }
+      }
+    }
   }
 }
 
@@ -1740,6 +2060,7 @@ function aplicarPayloadBase(resNoticias, resJogo) {
 function atualizarEstadoNoticiasMescladas(mescladas, { renderizar = true } = {}) {
   state.noticias = mescladas;
   registrarVistas(mescladas);
+  enriquecerMetadadosOcultas();
   state.contagemBruta = atualizarContagemBruta(mescladas);
   state.atualizadoEm = obterTimestampExibicao();
   if (renderizar && dom.viewLeitura.hidden) {
@@ -1809,10 +2130,12 @@ async function carregarDados({ manual = false, silencioso = false, esperarAoVivo
 
   try {
     if (manual || esperarAoVivo) {
+      // Ao clicar em "Atualizar" (ou no refresh automático), consulta também o Supabase em paralelo
       const [resNoticias, resJogo, resLive] = await Promise.allSettled([
         fetchJsonSemCache("./data/noticias.json"),
         fetchJsonSemCache("./data/proximo_jogo.json"),
         coletarFontesAoVivo(),
+        sincronizarStatusSupabase({ renderizar: false }),
       ]);
       if (token !== state.liveSyncToken) return { noticiasOk: false, fontesOk: 0, novas: 0 };
 
@@ -1841,7 +2164,8 @@ async function carregarDados({ manual = false, silencioso = false, esperarAoVivo
       state.jaCarregouUmaVez = true;
       atualizarEstadoNoticiasMescladas(mescladas, { renderizar: true });
     } else {
-      // Abertura inicial: exibe o JSON imediatamente e busca novidades ao vivo logo em seguida
+      // Abertura inicial: exibe o JSON e o cache local imediatamente,
+      // e dispara a sincronização com o Supabase + fontes ao vivo em paralelo
       const [resNoticias, resJogo] = await Promise.allSettled([
         fetchJsonSemCache("./data/noticias.json"),
         fetchJsonSemCache("./data/proximo_jogo.json"),
@@ -1853,6 +2177,8 @@ async function carregarDados({ manual = false, silencioso = false, esperarAoVivo
       state.jaCarregouUmaVez = true;
       atualizarEstadoNoticiasMescladas(state.baseNoticias, { renderizar: true });
 
+      // Sincroniza status entre dispositivos sem bloquear a primeira pintura
+      sincronizarStatusSupabase({ renderizar: true });
       // Dispara checagem ao vivo sem bloquear a primeira pintura
       sincronizarFontesAoVivo({ silencioso });
       return { noticiasOk, fontesOk: 0, novas: 0 };
@@ -1919,8 +2245,10 @@ function ocultarNoticia(item, status, { fecharLeitor = false } = {}) {
     fonte: item.fonte,
     url: item.url,
     publicado_em: item.publicado_em,
+    sincronizado: false,
   };
   salvarOcultas();
+  enviarStatusSupabase(item.id, status);
 
   if (fecharLeitor) {
     fecharLeitura();
@@ -1934,11 +2262,15 @@ function ocultarNoticia(item, status, { fecharLeitor = false } = {}) {
     onAcao: () => {
       if (estadoAnterior) {
         state.ocultas[item.id] = estadoAnterior;
+        salvarOcultas();
+        renderizarTudo();
+        enviarStatusSupabase(item.id, estadoAnterior.status);
       } else {
         delete state.ocultas[item.id];
+        salvarOcultas();
+        renderizarTudo();
+        removerStatusSupabase(item.id);
       }
-      salvarOcultas();
-      renderizarTudo();
     },
   });
 }
@@ -1948,14 +2280,17 @@ function restaurarNoticia(id) {
   delete state.ocultas[id];
   salvarOcultas();
   renderizarTudo();
+  removerStatusSupabase(id);
   mostrarToast("Notícia restaurada");
 }
 
 function restaurarTodas() {
-  if (Object.keys(state.ocultas).length === 0) return;
+  const ids = Object.keys(state.ocultas);
+  if (ids.length === 0) return;
   state.ocultas = {};
   salvarOcultas();
   renderizarTudo();
+  removerVariosStatusSupabase(ids);
   mostrarToast("Todas as notícias foram restauradas");
 }
 
@@ -2110,8 +2445,10 @@ function marcarLidaAutomaticamente(item) {
     fonte: item.fonte,
     url: item.url,
     publicado_em: item.publicado_em,
+    sincronizado: false,
   };
   salvarOcultas();
+  enviarStatusSupabase(item.id, "lida");
   atualizarBotaoLidaLeitor();
 
   mostrarToast("Marcada como lida", {
@@ -2121,6 +2458,7 @@ function marcarLidaAutomaticamente(item) {
       state.autoLidaSuprimida = true;
       delete state.ocultas[item.id];
       salvarOcultas();
+      removerStatusSupabase(item.id);
       if (state.leituraAtual?.id === item.id) {
         atualizarBotaoLidaLeitor();
       }
@@ -2610,6 +2948,7 @@ dom.leituraBtnLida.addEventListener("click", () => {
     state.autoLidaSuprimida = true;
     delete state.ocultas[item.id];
     salvarOcultas();
+    removerStatusSupabase(item.id);
     atualizarBotaoLidaLeitor();
     renderizarTudo();
     mostrarToast("Desmarcada como lida");
