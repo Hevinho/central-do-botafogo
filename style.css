@@ -1142,6 +1142,52 @@
     }
   }
 
+  .reader-loading {
+    font-family: var(--font-ui);
+    font-size: 0.94rem;
+    color: var(--ink-2);
+    padding-block: 1.5rem;
+    text-align: center;
+  }
+
+  .reader-fallback {
+    font-family: var(--font-ui);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .reader-fallback-text {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+    max-inline-size: 28rem;
+  }
+
+  .reader-fallback-btn {
+    min-block-size: 2.5rem;
+    padding-inline: 1.05rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--accent-bg);
+    color: var(--accent-fg);
+    font-size: 0.88rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+
+    &:hover {
+      opacity: 0.88;
+    }
+  }
+
   .reader-end-sentinel {
     block-size: 1px;
     inline-size: 100%;

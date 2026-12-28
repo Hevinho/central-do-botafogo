@@ -211,7 +211,8 @@ const JANELA_GRACA_AO_VIVO_MS = 12 * 60 * 60 * 1000;
 const JANELA_DEDUP_HORAS = 48;
 const MIN_CARACTERES_TEXTO = 350;
 const LIMIAR_SIMILARIDADE = 0.68;
-const MAX_ENRIQUECIMENTO_AO_VIVO = 6;
+const MAX_ENRIQUECIMENTO_AO_VIVO = 10;
+const FONTES_EXTRACAO_HTML = new Set(["FogãoNET", "ge", "O Globo", "Lance!"]);
 const MAX_ITENS_AO_VIVO_POR_FONTE = 18;
 const TEMPO_TOAST_MS = 6000;
 const TEMPO_TOAST_AUTO_LIDA_MS = 2200;
@@ -291,6 +292,7 @@ const state = {
   savedScrollY: 0,
   lastFocusedId: null,
   leituraAtual: null,
+  leituraLoadToken: 0,
   leituraAbertaEm: 0,
   autoLidaSuprimida: false,
   leituraObserver: null,
@@ -1635,14 +1637,20 @@ async function buscarAoVivoLance() {
   return { ok: true, itens };
 }
 
-async function enriquecerNoticiaHtmlAoVivo(item) {
-  if (!item || (item.fonte !== "FogãoNET" && item.fonte !== "ge")) return item;
+async function enriquecerNoticiaHtmlAoVivo(item, timeoutMs = 6500) {
+  if (!item || !FONTES_EXTRACAO_HTML.has(item.fonte)) return item;
   try {
-    const resp = await fetchComTimeout(`${URL_CORS_PROXY_PREFIX}${item.url}`, {}, 6000);
+    const resp = await fetchComTimeout(`${URL_CORS_PROXY_PREFIX}${item.url}`, {}, timeoutMs);
     const htmlText = await resp.text();
     const doc = new DOMParser().parseFromString(htmlText, "text/html");
-    for (const el of doc.querySelectorAll("script, style, aside, nav, footer, figcaption, figure, iframe")) {
+    for (const el of doc.querySelectorAll("script, style, aside, nav, footer, figcaption, figure, iframe, form, button")) {
       el.remove();
+    }
+    // Remove cards de "Outras notícias" aninhados em <article>/<main> (ex.: Lance!)
+    for (const link of doc.querySelectorAll("article a, main a")) {
+      if (link.querySelector("p, h1, h2, h3, h4, div")) {
+        link.remove();
+      }
     }
 
     let nodes = [];
@@ -1651,8 +1659,13 @@ async function enriquecerNoticiaHtmlAoVivo(item) {
       if (nodes.length === 0) {
         nodes = Array.from(doc.querySelectorAll("article p"));
       }
-    } else if (item.fonte === "ge") {
+    } else if (item.fonte === "ge" || item.fonte === "O Globo") {
       nodes = Array.from(doc.querySelectorAll("article p.content-text__container"));
+    } else if (item.fonte === "Lance!") {
+      nodes = Array.from(doc.querySelectorAll("article p"));
+      if (nodes.length === 0) {
+        nodes = Array.from(doc.querySelectorAll("main p"));
+      }
     }
 
     const texto = limparParagrafosExtraidos(
@@ -1660,9 +1673,9 @@ async function enriquecerNoticiaHtmlAoVivo(item) {
       item.titulo,
     );
     if (texto) {
-      return { ...item, texto_completo: true, texto };
+      return { ...item, texto_completo: true, texto, extracaoTentada: true };
     }
-    return item;
+    return { ...item, texto_completo: false, texto: null, extracaoTentada: true };
   } catch {
     return item;
   }
@@ -1688,12 +1701,24 @@ async function enriquecerNoticiaEspn(item) {
       }
     }
     if (texto) {
-      return { ...item, publicado_em, texto_completo: true, texto };
+      return { ...item, publicado_em, texto_completo: true, texto, extracaoTentada: true };
     }
-    return { ...item, publicado_em };
+    return { ...item, publicado_em, extracaoTentada: true };
   } catch {
     return item;
   }
+}
+
+async function enriquecerNoticiaAoVivo(item, timeoutMs = 6500) {
+  if (!item) return item;
+  if (item.texto_completo === true && item.texto) return item;
+  if (item.fonte === "ESPN") {
+    return enriquecerNoticiaEspn(item);
+  }
+  if (FONTES_EXTRACAO_HTML.has(item.fonte)) {
+    return enriquecerNoticiaHtmlAoVivo(item, timeoutMs);
+  }
+  return item;
 }
 
 async function coletarFontesAoVivo() {
@@ -1795,6 +1820,14 @@ async function mesclarComNoticiasAoVivo(baseNoticias, liveCandidatos) {
         ...cand,
         texto_completo: true,
         texto: cached.texto,
+        extracaoTentada: true,
+      });
+    } else if (cached && cached.extracaoTentada === true) {
+      candidatosCombinados.push({
+        ...cand,
+        texto_completo: false,
+        texto: null,
+        extracaoTentada: true,
       });
     } else {
       candidatosCombinados.push(cand);
@@ -1902,6 +1935,7 @@ async function mesclarComNoticiasAoVivo(baseNoticias, liveCandidatos) {
       publicado_em: cand.publicado_em,
       texto_completo: jaEnriquecido,
       texto: jaEnriquecido ? cand.texto : null,
+      extracaoTentada: Boolean(cand.extracaoTentada || jaEnriquecido),
       ...(cand.espnId ? { espnId: cand.espnId } : {}),
     };
     novosAceitos.push(novoItem);
@@ -1911,19 +1945,17 @@ async function mesclarComNoticiasAoVivo(baseNoticias, liveCandidatos) {
   // Prioriza as matérias mais recentes ao gastar o orçamento de enriquecimento ao vivo
   novosAceitos.sort((a, b) => timestampSeguro(b.publicado_em) - timestampSeguro(a.publicado_em));
 
-  // Enriquece até 6 matérias novas ao vivo (ESPN via API, FogãoNET e ge via HTML limpo)
+  // Pré-extrai até MAX_ENRIQUECIMENTO_AO_VIVO matérias novas (todas as 5 fontes)
   let orcamentoAoVivo = MAX_ENRIQUECIMENTO_AO_VIVO;
   const novosEnriquecidos = await Promise.all(
     novosAceitos.map(async (item) => {
-      if (item.texto_completo === true && item.texto) return item;
-      if (orcamentoAoVivo <= 0) return item;
-      if (item.fonte === "ESPN" && item.espnId) {
-        orcamentoAoVivo -= 1;
-        return enriquecerNoticiaEspn(item);
+      if ((item.texto_completo === true && item.texto) || item.extracaoTentada === true) {
+        return item;
       }
-      if (item.fonte === "FogãoNET" || item.fonte === "ge") {
+      if (orcamentoAoVivo <= 0) return item;
+      if (item.fonte === "ESPN" || FONTES_EXTRACAO_HTML.has(item.fonte)) {
         orcamentoAoVivo -= 1;
-        return enriquecerNoticiaHtmlAoVivo(item);
+        return enriquecerNoticiaAoVivo(item);
       }
       return item;
     }),
@@ -2127,6 +2159,7 @@ function aplicarPayloadBase(resNoticias, resJogo) {
     const listaBruta = Array.isArray(payload.noticias) ? payload.noticias : [];
     state.baseNoticias = listaBruta
       .filter((item) => item && typeof item.id === "string" && FONTES_PERMITIDAS.includes(item.fonte))
+      .map((item) => ({ ...item, extracaoTentada: true }))
       .toSorted((a, b) => timestampSeguro(b.publicado_em) - timestampSeguro(a.publicado_em));
     state.baseAtualizadoEm = typeof payload.atualizado_em === "string" ? payload.atualizado_em : "";
   }
@@ -2593,10 +2626,46 @@ function iniciarObservadorLeitura(item) {
   state.leituraObserver = observer;
 }
 
-function abrirLeitura(item) {
-  if (!item || !item.texto_completo || !item.texto) return;
+function renderizarParagrafosLeitura(texto) {
+  const paragrafos = String(texto || "")
+    .split(/\n\s*\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .map((conteudo) => {
+      const p = document.createElement("p");
+      p.textContent = conteudo;
+      return p;
+    });
+  dom.leituraCorpo.replaceChildren(...paragrafos);
+}
+
+function renderizarFallbackLeitura(item) {
+  const box = document.createElement("div");
+  box.className = "reader-fallback";
+
+  const texto = document.createElement("p");
+  texto.className = "reader-fallback-text";
+  texto.textContent =
+    "Esta matéria não pôde ser aberta no modo leitura (conteúdo exclusivo, vídeo ou bloqueio do site).";
+
+  const link = document.createElement("a");
+  link.className = "reader-fallback-btn";
+  link.href = urlSegura(item.url);
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = "Abrir matéria original ↗";
+
+  box.append(texto, link);
+  dom.leituraCorpo.replaceChildren(box);
+}
+
+async function abrirLeitura(item) {
+  const temTextoCompleto =
+    item?.texto_completo === true && typeof item.texto === "string" && item.texto.trim().length > 0;
+  if (!item || (!temTextoCompleto && item.extracaoTentada)) return;
 
   pararObservadorLeitura();
+  const loadToken = ++state.leituraLoadToken;
   state.savedScrollY = window.scrollY;
   state.lastFocusedId = item.id;
   state.leituraAtual = item;
@@ -2606,23 +2675,24 @@ function abrirLeitura(item) {
   dom.leituraFonte.textContent = item.fonte;
   dom.leituraData.dateTime = item.publicado_em || "";
   dom.leituraData.textContent = formatarDataHumana(item.publicado_em);
-  if (dom.leituraTempo) {
-    dom.leituraTempo.textContent = estimarTempoLeitura(item.texto);
-  }
   dom.leituraTitulo.textContent = item.titulo;
   dom.leituraLinkOriginal.href = urlSegura(item.url);
 
-  const paragrafos = String(item.texto)
-    .split(/\n\s*\n+/)
-    .map((p) => p.trim())
-    .filter(Boolean)
-    .map((texto) => {
-      const p = document.createElement("p");
-      p.textContent = texto;
-      return p;
-    });
+  if (temTextoCompleto) {
+    if (dom.leituraTempo) {
+      dom.leituraTempo.textContent = estimarTempoLeitura(item.texto);
+    }
+    renderizarParagrafosLeitura(item.texto);
+  } else {
+    if (dom.leituraTempo) {
+      dom.leituraTempo.textContent = "Carregando...";
+    }
+    const carregando = document.createElement("p");
+    carregando.className = "reader-loading";
+    carregando.textContent = "Carregando texto da matéria...";
+    dom.leituraCorpo.replaceChildren(carregando);
+  }
 
-  dom.leituraCorpo.replaceChildren(...paragrafos);
   aplicarTamanhoFonte(state.tamanhoFonteIdx);
   atualizarBotaoLidaLeitor();
 
@@ -2638,16 +2708,55 @@ function abrirLeitura(item) {
   window.scrollTo({ top: 0, behavior: "instant" });
   dom.leituraTitulo.focus({ preventScroll: true });
 
-  window.requestAnimationFrame(() => {
-    if (state.leituraAtual?.id === item.id) {
-      iniciarObservadorLeitura(item);
+  if (temTextoCompleto) {
+    window.requestAnimationFrame(() => {
+      if (loadToken === state.leituraLoadToken && state.leituraAtual?.id === item.id) {
+        iniciarObservadorLeitura(item);
+      }
+    });
+    return;
+  }
+
+  // Extração sob demanda para notícias ao vivo fora do lote inicial de pré-carregamento
+  const enriquecida = await enriquecerNoticiaAoVivo(item, 8000);
+  const urlNorm = normalizarUrl(item.url) || item.url;
+  if (enriquecida?.texto_completo === true && enriquecida.texto) {
+    item.texto_completo = true;
+    item.texto = enriquecida.texto;
+    item.extracaoTentada = true;
+    if (urlNorm) state.liveCache.set(urlNorm, item);
+  } else if (enriquecida?.extracaoTentada) {
+    item.extracaoTentada = true;
+    if (urlNorm) state.liveCache.set(urlNorm, item);
+  }
+
+  if (loadToken !== state.leituraLoadToken || state.leituraAtual?.id !== item.id) {
+    return;
+  }
+
+  if (item.texto_completo === true && item.texto) {
+    if (dom.leituraTempo) {
+      dom.leituraTempo.textContent = estimarTempoLeitura(item.texto);
     }
-  });
+    renderizarParagrafosLeitura(item.texto);
+    state.leituraAbertaEm = performance.now();
+    window.requestAnimationFrame(() => {
+      if (loadToken === state.leituraLoadToken && state.leituraAtual?.id === item.id) {
+        iniciarObservadorLeitura(item);
+      }
+    });
+  } else {
+    if (dom.leituraTempo) {
+      dom.leituraTempo.textContent = "Abre no site";
+    }
+    renderizarFallbackLeitura(item);
+  }
 }
 
 function fecharLeitura({ fromPopstate = false } = {}) {
   if (dom.viewLeitura.hidden) return;
 
+  state.leituraLoadToken += 1;
   pararObservadorLeitura();
 
   const lastId = state.lastFocusedId;
@@ -2750,10 +2859,11 @@ function criarItemNoticia(item) {
   const surface = document.createElement("div");
   surface.className = "news-card-surface";
 
-  // Regra de CLIQUE ÚNICO (sem tela intermediária)
+  // Regra de CLIQUE ÚNICO: leitor interno (ou extração sob demanda se ainda não verificada)
   const temTextoCompleto = item.texto_completo === true && typeof item.texto === "string" && item.texto.trim().length > 0;
+  const podeTentarLeitor = temTextoCompleto || (!item.extracaoTentada && FONTES_PERMITIDAS.includes(item.fonte));
   let mancheteEl;
-  if (temTextoCompleto) {
+  if (podeTentarLeitor) {
     mancheteEl = document.createElement("button");
     mancheteEl.type = "button";
     mancheteEl.className = "news-headline-btn";
@@ -2770,14 +2880,14 @@ function criarItemNoticia(item) {
     mancheteEl.textContent = item.titulo;
   }
 
-  // Metadados enxutos: fonte (+ indicador ↗ quando externa) e horário relativo/absoluto
+  // Metadados enxutos: fonte (+ indicador ↗ apenas quando confirmada externa) e horário
   const meta = document.createElement("p");
   meta.className = "news-meta";
 
   const fonteSpan = document.createElement("span");
   fonteSpan.className = "news-source";
   fonteSpan.textContent = item.fonte;
-  if (!temTextoCompleto) {
+  if (!podeTentarLeitor) {
     const ext = document.createElement("span");
     ext.className = "ext-indicator";
     ext.textContent = "↗";
