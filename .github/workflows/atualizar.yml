@@ -4,7 +4,13 @@ on:
   schedule:
     # A cada 30 min em minutos fora de pico (:25 e :55) para reduzir fila no GitHub Actions
     - cron: "25,55 * * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      teste_push:
+        description: "Enviar notificação de teste para aparelhos inscritos"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -32,6 +38,8 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Executar coletor
+        env:
+          PUSH_DIFF_PATH: /tmp/central_botafogo_push_diff.json
         run: python coletor.py
 
       - name: Commitar e enviar alterações
@@ -46,3 +54,10 @@ jobs:
           else
             echo "Nenhuma alteração detectada em data/noticias.json ou data/proximo_jogo.json."
           fi
+
+      - name: Notificar novas notícias (Web Push)
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_DIFF_PATH: /tmp/central_botafogo_push_diff.json
+          PUSH_TESTE: ${{ inputs.teste_push || 'false' }}
+        run: python notificador_push.py

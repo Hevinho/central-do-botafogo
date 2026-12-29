@@ -31,6 +31,7 @@ import hashlib
 import html
 import json
 import logging
+import os
 from pathlib import Path
 import re
 import threading
@@ -1484,9 +1485,12 @@ def executar_coleta() -> dict[str, Any]:
 
     # Guarda contra commits vazios: não reescreve data/noticias.json se nada mudou no conteúdo
     sem_alteracoes = False
+    antigas_noticias: list[dict[str, Any]] = []
     if NOTICIAS_PATH.exists():
         try:
             antigo = json.loads(NOTICIAS_PATH.read_text(encoding="utf-8"))
+            if isinstance(antigo.get("noticias"), list):
+                antigas_noticias = antigo["noticias"]
             if (
                 antigo.get("contagem_fontes") == contagem_fontes
                 and antigo.get("noticias") == noticias_finais
@@ -1508,6 +1512,41 @@ def executar_coleta() -> dict[str, Any]:
         )
     else:
         logger.info("Nenhuma alteração nas notícias; atualizado_em e arquivo preservados.")
+
+    diff_path_env = os.environ.get("PUSH_DIFF_PATH", "").strip()
+    if diff_path_env:
+        try:
+            diff_payload = {
+                "alterou": not sem_alteracoes,
+                "antigas": [
+                    {
+                        "id": n.get("id", ""),
+                        "url": n.get("url", ""),
+                        "titulo": n.get("titulo", ""),
+                        "publicado_em": n.get("publicado_em", ""),
+                    }
+                    for n in antigas_noticias
+                    if isinstance(n, dict)
+                ],
+                "atuais": [
+                    {
+                        "id": n.get("id", ""),
+                        "url": n.get("url", ""),
+                        "titulo": n.get("titulo", ""),
+                        "fonte": n.get("fonte", ""),
+                        "publicado_em": n.get("publicado_em", ""),
+                    }
+                    for n in noticias_finais
+                ],
+            }
+            diff_path = Path(diff_path_env)
+            diff_path.parent.mkdir(parents=True, exist_ok=True)
+            diff_path.write_text(
+                json.dumps(diff_payload, ensure_ascii=False),
+                encoding="utf-8",
+            )
+        except Exception as exc:
+            logger.warning("Falha ao gravar arquivo de diff para push (%s): %s", diff_path_env, exc)
 
     atualizar_proximo_jogo()
 

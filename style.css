@@ -402,6 +402,37 @@
     }
   }
 
+  .push-btn .push-icon {
+    display: none;
+  }
+
+  .push-btn[data-push-state="off"] .icon-bell,
+  .push-btn[data-push-state="on"] .icon-bell-on,
+  .push-btn[data-push-state="denied"] .icon-bell-off {
+    display: block;
+  }
+
+  .push-btn[data-push-state="on"] {
+    background-color: var(--accent-bg);
+    border-color: var(--accent-bg);
+    color: var(--accent-fg);
+
+    &:hover:not(:disabled) {
+      background-color: var(--accent-bg);
+      opacity: 0.88;
+    }
+  }
+
+  .push-btn[data-push-state="denied"] {
+    opacity: 0.65;
+  }
+
+  .push-btn:disabled,
+  .push-btn[data-loading="true"] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
   /* Alternância de ícone/texto do botão de tema sem depender de JS */
   .theme-icon.icon-sun,
   .label-to-light {

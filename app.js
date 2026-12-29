@@ -230,7 +230,26 @@ const SUPABASE_URL = "https://hciinamkgxlsvpqzwhjl.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_LuC2zd9XeF9PGwnXMpkm9A_rjl8hCFn";
 const SUPABASE_TABELA_STATUS = "status_noticias";
 const SUPABASE_ENDPOINT_STATUS = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABELA_STATUS}`;
+const SUPABASE_TABELA_PUSH = "push_subscriptions";
+const SUPABASE_ENDPOINT_PUSH = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABELA_PUSH}`;
 const TEMPO_SUPABASE_MS = 8000;
+
+// Chave pública VAPID (chave privada guardada apenas nos Secrets do GitHub Actions)
+const VAPID_PUBLIC_KEY =
+  "BEZG0IpmS_DhH6v5eggVGscVqERfusH3qCV_OPvoi6_sN8qwgrj0y6A2onFoIZFxHOWje-fpzi4HPXS5sWGRxUo";
+
+function base64UrlParaUint8Array(base64Url) {
+  const padding = "=".repeat((4 - (base64Url.length % 4)) % 4);
+  const base64 = (base64Url + padding).replace(/-/g, "+").replace(/_/g, "/");
+  const raw = window.atob(base64);
+  const bytes = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i += 1) {
+    bytes[i] = raw.charCodeAt(i);
+  }
+  return bytes;
+}
+
+const VAPID_APPLICATION_SERVER_KEY = base64UrlParaUint8Array(VAPID_PUBLIC_KEY);
 
 const SUPORTA_POPOVER = Object.hasOwn(HTMLElement.prototype, "popover");
 
@@ -306,11 +325,16 @@ const state = {
   toastDuracaoMs: TEMPO_TOAST_MS,
   toastPausado: false,
   focoAntesToast: null,
+  swRegistration: null,
+  pushSubscription: null,
+  pushOcupado: false,
+  pushRessincronizado: false,
 };
 
 // Referências DOM
 const dom = {
   statusAtualizacao: document.getElementById("status-atualizacao"),
+  btnNotificacoes: document.getElementById("btn-notificacoes"),
   btnTema: document.getElementById("btn-tema"),
   btnAtualizar: document.getElementById("btn-atualizar"),
   viewLista: document.getElementById("view-lista"),
@@ -961,6 +985,319 @@ async function removerVariosStatusSupabase(ids) {
         }
       }
     }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Badge no ícone (App Badging API) e Web Push via Supabase
+// ---------------------------------------------------------------------------
+
+/**
+ * Atualiza o número vermelho (emblema) no ícone da PWA instalada quando suportado.
+ */
+function atualizarBadgeApp(qtdNaoLidas) {
+  if (!state.jaCarregouUmaVez) return;
+  if (typeof navigator.setAppBadge !== "function") return;
+
+  const qtd =
+    Number.isInteger(qtdNaoLidas) && qtdNaoLidas >= 0
+      ? qtdNaoLidas
+      : state.noticias.filter((item) => !Object.hasOwn(state.ocultas, item.id)).length;
+
+  try {
+    if (qtd > 0) {
+      Promise.resolve(navigator.setAppBadge(qtd)).catch(() => {});
+    } else if (typeof navigator.clearAppBadge === "function") {
+      Promise.resolve(navigator.clearAppBadge()).catch(() => {});
+    } else {
+      Promise.resolve(navigator.setAppBadge(0)).catch(() => {});
+    }
+  } catch {
+    // Silencioso em navegadores sem permissão ou suporte parcial
+  }
+}
+
+function obterCapacidadePush() {
+  const temNotificacao = "Notification" in window;
+  const temSwPush = "serviceWorker" in navigator && "PushManager" in window;
+  const temWindowPush = "pushManager" in window;
+  const ehIosAbaSafari =
+    "standalone" in navigator && navigator.standalone === false && !temNotificacao;
+
+  return {
+    suportado: temNotificacao && (temSwPush || temWindowPush),
+    ehIosAbaSafari,
+    permissao: temNotificacao ? Notification.permission : "unsupported",
+  };
+}
+
+function mesmaChaveVapid(subscription) {
+  const existente = subscription?.options?.applicationServerKey;
+  if (!existente) return true;
+  const bytes = new Uint8Array(existente);
+  return (
+    bytes.length === VAPID_APPLICATION_SERVER_KEY.length &&
+    bytes.every((b, idx) => b === VAPID_APPLICATION_SERVER_KEY[idx])
+  );
+}
+
+function atualizarBotaoNotificacoes() {
+  const btn = dom.btnNotificacoes;
+  if (!btn) return;
+
+  const cap = obterCapacidadePush();
+  if (!cap.suportado && !cap.ehIosAbaSafari) {
+    btn.hidden = true;
+    return;
+  }
+
+  btn.hidden = false;
+  btn.disabled = state.pushOcupado;
+  if (state.pushOcupado) {
+    btn.dataset.loading = "true";
+  } else {
+    delete btn.dataset.loading;
+  }
+
+  if (cap.ehIosAbaSafari) {
+    btn.dataset.pushState = "off";
+    btn.setAttribute("aria-pressed", "false");
+    btn.setAttribute("aria-label", "Como ativar avisos no ícone do iPhone");
+    btn.title = "Abra pelo ícone da Tela de Início para ativar avisos";
+    return;
+  }
+
+  if (cap.permissao === "denied") {
+    btn.dataset.pushState = "denied";
+    btn.setAttribute("aria-pressed", "false");
+    btn.setAttribute("aria-label", "Notificações bloqueadas nos ajustes do aparelho");
+    btn.title = "Notificações bloqueadas — ative nos Ajustes";
+    return;
+  }
+
+  const ativo = Boolean(state.pushSubscription);
+  btn.dataset.pushState = ativo ? "on" : "off";
+  btn.setAttribute("aria-pressed", String(ativo));
+  btn.setAttribute(
+    "aria-label",
+    ativo ? "Desativar avisos de novas notícias" : "Ativar avisos de novas notícias",
+  );
+  btn.title = ativo
+    ? "Avisos ativados — toque para desativar"
+    : "Ativar avisos e destaque no ícone";
+}
+
+/**
+ * Grava (upsert) a assinatura Web Push deste dispositivo no Supabase.
+ * Usa `Prefer: resolution=merge-duplicates` na PK `endpoint`.
+ */
+async function salvarAssinaturaPushSupabase(subscription) {
+  const json = subscription?.toJSON ? subscription.toJSON() : null;
+  const endpoint = String(json?.endpoint || "").trim();
+  const p256dh = String(json?.keys?.p256dh || "").trim();
+  const auth = String(json?.keys?.auth || "").trim();
+  if (!endpoint || !p256dh || !auth) return false;
+
+  try {
+    const resp = await fetch(`${SUPABASE_ENDPOINT_PUSH}?on_conflict=endpoint`, {
+      method: "POST",
+      headers: criarHeadersSupabase({
+        "Content-Type": "application/json",
+        Prefer: "resolution=merge-duplicates",
+      }),
+      body: JSON.stringify({
+        endpoint,
+        p256dh,
+        auth,
+        plataforma: navigator.standalone === true ? "ios-pwa" : "web",
+        atualizado_em: new Date().toISOString(),
+      }),
+      signal: AbortSignal.timeout(TEMPO_SUPABASE_MS),
+    });
+    if (!resp.ok) {
+      console.warn(`[Supabase] Falha ao salvar push_subscriptions (HTTP ${resp.status}).`);
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.warn("[Supabase] Erro de rede ao salvar push_subscriptions:", err);
+    return false;
+  }
+}
+
+/**
+ * Remove a assinatura Web Push deste dispositivo no Supabase ao desativar avisos.
+ */
+async function removerAssinaturaPushSupabase(endpoint) {
+  if (!endpoint) return false;
+  try {
+    const url = `${SUPABASE_ENDPOINT_PUSH}?endpoint=eq.${encodeURIComponent(endpoint)}`;
+    const resp = await fetch(url, {
+      method: "DELETE",
+      headers: criarHeadersSupabase(),
+      signal: AbortSignal.timeout(TEMPO_SUPABASE_MS),
+    });
+    if (!resp.ok) {
+      console.warn(`[Supabase] Falha ao remover push_subscriptions (HTTP ${resp.status}).`);
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.warn("[Supabase] Erro de rede ao remover push_subscriptions:", err);
+    return false;
+  }
+}
+
+/**
+ * Obtém o PushManager disponível preferindo a registration já em cache para
+ * preservar a ativação transitória do toque no Safari/iOS.
+ */
+function obterPushManagerSincrono() {
+  if (state.swRegistration?.pushManager) return state.swRegistration.pushManager;
+  if ("pushManager" in window) return window.pushManager;
+  return null;
+}
+
+/**
+ * Mantém a assinatura Web Push atualizada quando a permissão já está concedida.
+ * Cobre casos em que o iOS remove assinaturas antigas sem disparar pushsubscriptionchange.
+ */
+async function ressincronizarPushSubscription({ forcar = false } = {}) {
+  const cap = obterCapacidadePush();
+  if (!cap.suportado || cap.permissao !== "granted") return null;
+  if (state.pushRessincronizado && !forcar) return state.pushSubscription;
+
+  try {
+    let pushManager = obterPushManagerSincrono();
+    if (!pushManager && "serviceWorker" in navigator) {
+      const reg = await navigator.serviceWorker.ready;
+      state.swRegistration = reg;
+      pushManager = reg.pushManager;
+    }
+    if (!pushManager) return null;
+
+    let sub = await pushManager.getSubscription();
+    if (!sub || !mesmaChaveVapid(sub)) {
+      if (sub) {
+        await sub.unsubscribe().catch(() => {});
+      }
+      sub = await pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: VAPID_APPLICATION_SERVER_KEY,
+      });
+    }
+
+    const salvo = await salvarAssinaturaPushSupabase(sub);
+    state.pushSubscription = salvo ? sub : null;
+    state.pushRessincronizado = salvo;
+    atualizarBotaoNotificacoes();
+    return state.pushSubscription;
+  } catch (err) {
+    console.warn("[Push] Falha ao ressincronizar assinatura:", err);
+    return null;
+  }
+}
+
+async function aoClicarNotificacoes() {
+  if (state.pushOcupado) return;
+
+  const cap = obterCapacidadePush();
+  if (cap.ehIosAbaSafari) {
+    mostrarToast(
+      "Para destaque no ícone, abra pelo atalho da Tela de Início (Compartilhar → Adicionar à Tela de Início).",
+    );
+    return;
+  }
+
+  if (cap.permissao === "denied") {
+    mostrarToast("Notificações bloqueadas. Ative em Ajustes → Notificações → Botafogo.");
+    return;
+  }
+
+  if (!cap.suportado) return;
+
+  state.pushOcupado = true;
+  atualizarBotaoNotificacoes();
+
+  try {
+    // Desativar quando já houver assinatura ativa
+    if (state.pushSubscription) {
+      const subAtual = state.pushSubscription;
+      const endpoint = subAtual.endpoint;
+      await removerAssinaturaPushSupabase(endpoint);
+      await subAtual.unsubscribe().catch(() => {});
+      state.pushSubscription = null;
+      state.pushRessincronizado = false;
+      mostrarToast("Avisos desativados neste aparelho");
+      return;
+    }
+
+    // CRÍTICO iOS: acionar pushManager.subscribe() sem await prévio de rede/registro
+    let pushManager = obterPushManagerSincrono();
+    let subPromise = null;
+    if (pushManager) {
+      subPromise = pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: VAPID_APPLICATION_SERVER_KEY,
+      });
+    } else if ("serviceWorker" in navigator) {
+      const reg = await navigator.serviceWorker.ready;
+      state.swRegistration = reg;
+      pushManager = reg.pushManager;
+      subPromise = pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: VAPID_APPLICATION_SERVER_KEY,
+      });
+    }
+
+    if (!subPromise) {
+      mostrarToast("Este navegador não suporta avisos em segundo plano.");
+      return;
+    }
+
+    let subscription;
+    try {
+      subscription = await subPromise;
+    } catch (err) {
+      // Se já existia assinatura com chave VAPID antiga, remove e refaz
+      if (err?.name === "InvalidStateError" && pushManager) {
+        const antiga = await pushManager.getSubscription().catch(() => null);
+        if (antiga) await antiga.unsubscribe().catch(() => {});
+        subscription = await pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: VAPID_APPLICATION_SERVER_KEY,
+        });
+      } else {
+        throw err;
+      }
+    }
+
+    const salvo = await salvarAssinaturaPushSupabase(subscription);
+    if (salvo) {
+      state.pushSubscription = subscription;
+      state.pushRessincronizado = true;
+      atualizarBadgeApp();
+      mostrarToast(
+        navigator.standalone === true
+          ? "Avisos ativados! Para deixar só o número no ícone, ajuste em Ajustes → Notificações → Botafogo."
+          : "Avisos de novas notícias ativados",
+      );
+    } else {
+      state.pushSubscription = null;
+      mostrarToast(
+        "Permissão concedida, mas falta criar a tabela no Supabase. Tente tocar novamente depois.",
+      );
+    }
+  } catch (err) {
+    if (err?.name === "NotAllowedError") {
+      mostrarToast("Permissão de notificações não concedida");
+    } else {
+      console.warn("[Push] Erro ao alternar avisos:", err);
+      mostrarToast("Não foi possível ativar os avisos agora");
+    }
+  } finally {
+    state.pushOcupado = false;
+    atualizarBotaoNotificacoes();
   }
 }
 
@@ -2564,6 +2901,7 @@ function marcarLidaAutomaticamente(item) {
   salvarOcultas();
   enviarStatusSupabase(item.id, "lida");
   atualizarBotaoLidaLeitor();
+  atualizarBadgeApp();
 
   mostrarToast("Marcada como lida", {
     labelAcao: "Desfazer",
@@ -3096,12 +3434,14 @@ function renderizarTudo() {
   renderizarFiltros(ativas);
   renderizarLista(ativas);
   renderizarArquivadas();
+  atualizarBadgeApp(ativas.length);
 }
 
 // ---------------------------------------------------------------------------
 // Eventos e inicialização
 // ---------------------------------------------------------------------------
 
+dom.btnNotificacoes?.addEventListener("click", aoClicarNotificacoes);
 dom.btnTema.addEventListener("click", alternarTema);
 dom.btnAtualizar.addEventListener("click", aoClicarAtualizar);
 dom.btnTentarNovamente.addEventListener("click", aoClicarAtualizar);
@@ -3201,6 +3541,7 @@ window.addEventListener("storage", (event) => {
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") {
     verificarAtualizacaoAutomatica();
+    ressincronizarPushSubscription();
   }
 });
 
@@ -3233,22 +3574,40 @@ if ("serviceWorker" in navigator) {
       window.location.reload();
     });
 
-    window.addEventListener("load", () => {
-      navigator.serviceWorker
-        .register("./sw.js", { updateViaCache: "none" })
-        .then((reg) => {
-          document.addEventListener("visibilitychange", () => {
-            if (document.visibilityState === "visible") {
-              reg.update().catch(() => {});
-            }
-          });
-        })
-        .catch(() => {
-          // Falha silenciosa não impede o uso da aplicação
-        });
+    navigator.serviceWorker.addEventListener("message", (event) => {
+      if (event.data?.type === "PUSH_OPENED") {
+        carregarDados({ manual: false, silencioso: true, esperarAoVivo: true });
+      }
     });
+
+    // Registra imediatamente (sem esperar window.load) para ter registration
+    // pronta antes do toque no botão de avisos no Safari/iOS.
+    navigator.serviceWorker
+      .register("./sw.js", { updateViaCache: "none" })
+      .then((reg) => {
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") {
+            reg.update().catch(() => {});
+          }
+        });
+        return navigator.serviceWorker.ready;
+      })
+      .then(async (readyReg) => {
+        state.swRegistration = readyReg;
+        if (readyReg?.pushManager) {
+          state.pushSubscription = await readyReg.pushManager.getSubscription().catch(() => null);
+        }
+        atualizarBotaoNotificacoes();
+        if ("Notification" in window && Notification.permission === "granted") {
+          ressincronizarPushSubscription({ forcar: true });
+        }
+      })
+      .catch(() => {
+        // Falha silenciosa não impede o uso da aplicação
+      });
   }
 }
 
+atualizarBotaoNotificacoes();
 aplicarTamanhoFonte(state.tamanhoFonteIdx);
 carregarDados({ silencioso: true });
