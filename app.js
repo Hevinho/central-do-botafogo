@@ -1158,11 +1158,34 @@ function obterPushManagerSincrono() {
   return null;
 }
 
+const STORAGE_PUSH_DESATIVADO = "central_botafogo_push_desativado_v1";
+
+function pushDesativadoPeloUsuario() {
+  try {
+    return localStorage.getItem(STORAGE_PUSH_DESATIVADO) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function definirPushDesativadoPeloUsuario(valor) {
+  try {
+    if (valor) {
+      localStorage.setItem(STORAGE_PUSH_DESATIVADO, "1");
+    } else {
+      localStorage.removeItem(STORAGE_PUSH_DESATIVADO);
+    }
+  } catch {
+    // Ignora se localStorage estiver bloqueado
+  }
+}
+
 /**
  * Mantém a assinatura Web Push atualizada quando a permissão já está concedida.
  * Cobre casos em que o iOS remove assinaturas antigas sem disparar pushsubscriptionchange.
  */
 async function ressincronizarPushSubscription({ forcar = false } = {}) {
+  if (pushDesativadoPeloUsuario()) return null;
   const cap = obterCapacidadePush();
   if (!cap.suportado || cap.permissao !== "granted") return null;
   if (state.pushRessincronizado && !forcar) return state.pushSubscription;
@@ -1224,6 +1247,7 @@ async function aoClicarNotificacoes() {
     if (state.pushSubscription) {
       const subAtual = state.pushSubscription;
       const endpoint = subAtual.endpoint;
+      definirPushDesativadoPeloUsuario(true);
       await removerAssinaturaPushSupabase(endpoint);
       await subAtual.unsubscribe().catch(() => {});
       state.pushSubscription = null;
@@ -1231,6 +1255,8 @@ async function aoClicarNotificacoes() {
       mostrarToast("Avisos desativados neste aparelho");
       return;
     }
+
+    definirPushDesativadoPeloUsuario(false);
 
     // CRÍTICO iOS: acionar pushManager.subscribe() sem await prévio de rede/registro
     let pushManager = obterPushManagerSincrono();
@@ -1274,6 +1300,7 @@ async function aoClicarNotificacoes() {
 
     const salvo = await salvarAssinaturaPushSupabase(subscription);
     if (salvo) {
+      definirPushDesativadoPeloUsuario(false);
       state.pushSubscription = subscription;
       state.pushRessincronizado = true;
       atualizarBadgeApp();
