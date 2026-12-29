@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-29T09:47:40.013211-03:00",
+  "atualizado_em": "2026-12-29T10:03:14.494633-03:00",
   "contagem_fontes": {
     "ge": 15,
     "O Globo": 6,
@@ -8,6 +8,15 @@
     "Lance!": 10
   },
   "noticias": [
+    {
+      "id": "0722a03fcf8d3d39",
+      "titulo": "River Plate confirma interesse em Cristian Medina e Álvaro Montoro, do Botafogo",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/river-plate-confirma-interesse-em-alvaro-montoro-e-cristian-medina-do-botafogo/",
+      "publicado_em": "2026-12-29T10:00:00-03:00",
+      "texto_completo": true,
+      "texto": "Argentinos, Cristian Medina e Álvaro Montoro estão na mira do River Plate. Em entrevista ao jornal “Clarín”, o técnico Leonardo Ponzio confirmou interesse nos dois jogadores do Botafogo para a temporada 2027.\n\n– Bem, esses jogadores que você mencionou estão sendo considerados e estão em nosso radar. Depois, há um processo até que tudo seja finalizado – explicou Ponzio.\n\n– Sinto que, para disputar duas ou três competições, você precisa de jogadores. Neste mercado, serão poucos, mas de nível mundial, como tem sido a contratação. Que venham e tenham a capacidade de jogar desde o primeiro momento. A ideia é manter um pouco o que temos hoje, que é de primeiro nível. Tudo o que vier será para somar e vai ser bem-vindo – acrescentou.\n\nMontoro tem interesse de diversos clubes e não sai do Botafogo por menos de € 15 milhões. Já Medina não teve os direitos econômicos adquiridos pelo Glorioso e pode rescindir sem custos."
+    },
     {
       "id": "194348feea27b4a1",
       "titulo": "Tiquinho Soares toparia baixar salário para jogar Série B com Botafogo e ficou surpreso com saída",
@@ -223,15 +232,6 @@
       "publicado_em": "2026-12-28T15:36:15-03:00",
       "texto_completo": true,
       "texto": "O Botafogo demorou um pouco para começar o planejamento para a Série B, mas a situação acelerou nos últimos dias, com a chegada ainda não anunciada de Rodrigo Caetano. Apresentador do programa “Seleção SporTV”, André Rizek se disse surpreso, de forma positiva, com as movimentações do Glorioso no mercado da bola.\n\n– Estou positivamente surpreso com o Botafogo, com a agilidade e as respostas necessárias. Contratou um técnico que sabe fazer o que precisa fazer, [Paulo] Pezzolano fez uma boa Série B com o Cruzeiro e sabe trabalhar com poucos recursos; está trazendo o Jair, que pode ajudar bastante na Serie B, agora traz um bom lateral [Benedetti]… Trouxe o Rodrigo Caetano, disputado no mercado inclusive por clubes da elite, o projeto o seduziu. Eu estou surpreso – falou Rizek.\n\n– Para quem achava que o Botafogo viraria pó por causa do rebaixamento e da situação melancólica que levou ao desfecho da era John Textor… Olha, estou surpreso com as respostas. Não esperava, confesso – completou.\n\nAté agora, são quatro reforços acertados para a temporada 2027: o meia Mateo Peralta, que veio do Danubio; o volante Jair, ex-Vasco; o atacante Ademir, ex-Bahia; e o lateral-esquerdo Benedetti, que chega do Estudiantes por empréstimo."
-    },
-    {
-      "id": "bae21bc0f3cf2181",
-      "titulo": "Independiente e Estudiantes também buscam Lucas Blondel, alvo do Botafogo para a lateral",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/independiente-estudiantes-tambem-buscam-lucas-blondel-alvo-botafogo/",
-      "publicado_em": "2026-12-28T15:12:00-03:00",
-      "texto_completo": true,
-      "texto": "Além do Argentinos Juniors, Independiente e Estudiantes também estão na corrida pela contratação do lateral-direito Lucas Blondel, que pertence ao Boca Juniors e é alvo do Botafogo, informa a “TyC Sports”.\n\nA proposta do Argentinos Juniors é de empréstimo de um ano com opção de compra, similar aos moldes estudados pelo Botafogo. O “Bicho” estaria na frente dos outros dois clubes argentinos na disputa.\n\nNa véspera do Natal, o “GE” publicou que o Botafogo fez sondagem e já tinha sinal verde pela contratação do lateral de 30 anos, que atuou na na última temporada pelo Huracán, por empréstimo, com três gols e uma assistência em 29 jogos."
     },
     {
       "id": "a6ef2f4ce86a8a10",
