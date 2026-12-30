@@ -3,7 +3,7 @@
 Notificador Web Push da Central do Botafogo (VAPID / RFC 8030 + Declarative Web Push).
 
 - Lê o diff gerado por coletor.py (PUSH_DIFF_PATH) após cada coleta.
-- Filtra apenas notícias realmente novas, recentes (últimas 6h), ainda não lidas
+- Filtra apenas notícias realmente novas, recentes (últimas 18h), ainda não lidas
   no Supabase e que não sejam duplicatas de matérias anteriores (ex.: troca de
   vencedor na deduplicação FogãoNET -> ge).
 - Busca assinaturas em public.push_subscriptions no Supabase e envia notificações
@@ -59,7 +59,7 @@ APP_URL = "https://hevinho.github.io/central-do-botafogo/"
 SUPABASE_ENDPOINT_STATUS = f"{SUPABASE_URL}/rest/v1/status_noticias"
 SUPABASE_ENDPOINT_PUSH = f"{SUPABASE_URL}/rest/v1/push_subscriptions"
 
-JANELA_RECENTE_PUSH_HORAS = 6
+JANELA_RECENTE_PUSH_HORAS = 18
 TTL_PUSH_SEGUNDOS = 14400  # 4h (> 0 obrigatório no Apple APNs e Edge WNS)
 TIMEOUT_SUPABASE = 10
 TIMEOUT_PUSH = 15
