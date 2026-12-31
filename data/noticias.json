@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-31T17:45:47.128246-03:00",
+  "atualizado_em": "2026-12-31T18:45:32.660673-03:00",
   "contagem_fontes": {
     "ge": 12,
     "O Globo": 1,
@@ -8,6 +8,24 @@
     "Lance!": 6
   },
   "noticias": [
+    {
+      "id": "98080a1c0f7d6adf",
+      "titulo": "Programa vê Botafogo à frente do Internacional na montagem de elenco para a Série B: ‘Vai conseguindo se ajeitar’",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/programa-botafogo-frente-internacional-montagem-elenco-serie-b/",
+      "publicado_em": "2026-12-31T18:40:00-03:00",
+      "texto_completo": true,
+      "texto": "Botafogo e Internacional serão os dois gigantes que terão de passar pela Série B em 2027. O clube gaúcho vem tendo dificuldades no mercado, com a saída de jogadores importantes, enquanto o Glorioso já começou a anunciar contratações. No programa “Central do Mercado”, da GE TV, o jornalista Thiago Benevenutte comparou as duas situações.\n\n– Quando a gente fala em montagem de time, acho que o Inter sai bem atrás. A gente viu o Botafogo se movimentando, claro que estamos em dezembro ainda, a janela ainda fica aberta durante um bom tempo, mas olhando para o que o Botafogo está fazendo, e é inevitável comparar, porque só são duas vagas diretas, a situação do Inter é mais complicada, a gente não consegue nem montar um campinho imaginário desse time do Inter para um ano tão difícil como esse – afirmou Benevenutte.\n\n– O Botafogo a gente já sabe que está contratando o Jair, que estava no Vasco, o Benedetti, lateral titular dos Estudiantes em final de Libertadores… Na medida do possível, vai conseguindo se ajeitar para o ano que vem. Eu acho que o Inter tem mais dificuldades se a gente puder fazer essa comparação – completou.\n\nNo debate, a jornalista Sofia Miranda concordou e disse que os movimentos do Botafogo no mercado até o momento chegam a ser surpreendentes.\n\n– É tudo muito embrionário ainda, muito difícil, ainda mais num ano que os dois times vão disputar a Série B, as receitas despencam, e tudo muda muito numa Série B. Assim como na Série A também, às vezes o time começa jogando de um jeito e daqui a pouco o time está completamente diferente, daqui a pouco o técnico não é mais o mesmo. Acho muito difícil fazer essas previsões, mas o Botafogo até que me surpreendeu, indo um pouco rápido no mercado, achei que teria mais dificuldades. Não que o do Botafogo não esteja, mas o torcedor do Inter deve estar bem angustiado com esse ano de 2027 – afirmou Sofia.\n\nO Internacional, que terá Jair Ventura como técnico, já acertou as contratações do goleiro Tadeu, dos zagueiros Lyncon e Pedrão, do lateral Djalma e dos atacantes Dadá Belmonte e Pedro Raul. Já o Botafogo anunciou Jair, Mateo Peralta e Túlio Eduardo e vai oficializar em breve Ademir e Gastón Benedetti."
+    },
+    {
+      "id": "a141a1d6b4a7fdcb",
+      "titulo": "Cristian Medina assina rescisão contratual e não é mais jogador do Botafogo",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/cristian-medina-assina-rescisao-contratual-nao-mais-jogador-botafogo/",
+      "publicado_em": "2026-12-31T18:33:46-03:00",
+      "texto_completo": true,
+      "texto": "Tem mais jogador saindo do Botafogo. Segundo o jornalista Matheus Mandy, o volante Cristian Medina assinou na última quarta-feira (30/12) a rescisão contratual e não é mais jogador do clube.\n\nMedina chegou com bastante expectativa, mas decepcionou em sua passagem pelo Botafogo, com dois gols marcados e uma assistência em 39 jogos (35 como titular).\n\nApesar de ter contrato até 2029, o volante tinha direito de rescindir o vínculo em caso de rebaixamento. Além disso, o Botafogo também não quis pagar US$ 6 milhões para adquirir 50% de seus direitos econômicos.\n\nCristian Medina tem negociações em andamento com o Inter Miami, da MLS, e foi alvo de diversas sondagens, entre elas do River Plate, de um clube da segunda divisão da Inglaterra e do Al-Gharafa, do Catar."
+    },
     {
       "id": "17c87f9998a6598d",
       "titulo": "Gastón Benedetti curte últimos dias de férias na Argentina antes de se juntar ao Botafogo: ‘Estou motivado’",
@@ -196,24 +214,6 @@
       "publicado_em": "2026-12-30T22:29:11.569000-03:00",
       "texto_completo": true,
       "texto": "Allan, Edenílson, Tiquinho Soares, Júnior Santos e Marçal não ficam para a temporada 2027\n\nPor O Globo — Rio de Janeiro\n\nAtualizado\n\nNesta quarta-feira (30/12), o Botafogo anunciou as contratações do volante Jair, do meia uruguaio Mateo Peralta e do atacante Túlio Eduardo. Ao mesmo tempo, no fim da noite, o clube alvinegro oficializou as saídas dos volantes Allan e Edenílson, dos atacantes Júnior Santos e Tiquinho Soares, e do lateral-esquerdo Marçal. O quinteto, que tinha contrato até o fim deste ano, estava fora do planejamento da diretoria para a temporada 2027.\n\n\"O Botafogo comunica que os atletas Allan, Edenilson, Júnior Santos, Marçal e Tiquinho Soares encerram seus ciclos no Clube e não integrarão o elenco alvinegro na próxima temporada. O Clube reconhece o profissionalismo, a dedicação e o comprometimento demonstrados por cada atleta e deseja sucesso em seus próximos desafios profissionais\", postou o Botafogo no Instagram.\n\nAllan, Tiquinho Soares, Júnior Santos e Marçal foram campeões da Libertadores e do Brasileirão no ano mágico de 2024. Já Edenílson chegou no início de 2026."
-    },
-    {
-      "id": "28d9e3bb1324332e",
-      "titulo": "Mais um na barca: Rwan Cruz tem contrato rescindido e não é mais jogador do Botafogo",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/rwan-cruz-contrato-rescindido-nao-mais-jogador-botafogo/",
-      "publicado_em": "2026-12-30T22:23:33-03:00",
-      "texto_completo": true,
-      "texto": "Rwan Cruz é mais um na barca do Botafogo. O atacante teve seu contrato com o clube rescindido nesta quarta-feira (30/12), conforme consta no Boletim Informativo Diário (BID) da CBF.\n\nO jogador tinha contrato com o Glorioso até dezembro de 2028 e estava emprestado ao Ludogorets, da Bulgária, até a próxima quinta-feira (31/12). Com a rescisão, ele passa a não ter mais nenhum vínculo com o Fogão.\n\nRwan Cruz terminou o ano como titular do Ludogorets, com oito gols marcados em 19 jogos na temporada, e seu futuro chegou a ser bastante abordado pela imprensa da Bulgária nos últimos dias.\n\nSegundo a lista de credores da recuperação judicial da SAF, o Botafogo deve ao Ludogorets € 6,35 milhões (R$ 38,5 milhões na cotação atual) pela contratação do atacante em 2025, até hoje considerada a maior venda da história do futebol búlgaro."
-    },
-    {
-      "id": "703fab3bf57e967b",
-      "titulo": "Outrora especulado no Botafogo, Geovany Soares vai seguir no Atlético-GO em 2027",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/outrora-especulado-botafogo-geovany-soares-seguir-atletico-go/",
-      "publicado_em": "2026-12-30T22:00:00-03:00",
-      "texto_completo": true,
-      "texto": "Especulado recentemente para refoçar o Botafogo na Série B de 2027, o atacante Geovany Soares vai ficar no Atlético-GO, segundo informou o repórter Henrique Alcaraz, da Rádio BandNews Goiânia.\n\nO Dragão acertou a compra dos direitos econômicos de Geovany junto ao Tubarão (SC) por cerca de R$ 2 milhões e vai assinar contrato válido por três temporadas.\n\nO clube goiano tinha a prioridade de compra até esta quinta-feira (31/12), quando encerra o contrato de empréstimo. Além do Botafogo, Remo e Santa Cruz também haviam demonstrado interesse para 2027.\n\nGeovany Soares mrcou quatro gols e deu dez assistências em 42 jogos pelo Atlético-GO na última temporada e atua majoritariamente pelo lado esquerdo do ataque, como ponta.\n\nPara o setor ofensivo, o Botafogo já anunciou a contratação do centroavante Túlio Eduardo, ex-Chapecoens e está fechado com o ponta-direita Ademir, do Bahia."
     },
     {
       "id": "84177699bea37540",
