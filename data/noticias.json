@@ -1,13 +1,22 @@
 {
-  "atualizado_em": "2026-12-30T22:47:11.768147-03:00",
+  "atualizado_em": "2026-12-30T23:00:45.983770-03:00",
   "contagem_fontes": {
-    "ge": 13,
-    "O Globo": 5,
-    "FogãoNET": 16,
-    "ESPN": 10,
-    "Lance!": 9
+    "ge": 15,
+    "O Globo": 6,
+    "FogãoNET": 15,
+    "ESPN": 11,
+    "Lance!": 7
   },
   "noticias": [
+    {
+      "id": "644851d36ca1c712",
+      "titulo": "Botafogo anuncia oficialmente a saída de cinco jogadores",
+      "fonte": "O Globo",
+      "url": "https://oglobo.globo.com/esportes/futebol/botafogo/noticia/2026/12/30/botafogo-anuncia-oficialmente-a-saida-de-cinco-jogadores.ghtml",
+      "publicado_em": "2026-12-30T22:29:11.569000-03:00",
+      "texto_completo": true,
+      "texto": "Allan, Edenílson, Tiquinho Soares, Júnior Santos e Marçal não ficam para a temporada 2027\n\nPor O Globo — Rio de Janeiro\n\nAtualizado\n\nNesta quarta-feira (30/12), o Botafogo anunciou as contratações do volante Jair, do meia uruguaio Mateo Peralta e do atacante Túlio Eduardo. Ao mesmo tempo, no fim da noite, o clube alvinegro oficializou as saídas dos volantes Allan e Edenílson, dos atacantes Júnior Santos e Tiquinho Soares, e do lateral-esquerdo Marçal. O quinteto, que tinha contrato até o fim deste ano, estava fora do planejamento da diretoria para a temporada 2027.\n\n\"O Botafogo comunica que os atletas Allan, Edenilson, Júnior Santos, Marçal e Tiquinho Soares encerram seus ciclos no Clube e não integrarão o elenco alvinegro na próxima temporada. O Clube reconhece o profissionalismo, a dedicação e o comprometimento demonstrados por cada atleta e deseja sucesso em seus próximos desafios profissionais\", postou o Botafogo no Instagram.\n\nAllan, Tiquinho Soares, Júnior Santos e Marçal foram campeões da Libertadores e do Brasileirão no ano mágico de 2024. Já Edenílson chegou no início de 2026."
+    },
     {
       "id": "28d9e3bb1324332e",
       "titulo": "Mais um na barca: Rwan Cruz tem contrato rescindido e não é mais jogador do Botafogo",
@@ -51,7 +60,7 @@
       "url": "https://www.fogaonet.com/noticias-do-botafogo/palmeiras-alexander-barboza-exalta-botafogo-retrospectiva-2026/",
       "publicado_em": "2026-12-30T21:27:08-03:00",
       "texto_completo": true,
-      "texto": "Zagueiro do Palmeiras, Alexander Barboza publicou um post em suas redes sociais exaltando o Botafogo, clube que defendeu até o fim de maio, ao fazer uma retrospectiva de 2026.\n\nO argentino, já então negociado, continuou atuando pelo clube alvinegro até o limite de 12 jogos no Campeonato Brasileiro e até o Glorioso garantir a classificação nas oitavas de final da Copa Sul-Americana.\n\n“Chegou a hora de começar a despedir este ano e o Botafogo não podia faltar. Foi um primeiro semestre de muitas emoções em que tive que sair deste grande clube. Saí sabendo que sempre, independentemente de tudo, me entreguei e me dediquei com a mesma paixão que demonstrei desde o meu primeiro dia. A estrela solitária sempre continuará brilhando, não tenho dúvidas. Obrigado novamente FOGÃO!“, escreveu.\n\nBarboza foi campeão da Libertadores e do Campeonato Brasileiro pelo Botafogo em 2024, esteve na vitória histórica sobre o PSG no Super Mundial de Clubes em 2025 e deixou o clube com 123 jogos, quatro gols e quatro assistências. Esse ano, pelo Palmeiras, ele foi campeão da Libertadores e da Copa do Brasil."
+      "texto": "Zagueiro do Palmeiras, Alexander Barboza publicou um post em suas redes sociais nesta quarta-feira (30/12) exaltando o Botafogo, clube que defendeu até o fim de maio, ao fazer uma retrospectiva de 2026.\n\nO argentino, já então negociado, continuou atuando pelo clube alvinegro até o limite de 12 jogos no Campeonato Brasileiro e até o Glorioso garantir a classificação nas oitavas de final da Copa Sul-Americana.\n\n“Chegou a hora de começar a despedir este ano e o Botafogo não podia faltar. Foi um primeiro semestre de muitas emoções em que tive que sair deste grande clube. Saí sabendo que sempre, independentemente de tudo, me entreguei e me dediquei com a mesma paixão que demonstrei desde o meu primeiro dia. A estrela solitária sempre continuará brilhando, não tenho dúvidas. Obrigado novamente FOGÃO!“, escreveu.\n\nBarboza foi campeão da Libertadores e do Campeonato Brasileiro pelo Botafogo em 2024, esteve na vitória histórica sobre o PSG na Copa do Mundo de Clubes em 2025 e deixou o clube com 123 jogos, quatro gols e quatro assistências. Esse ano, pelo Palmeiras, ele foi campeão da Libertadores e da Copa do Brasil."
     },
     {
       "id": "fa751b4658e6a98f",
@@ -100,7 +109,7 @@
     },
     {
       "id": "7d226257f21f303d",
-      "titulo": "Botafogo anuncia a contratação do atacante Túlio Eduardo",
+      "titulo": "Nome que carrega história: Túlio Eduardo é anunciado pelo Botafogo",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/30/botafogo-anuncia-a-contratacao-do-atacante-tulio-eduardo.ghtml",
       "publicado_em": "2026-12-30T19:04:36.620000-03:00",
@@ -117,22 +126,13 @@
       "texto": "Alvo de proposta do Botafogo no começo de 2026, o volante Vítor Carvalho, do Braga, está mais uma vez na mira do clube alvinegro. É o que informa o jornal português “A Bola” nesta quarta (30/12).\n\nVítor Carvalho não faz parte dos planos do técnico Franclim Carvalho, ex-Botafogo, no Braga, que projeta uma negociação na casa dos € 2,5 milhões.\n\nAinda segundo “A Bola”, o Samsuspor, da Turquia, já tem negociações em andamento com o Braga pelo jogador, mas ainda não chegou às cifras exigidas.\n\nPara a posição de volante em 2027, o Botafogo anunciou nesta quarta-feira (30/12) a contratação de Jair, ex-Vasco. O elenco atual conta também com Danilo, Huguinho e Domingos Andrade para a posição."
     },
     {
-      "id": "fff17c81f1dc1b9b",
-      "titulo": "Botafogo anuncia contratação de joia uruguaia para 2027",
-      "fonte": "Lance!",
-      "url": "https://www.lance.com.br/botafogo/botafogo-anuncia-contratacao-de-joia-uruguaia-como-segundo-reforco-para-2027.html",
-      "publicado_em": "2026-12-30T18:10:52-03:00",
+      "id": "90edacabfefaf96c",
+      "titulo": "Botafogo anuncia a contratação do meia Mateo Peralta",
+      "fonte": "ge",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/30/botafogo-anuncia-contratacao-de-peralta.ghtml",
+      "publicado_em": "2026-12-30T17:52:03.688000-03:00",
       "texto_completo": true,
-      "texto": "Botafogo anuncia contratação de joia uruguaia como segundo reforço para 2027\n\nMeia-atacante Mateo Peralta, de 20 anos, estava no Danubio e assinou contrato com o Alvinegro até dezembro de 2030\n\nO Botafogo anunciou nesta quarta-feira (30) a contratação do meia-atacante Mateo Peralta, de 20 anos, como segundo reforço para a temporada de 2027. O uruguaio estava no Danubio, do Uruguai, e assinou contrato com o clube carioca até dezembro de 2030.\n\nA chegada do jogador acontece após o anúncio do volante Jair, primeiro reforço confirmado pelo Alvinegro para o próximo ano, quando a equipe disputará a Série B do Campeonato Brasileiro.\n\nPeralta já tinha um acordo encaminhado com o Botafogo desde outubro, quando assinou um pré-contrato. Inicialmente, o jogador chegaria ao clube apenas após o término de seu vínculo com o Danubio, em março de 2027. No entanto, as partes chegaram a um acordo para antecipar a transferência.\n\nConheça Mateo Peralta, novo reforço do Botafogo\n\nNascido em Montevidéu, Mateo Gabriel Peralta Píriz iniciou sua trajetória no futebol nas categorias de base do Nacional, onde atuou entre o Sub-14 e o Sub-16. No fim de 2022, transferiu-se para o Danubio, clube pelo qual concluiu sua formação e estreou profissionalmente em fevereiro de 2024.\n\nAo longo de sua passagem pela equipe uruguaia, o meia-atacante disputou 100 partidas. Na última temporada, foram oito gols marcados em 39 jogos.\n\nO jogador também acumula convocações para as seleções de base do Uruguai. Peralta disputou o Sul-Americano Sub-17, em 2023, e o Sul-Americano Sub-20, em 2025, competição na qual contribuiu com uma assistência em sete partidas.\n\nA partir de 2027, o uruguaio passará a integrar o elenco profissional do Botafogo. Além de Jair e Peralta, o clube também tem encaminhadas as contratações de Benedetti, Ademir e Túlio Eduardo para a próxima temporada."
-    },
-    {
-      "id": "b574475251c547a3",
-      "titulo": "MAIS UM REFORÇO: BOTAFOGO ANUNCIA CHEGADA DE MATEO PERALTA, JOIA DO DANUBIO",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/mais-um-reforco-botafogo-anuncia-chegada-mateo-peralta-danubio/",
-      "publicado_em": "2026-12-30T17:54:53-03:00",
-      "texto_completo": true,
-      "texto": "O ano de 2027 nem chegou, mas o Botafogo segue anunciado reforços. Após a contratação do volante Jair, o clube confirmou nesta quarta-feira (30/12) a chegada do meia-atacante Mateo Peralta, de 20 anos, destaque do Danubio.\n\nO jovem uruguaio de 20 anos assinou contrato até dezembro de 2030. Ele já estava acertado com o Botafogo desde outubro, com um pré-contrato, e teve sua chegada antecipada após acerto com o Danubio.\n\nSegundo a imprensa uruguaia, o Botafogo pagou cerca de US$ 200 mil (R$ 1,1 milhão) para ter Mateo Peralta de forma imediata, adquirindo 70% dos direitos econômicos. O contrato do garoto com o Danubio era até março de 2027.\n\nCom passagens pelas seleções de base do Uruguai, Peralta marcou oito gols em 39 jogos pelo Danubio na última temporada. O Botafogo já anunciou Jair e tem encaminhadas as contratações de Benedetti, Ademir e Túlio Eduardo.\n\nVeja o anúncio do Botafogo:\n\nMateo Peralta é o mais novo atleta do Botafogo, com contrato firmado até dezembro de 2030. Com passagens pela Seleção de base do Uruguai, o meia de 20 anos é mais um reforço da janela alvinegra. A apresentação do uruguaio será confirmada em breve.\n\nConheça a trajetória do novo reforço do Mais Tradicional:\n\nNascido em Montevidéu, o meia-atacante começou a carreira no Nacional, do Uruguai, com atuação entre Sub-14 e Sub-16. Transferiu-se ao Danubio ao fim de 2022, para concluir sua formação e iniciar a trajetória como atleta profissional.\n\nMateo estreou profissionalmente em 20 de fevereiro de 2024, na vitória contra o La Luz. Ao todo pelo time uruguaio, foram 100 jogos. Na última temporada, o meio-campista marcou 8 gols em 39 partidas.\n\nAos 20 anos, Peralta acumula convocações para Seleções Sub-17 e Sub-20 do Uruguai. O atleta também atuou no Sul-Americano pela Celeste, no Sub-17 em 2023, com 4 jogos disputados; e no Sub-20 em 2025, com uma assistência em sete partidas.\n\nA partir de 2027, Mateo Peralta passará a integrar o time profissional do Botafogo, contribuindo no meio-campo do alvinegro.\n\nMuito sucesso com a Gloriosa camisa, Peralta!\n\nFICHA TÉCNICA\n\nNome: Mateo Gabriel Peralta Píriz\n\nIdade: 20 anos\n\nData de nascimento: 08/04/2006\n\nCLUBES\n\n2019–2022: Nacional (Sub-14 a Sub-16) – URU\n\n2022–2023: Danubio (Sub-17) – URU\n\n2024–2026: Danubio – URU\n\n2027: Botafogo – BRA\n\nSELEÇÃO\n\n2022–2023: Seleção do Uruguai Sub-17\n\n2024–2025: Seleção do Uruguai Sub-20"
+      "texto": "Peralta defendia o Danubio, do Uruguai, desde 2024. A negociação com a equipe uruguaia começou ainda em outubro do ano passado. Como o contrato do jovem terminava apenas em março de 2027, a equipe alvinegra precisou fazer um acordo com o clube uruguaio para antecipar a contratação.\n\nNo Danubio, Peralta vestia a camisa 10 e, na última temporada, atuou em 39 partidas e marcou oito gols.\n\nO jovem é considerado uma das grandes promessas do futebol de seu país e vem acumulando convocações para as seleções de base. No ano passado, ele disputou o Sul-Americano Sub-20, que foi vencido pelo Brasil."
     },
     {
       "id": "0624d46f7ba10c5d",
@@ -261,13 +261,13 @@
       "texto": "O Botafogo fechou, na noite desta terça-feira, a contratação do atacante Túlio Eduardo da Chapecoense. O jogador chegará ao Botafogo em mais um capítulo de uma ascensão meteórica. A trajetória do atacante de 22 anos passa por experiências como vendedor de salgados, três clubes em 2026 e um salto da Série D a um gigante do futebol nacional em menos de um ano.\n\nEm novembro de 2023, o jogador publicou nas redes sociais um registro ao lado da esposa Joyce em uma função que chegou a acumular com o futebol: a de vendedor de salgados. À época, o jovem estava no sub-20 do Santa Cruz.\n\n— Há pouco mais de um ano e meio eu estava vendendo salgado com a minha esposa em uma lanchonete, há três meses eu estava na Série D. E hoje eu venho jogar a minha primeira partida de Série A de Brasileiro, não tenho palavras para descrever esse momento — disse Túlio em entrevista ao ge, em agosto de 2026.\n\nPosteriormente, ele foi emprestado ao Rio Grande SAF, clube que revelou o atacante no futebol profissional. Até o início de 2026, Túlio havia passado por Santa Cruz, Nação e Baraúnas.\n\nA Chapecoense, que marcou a estreia de Túlio Eduardo em jogos da Série A do Brasileirão, foi a terceira equipe defendida pelo atacante na atual temporada. A notícia do acerto com a equipe da Arena Condá foi recebida enquanto o atacante estava em um supermercado com a esposa - o que levou Túlio Eduardo a desconfiar que era vítima de um golpe pelo tamanho da oportunidade.\n\n— Ele veio como uma aposta da Chapecoense, e quando foi contratado a torcida desconfiou. que fez o Túlio conquistar a torcida? Ele é uma unanimidade, a torcida gosta porque é um jogador esforçado. Não tem bola perdida, disputa todas as jogadas. Corre, sai da área, volta, faz tabela, pivô, é forte na jogada aérea. Ele não desiste. Tendo oportunidade, ele arrisca — disse Anderson Rodrigo, setorista da Chapecoense no ge, acrescentando:\n\n— Aqui, com os técnicos que passaram desde que ele chegou, foi titular por esse perfil. É um atleta que sai desgastado de campo porque entrega tudo. Esse é o perfil dele, aguerrido, valente.\n\nTúlio Eduardo é descrito como um centroavante de área e de boa impulsão em bolas aéreas. Além disso, é elogiado pela capacidade de pivô, de sair da área para buscar bolas e a habilidade de voltar e recompor defensivamente.\n\nNo início do ano, ele disputou a terceira divisão de São Paulo com o Bandeirante e, na pausa para a Copa do Mundo, estava no Decisão, da Série D. Túlio Eduardo acumula, pelas três equipes por onde passou em 2026, 39 jogos disputados em 2026 e 14 gols marcados. O contrato firmado com o Botafogo, que vai pagar a multa rescisória de R$ 8 milhões, será de quatro temporadas."
     },
     {
-      "id": "4bfe4a06843e56f3",
-      "titulo": "Botafogo acerta contratação de atacante da Chapecoense por R$ 8 milhões",
-      "fonte": "Lance!",
-      "url": "https://www.lance.com.br/botafogo/botafogo-acerta-contratacao-de-atacante-da-chapecoense-por-r-8-milhoes.html",
-      "publicado_em": "2026-12-29T20:11:39-03:00",
+      "id": "7d1e7c26cd67e848",
+      "titulo": "Botafogo acerta a contratação de Túlio Eduardo, atacante da Chapecoense",
+      "fonte": "ge",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/29/botafogo-acerta-a-contratacao-de-tulio-eduardo-atacante-da-chapecoense.ghtml",
+      "publicado_em": "2026-12-29T19:38:14.926000-03:00",
       "texto_completo": true,
-      "texto": "Túlio Eduardo, de 22 anos, assinará contrato de quatro temporadas com o Glorioso\n\nO Botafogo acertou a contratação do atacante Túlio Eduardo, de 22 anos, que defendia a Chapecoense. Para garantir a chegada do jogador, o clube carioca desembolsou R$ 8 milhões, referentes à multa rescisória. O vínculo com o Glorioso será válido por quatro temporadas.\n\nSegundo apuração do ge, a negociação foi concluída na noite desta terça-feira (29). O atacante chega para reforçar o setor ofensivo alvinegro, que passará por mudanças para a temporada de 2027.\n\nUma das alterações já confirmadas foi a saída de Tiquinho Soares. O centroavante, que terminou 2026 como titular da posição, foi comunicado pelo Botafogo de que não terá seu contrato renovado.\n\nNúmeros de Túlio Eduardo em 2026\n\nNa última temporada, Túlio Eduardo disputou 19 partidas pela Chapecoense, marcou três gols e distribuiu uma assistência. O jogador também despertou o interesse de equipes do futebol europeu, entre elas o Göztepe, da Turquia.\n\nO atacante tinha contrato com a equipe catarinense até dezembro de 2029, mas deixará o clube após o pagamento da multa rescisória pelo Botafogo.\n\nO Botafogo iniciou a preparação para a próxima temporada no dia 26 de dezembro, com um grupo formado majoritariamente por jogadores das categorias de base. A reapresentação do elenco principal está prevista para 3 de janeiro, no Espaço Lonier, no Rio de Janeiro.\n\nA contratação de Túlio Eduardo faz parte da movimentação alvinegra no mercado para reformular o setor ofensivo antes do início da temporada de 2027.\n\n📲 De olho no Lance! e no Futebol Nacional. Todas as notícias, informações e acontecimentos em um só lugar."
+      "texto": "O Botafogo fechou, na noite desta terça-feira, a contratação do atacante Túlio Eduardo, da Chapecoense. O clube carioca vai desembolsar a multa rescisória de R$ 8 milhões para contar com o jogador por quatro temporadas.\n\nA chegada de Túlio Eduardo vai movimentar o ataque do Botafogo, que passará por mudanças para 2027. Nesta segunda-feira, o clube comunicou a Tiquinho Soares, que fechou a temporada como centroavante titular, que não renovaria o vínculo do jogador.\n\nTúlio Eduardo disputou 19 jogos na temporada 2026, com três gols marcados e uma assistência. Ele também foi alvo de clubes do futebol europeu, como o Göztepe, da Turquia. O contrato com a Chapecoense se estendia até o fim de 2029.\n\nO Botafogo se reapresentou no dia 26 de dezembro com um grupo de atletas, em sua maioria, formado por jovens da base. O grupo principal tem retorno marcado para o dia 3 de janeiro, no próximo domingo, no Espaço Lonier."
     },
     {
       "id": "fb33b43ea88f75c7",
@@ -430,6 +430,15 @@
       "publicado_em": "2026-12-28T10:50:30.243000-03:00",
       "texto_completo": true,
       "texto": "O Botafogo encaminhou a contratação do lateral Gastón Benedetti, do Estudiantes, da Argentina. Faltam detalhes para a assinatura e o anúncio do reforço. O jogador chegará por empréstimo com obrigação de compra.\n\nBenedetti foi oferecido por intermediários e agradou ao departamento de futebol do clube. O atleta tinha conversas em andamento com Peñarol, do Uruguai, e Coritiba, mas teve reuniões positivas com representantes do Botafogo e topou o desafio mesmo com a equipe na Série B.\n\nBenedetti foi titular do Estudiantes em 2026, ano que terminou com o vice-campeonato da Conmebol Libertadores e a conquista da Supercopa Argentina. Foram 38 partidas e quatro assistências. A informação foi publicada pelo jornalista Cesar Luis Merlo e confirmada pelo ge.\n\nO defensor argentino foi revelado pelo clube de La Plata. Estreou profissionalmente no Guillermo Brown, em 2022, quando foi emprestado. Voltou em 2023 e desde então é peça titular da equipe vice-campeão continental de 2026.\n\nConquistou a Copa Argentina (2023), a Copa de la Liga (2024) e o clausura do Campeonato Argentino em 2025. São 150 partidas, com cinco gols e dez assistências."
+    },
+    {
+      "id": "bc65c7b115dd9534",
+      "titulo": "Botafogo encaminha a contratação do atacante Ademir, do Bahia",
+      "fonte": "ESPN",
+      "url": "https://www.espn.com.br/futebol/mercado-da-bola/artigo/_/id/17677851/botafogo-encaminha-contratacao-atacante-ademir-bahia",
+      "publicado_em": "2026-12-26T12:46:39-03:00",
+      "texto_completo": true,
+      "texto": "O Botafogo encaminhou a contratação do atacante Ademir, do Bahia, para a disputa da Série B do Brasileirão em 2027.\n\nA ESPN apurou que o externo foi informado de que não estaria nos planos do Tricolor de Aço na próxima temporada e, por isso, iniciou as buscas por um outro clube. Ele chegou a abrir mão de uma renovação automática com a equipe baiana, já que não teria espaço.\n\nEm meio a isso, surgiu o Botafogo na jogada. O clube carioca conversou com o atacante e seu estafe, que viram boa oportunidade. A contratação só não foi fechada porque Paulo Pezzolano e Rodrigo Caetano, novos nomes fortes do futebol, ainda vão se encontrar.\n\nA dupla tem reuniões marcadas para os próximos dias, a fim de entender o planejamento do Botafogo no mercado. Nelas, Pezzolano e Caetano identificarão outros nomes que podem reforçar o Botafogo na disputa da Série B.\n\nAdemir disputou 188 jogos, marcou 20 gols e distribuiu 27 assistências pelo Bahia. O atacante de 31 anos já tem experiência na segunda divisão, tendo disputado a competição pelo América-MG. Ele também vestiu as camisas de Atlético-MG, Patrocinense, Nacional-SP, Jaraguá e Andraus.\n\nAté o momento, a lista de reforços do Botafogo só conta com um nome: Mateo Peralta, que assinou um pré-contrato. Em compensação, alguns atletas podem deixar o elenco pensando em corte de gastos na folha salarial e fluxo de caixa. É o caso de Arthur Cabral, Danilo, Montoro e Vitinho."
     },
     {
       "id": "bce50f5b611d6ba6",
