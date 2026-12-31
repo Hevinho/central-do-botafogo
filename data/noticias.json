@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-31T13:45:49.257488-03:00",
+  "atualizado_em": "2026-12-31T14:00:29.000945-03:00",
   "contagem_fontes": {
     "ge": 11,
     "O Globo": 1,
@@ -8,6 +8,15 @@
     "Lance!": 7
   },
   "noticias": [
+    {
+      "id": "b050d8052fb46b0d",
+      "titulo": "Rwan Cruz rescinde contrato com Botafogo e segue em definitivo para o Ludogorets",
+      "fonte": "ge",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/31/rwan-cruz-rescinde-contrato-com-botafogo-e-segue-em-definitivo-para-o-ludogorets.ghtml",
+      "publicado_em": "2026-12-31T13:54:29.524000-03:00",
+      "texto_completo": true,
+      "texto": "Rwan Cruz não é mais jogador do Botafogo. Contratado em fevereiro de 2025, o atacante teve a rescisão do contrato com o clube carioca - que iria até o fim de 2028 - publicada no Boletim Informativo Diário (BID) da CBF. A rescisão é parte do processo da ida em definitivo do atacante para o Ludogorets, da Bulgária.\n\nO atacante passou o ano de 2026 emprestado ao clube búlgaro e, agora, será jogador do Ludogorets em definitivo. Os valores não foram revelados.\n\nO movimento também favorece o Botafogo no processo de recuperação judicial - o Ludogorets era credor do Botafogo pela contratação de Rwan, mas as partes chegaram a um acordo em setembro. Antes de ser emprestado ao clube búlgaro no início de 2026, Rwan Cruz já havia sido cedido pelo Botafogo por empréstimo ao Real Salt Lake, dos Estados Unidos.\n\nO Botafogo fechou a contratação de Rwan Cruz em fevereiro de 2025 por cerca de 8 milhões de euros, aproximadamente R$ 48,3 milhões na cotação da época. A inadimplência do Botafogo na contratação junto ao próprio Ludogorets acarretou um dos seis transfer bans a que o clube carioca foi submetido em 2026.\n\nAs altas cifras não se converteram em alto aproveitamento no Botafogo. Em 14 jogos disputados, Rwan Cruz marcou apenas dois gols: um contra o Capital, na Copa do Brasil, e outro contra o Estudiantes, pela Libertadores. Ainda em agosto de 2025, ele foi emprestado ao Real Salt Lake.\n\nDesta forma, Rwan Cruz não irá retornar ao Botafogo, que conta os dias para iniciar os trabalhos do grupo profissional em 2027. O elenco tem reapresentação prevista para o dia 3 de janeiro no Espaço Lonier; desde o dia 26 de dezembro, um grupo composto em maioria por jovens da base já trabalha no CT."
+    },
     {
       "id": "988faf8f712df59e",
       "titulo": "Tiquinho Soares se despede: ‘Não nasci Botafogo, mas prometo ser para sempre Botafogo’",
@@ -349,15 +358,6 @@
       "publicado_em": "2026-12-29T16:03:38-03:00",
       "texto_completo": true,
       "texto": "Aos 19 anos, argentino desperta interesse de gigantes europeus e pode render 15 milhões de euros aos cofres alvinegros\n\nO meia-atacante Álvaro Montoro, do Botafogo, despertou o interesse de clubes importantes do futebol europeu e sul-americano. Aos 19 anos, o argentino está no radar de Benfica e Sporting, de Portugal, além de River Plate e Palmeiras. A informação foi divulgada pelo jornal português O JOGO, com base em informações da imprensa argentina.\n\nA lista de interessados, no entanto, é ainda maior. Napoli, Betis, PSV e RB Salzburg também acompanham a situação do jogador, que foi revelado pelo Vélez Sarsfield antes de chegar ao futebol brasileiro.\n\nContratado pelo Botafogo em junho de 2025, por 7,9 milhões de euros, Montoro disputou 47 partidas pelo clube carioca, com três gols marcados e seis assistências. Apesar dos números individuais, o meia-atacante não conseguiu evitar o rebaixamento da equipe.\n\nDiante do interesse do mercado, o Botafogo vê no jogador uma possibilidade de arrecadar uma quantia importante em uma eventual negociação. Segundo a publicação portuguesa, o clube alvinegro estipulou o valor de 15 milhões de euros para liberar o atleta.\n\n📲 De olho no Lance! e no Futebol Nacional. Todas as notícias, informações e acontecimentos em um só lugar."
-    },
-    {
-      "id": "682ef8987c20cb0d",
-      "titulo": "Com Benedetti, Bota se antecipa a possível saída de Telles",
-      "fonte": "ge",
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/29/com-benedetti-botafogo-se-antecipa-a-possivel-saida-de-alex-telles-em-2027.ghtml",
-      "publicado_em": "2026-12-29T13:52:17.878000-03:00",
-      "texto_completo": true,
-      "texto": "O Botafogo acertou, nesta segunda-feira, a contratação do lateral Gastón Benedetti. O reforço vindo do Estudiantes, da Argentina, chegará ao clube carioca por empréstimo até dezembro de 2027. A situação se relaciona diretamente com o futuro do capitão alvinegro Alex Telles.\n\nTelles possuía vínculo até o fim de 2026, mas renovou o contrato por mais dois anos, com fim em 2028, em agosto. O Botafogo deseja a permanência do capitão e entende a importância de Alex Telles dentro do elenco.\n\nNo entanto, o clube esbarra em um cenário de reestruturação financeira e entende que não poderá fazer concessões após a queda à Série B. Nesta situação, seria necessário que Alex Telles topasse uma redução salarial, visto que se enquadra entre os nomes mais bem pagos do elenco do Botafogo.\n\nAs negociações estão em andamento. Se antecipando a um possível desfecho negativo, com saída de Alex Telles do clube, o Botafogo foi ao mercado buscar Benedetti para ampliar as opções do elenco na lateral esquerda.\n\nAlém do atual capitão, o Botafogo conta com os laterais-esquerdos Paulinho, que tem contrato até o fim de 2028; e Marçal, nos últimos dias do vínculo que não deve ser renovado.\n\nO Botafogo se reapresentou no dia 26 de dezembro com um grupo de atletas, em sua maioria, formado por jovens da base. O grupo principal tem retorno marcado para o dia 3 de janeiro, no próximo domingo, no Espaço Lonier."
     }
   ]
 }
