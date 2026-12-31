@@ -1,13 +1,22 @@
 {
-  "atualizado_em": "2026-12-31T10:15:38.257600-03:00",
+  "atualizado_em": "2026-12-31T10:30:49.135809-03:00",
   "contagem_fontes": {
     "ge": 15,
     "O Globo": 3,
-    "FogãoNET": 15,
+    "FogãoNET": 16,
     "ESPN": 7,
     "Lance!": 12
   },
   "noticias": [
+    {
+      "id": "5ace84910cf8e7bd",
+      "titulo": "Botafogo abre espaço de mais de R$ 1,5 milhão na folha após barca com cinco jogadores",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-abre-espaco-1-5-milhao-folha-barca/",
+      "publicado_em": "2026-12-31T10:31:13-03:00",
+      "texto_completo": true,
+      "texto": "O Botafogo abriu um espaço de mais de R$ 1,5 milhão na folha salarial do elenco com a não renovação do contrato de cinco jogadores oficializada na noite desta quarta-feira (30/12), de acordo com o “Canal do TF”.\n\nMarçal, Allan, Edenílson e Tiquinho Soares não tiveram seus contratos renovados, enquanto Júnior Santos teve seu empréstimo encerrado junto ao Atlético-MG – o Botafogo dividia os salários do atacante com o Galo.\n\nEdenílson já foi anunciado pelo Juventude, que também acertou a chegada de Júnior Santos. Marçal, Allan e Tiquinho ficam livres no mercado para a temporada 2027.\n\nCom o rebaixamento para a Série B, o Botafogo estima reduzir pela metade a folha salarial, de R$ 25 milhões para até R$ 12 milhões. O clube já anunciou três reforços: Jair, Mateo Peralta e Túlio Eduardo."
+    },
     {
       "id": "ef9bf80c65efbb0f",
       "titulo": "Arthur Chaves vive situação indefinida no Botafogo, e Hoffenheim já estuda destinos no mercado europeu",
@@ -87,7 +96,7 @@
       "url": "https://www.fogaonet.com/noticias-do-botafogo/outrora-especulado-botafogo-geovany-soares-seguir-atletico-go/",
       "publicado_em": "2026-12-30T22:00:00-03:00",
       "texto_completo": true,
-      "texto": "Especulado recentemente para refoçar o Botafogo na Série B de 2027, o atacante Geovany Soares vai ficar no Atlético-GO, segundo informou o repórter Henrique Alcaraz, da Rádio BandNews Goiânia.\n\nO Dragão acertou a compra dos direitos econômicos de Geovany junto ao Tubarão (SC) por cerca de R$ 2 milhões e vai assinar contrato válido por três temporadas.\n\nO clube goiano tinha a prioridade de compra até esta quinta-feira (31/12), quando encerra o contrato de empréstimo. Além do Botafogo, Remo e Santa Cruz também haviam demonstrado interesse.\n\nGeovany Soares mrcou quatro gols e deu dez assistências em 42 jogos pelo Atlético-GO na última temporada e atua majoritariamente pelo lado esquerdo do ataque, como ponta.\n\nPara o setor ofensivo, o Botafogo já anunciou a contratação do centroavante Túlio Eduardo, ex-Chapecoens e está fechado com o ponta-direita Ademir, do Bahia."
+      "texto": "Especulado recentemente para refoçar o Botafogo na Série B de 2027, o atacante Geovany Soares vai ficar no Atlético-GO, segundo informou o repórter Henrique Alcaraz, da Rádio BandNews Goiânia.\n\nO Dragão acertou a compra dos direitos econômicos de Geovany junto ao Tubarão (SC) por cerca de R$ 2 milhões e vai assinar contrato válido por três temporadas.\n\nO clube goiano tinha a prioridade de compra até esta quinta-feira (31/12), quando encerra o contrato de empréstimo. Além do Botafogo, Remo e Santa Cruz também haviam demonstrado interesse para 2027.\n\nGeovany Soares mrcou quatro gols e deu dez assistências em 42 jogos pelo Atlético-GO na última temporada e atua majoritariamente pelo lado esquerdo do ataque, como ponta.\n\nPara o setor ofensivo, o Botafogo já anunciou a contratação do centroavante Túlio Eduardo, ex-Chapecoens e está fechado com o ponta-direita Ademir, do Bahia."
     },
     {
       "id": "b65f8c8fe1a241ff",
