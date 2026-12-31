@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-31T09:00:33.409993-03:00",
+  "atualizado_em": "2026-12-31T09:15:29.310814-03:00",
   "contagem_fontes": {
     "ge": 15,
     "O Globo": 3,
@@ -8,6 +8,15 @@
     "Lance!": 12
   },
   "noticias": [
+    {
+      "id": "ef9bf80c65efbb0f",
+      "titulo": "Arthur Chaves vive situação indefinida no Botafogo, e Hoffenheim já estuda destinos no mercado europeu",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/arthur-chaves-situacao-indefinida-botafogo-hoffenheim/",
+      "publicado_em": "2026-12-31T09:12:00-03:00",
+      "texto_completo": true,
+      "texto": "O zagueiro Arthur Chaves vive situação incerta no Botafogo e foi tema de reportagem da revista alemã “Kicker” nesta quarta-feira (30/12). Ele está emprestado pelo Hoffenheim até dezembro de 2027.\n\nA publicação afirma que a obrigação de compra não terá como ser atingida, já que a meta de jogos levava em conta apenas partidas da Série A – jogos da Série B e do Carioca não entram na equação.\n\nAlém disso, a “Kicker” afirma que o Botafogo não pretende exercer a opção de compra, de cerca de € 6 milhões (R$ 36,5 milhões), devido ao processo de reconstrução do clube após o rebaixamento.\n\nA revista, inclusive, não descarta a possibilidade do empréstimo ser terminado de forma antecipada, com o Hoffenheim já explorando opções no mercado europeu para repassar o zagueiro, visto que ele não deve ter espaço no elenco do clube alemão.\n\nArthur Chaves fez apenas cinco jogos com a camisa do Botafogo e ficou um mês afastado das partidas devido a uma contusão no abdômen."
+    },
     {
       "id": "1d951c60a97e4842",
       "titulo": "Botafogo anuncia barca com campeões da Libertadores e destaques de 2026",
@@ -46,7 +55,7 @@
     },
     {
       "id": "137cc52b2dd38eed",
-      "titulo": "Retrospectiva 2026: Botafogo vive caos administrativo, e queda livre culmina em rebaixamento no Brasileiro",
+      "titulo": "Retrospectiva 2026: Botafogo vive caos, e queda livre culmina em rebaixamento no Brasileiro",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/31/retrospectiva-2026-botafogo-vive-caos-administrativo-e-queda-livre-culmina-em-rebaixamento-no-brasileiro.ghtml",
       "publicado_em": "2026-12-31T04:00:00.469000-03:00",
@@ -250,15 +259,6 @@
       "publicado_em": "2026-12-30T15:45:53-03:00",
       "texto_completo": true,
       "texto": "Luís Castro, com passagens por Botafogo e Grêmio no Brasil, comemora o aniversário de três anos da temporada em que sagrou como o técnico mais vencedor do mundo.\n\nEm 2023, o comandante português conseguiu incríveis 52 triunfos em 75 jogos oficiais. Aquela foi justamente a temporada em que estava no Botafogo. Foram 25 vitórias no clube carioca, até o momento em que decidiu aceitar uma proposta do Al Nassr e rumou para a Arábia Saudita, onde venceu mais 27 vezes à frente do time de Cristiano Ronaldo.\n\nEste número de 52 vitórias nunca foi superado. Pep Guardiola, por exemplo, teve 47 vitórias no ano em que conquistou a tripleta com o Manchester City. Hansi Flick teve 48 triunfos a frente do Barcelona em 2026. Quem chegou mais perto foi Luis Enrique, que venceu 50 vezes com o PSG no ano passado.\n\nLuís Castro participou do Fala a Fonte, no YouTube da ESPN, relembrou e comparou as suas duas passagens no Brasil, tanto pelo Botafogo quanto pelo Grêmio.\n\n“Há um lado comum aos dois trabalhos: uma construção de dois clubes em dificuldades. “O Botafogo precisava por uma reconstrução de infraestrutura e elenco, e o Grêmio debaixo de uma crise financeira, pretendendo reunir seu elenco com a base. No Botafogo, houve tempo para fazer, tive momentos críticos...no futebol brasileiro, se você tem duas derrotas, é crise. Mas no Botafogo houve o tempo necessário para erguer tudo aquilo que queríamos fazer. Havia um objetivo claro: ser campeão em três temporadas e disputar a final da Libertadores O Artur Jorge conseguiu ser campeão. Eu estive em outro tempo, de reconstrução, ele esteve no de títulos”, disse Luís Castro.\n\n“No Grêmio, eu também acho que as coisas foram conseguidas. O Renato termina a temporada em uma final da Copa (do Brasil), fora do Z-4. Portanto, com objetivos cumpridos. Eu tinha objetivo de rentabilizar meninos da base, conseguimos (Luís Castro citou Gabriel Mec e Viery como jovens que foram vendidos). Ganhar o Gauchão, conseguimos. Na Copa do Brasil estávamos na semifinal, o Renato levou à final. Além de permanecer na Série A, conseguiu ir à Libertadores. Esses são os fatos. Agora, não me preocupo como as pessoas me olham, me preocupo muito mais como me olho. O que me interessa é levar o clube aos objetivos. Nem sempre conseguimos cumprir o que os outros esperam de nós”, completou.\n\nLuís Castro deixou o Grêmio em setembro, depois de uma derrota para o Vasco. Desde então, admite que recebeu algumas propostas, mas não acerto com nenhum clube.\n\n“Na saída do Grêmio, a decisão foi clara: parar para refletir e tomar a melhor decisão. Tem tido situações para decidirmos, mas a decisão tem sido não voltar ao trabalho e fazer somente no próximo ano. É isso o que faremos”, disse."
-    },
-    {
-      "id": "015ac6ff3ce4e5d5",
-      "titulo": "Luís Castro diz que recebeu contato para retornar ao Botafogo: ‘Coração sempre quer voltar onde nos sentimos bem, mas não era o momento certo’",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/luis-castro-recebeu-contato-retornar-botafogo-coracao-sempre-quer-voltar-onde-nos-sentimos-bem-nao-momento-certo/",
-      "publicado_em": "2026-12-30T15:32:00-03:00",
-      "texto_completo": true,
-      "texto": "Técnico do Botafogo entre 2022 e 2023, Luís Castro teve oportunidade de retornar ao clube recentemente. Sem especificar o período, o treinador português contou que recebeu contatos ligados ao Glorioso e ao Corinthians, mas optou por não aceitar.\n\n– É verdade. Mas nós achamos que não era o momento certo para o fazer. Eu sei que aqui, ao longo da minha carreira, percebi que estava em outra situação. E nós chegamos ao momento dela que nós temos que desligar um bocadinho do nosso coração, porque o nosso coração quer sempre voltar. E quer voltar a cidades e a clubes onde nós nos sentimos bem. Mas temos que segurar um bocadinho as coisas e perceber o que está a acontecer. Dois grandes clubes. O Corinthians, de grande dimensão. Um clube também com uma grande torcida. Assim como o Botafogo, também. Campeão da Libertadores, campeão do Brasil.\n\n– Mas achamos que uma coisa é nós conversarmos, outra coisa é entregarmo-nos em negociações. E conversar com emissários. Outra coisa é conversarmos com os responsáveis do clube. Portanto, eu não estou aqui a dizer que os responsáveis do clube falaram comigo ou não. Estou a dizer que emissários sim. Se são emissários fidedignos ou não, não sei. Agora não chegamos em conversações para um possível acordo – afirmou Luís Castro, ao “Fala a Fonte“, da ESPN.\n\nO treinador comentou ainda sobre seus trabalhos no Brasil, no Botafogo e no Grêmio. Ele vê as duas passagens de forma positiva.\n\n– Eu acho que há um lado comum aos dois trabalhos, é uma construção de dois clubes em dificuldade, diferentes dificuldades na sua vida. O Botafogo a necessitar de uma reconstrução de infraestruturas e de reconstrução do elenco, e o Grêmio debaixo de uma crise financeira em que pretende reconstruir o seu elenco com uma ligação à base. No Botafogo houve tempo para fazer, houve momentos críticos, como há no futebol brasileiro, todos os clubes do futebol brasileiro a partir do momento que não ganham de forma sucessiva e se têm duas derrotas entram em crise. Não foge à norma aquilo que se passou comigo.\n\n– Portanto, no Botafogo houve um tempo necessário para erguer tudo aquilo que queríamos fazer e havia um objetivo claro, ser-se campeão passado três temporadas e disputar uma final da Libertadores. O Artur Jorge veio a conseguir isso, eu estive no tempo da reconstrução, ele esteve no tempo dos títulos – destacou Luís Castro.\n\n– E no Grêmio? Eu penso que também foram conseguidas as coisas, agora o Renato termina a época numa final da Copa, termina a época acima do Z4, portanto objetivos bem cumpridos. E eu? Bem, eu tinha como objetivos rentabilizar os jogadores financeiramente e ligar à base, conseguimos. Ir ganhar o Gauchão, conseguimos. Na Copa do Brasil também felizmente estávamos na semifinal e o Renato classificou a equipe para a final. Ainda bem que o que conseguimos fazer, porque isso levou, juntamente com a permanência na Série A, a ida à Libertadores na próxima época.\n\n– Portanto, estes são os fatos. Agora como é que as pessoas me olham? É algo que eu não me preocupo muito, eu me preocupo muito mais com a forma como me olham a mim. E olho-me como um treinador que se dedica todo dia ao trabalho, que respeita tudo e todos e que gosta muito daquilo que faz, que é dirigir elencos e levá-los a atingir objetivos da época. É isso que me interessa – completou."
     },
     {
       "id": "802e3ed4ac80f9cf",
