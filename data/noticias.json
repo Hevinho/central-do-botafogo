@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-31T10:45:55.513085-03:00",
+  "atualizado_em": "2026-12-31T11:30:46.380386-03:00",
   "contagem_fontes": {
     "ge": 15,
     "O Globo": 3,
@@ -8,6 +8,15 @@
     "Lance!": 12
   },
   "noticias": [
+    {
+      "id": "1d614012ed8dd6af",
+      "titulo": "Outrora especulado no Botafogo, lateral do São Paulo é anunciado pelo Vila Nova",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/especulado-botafogo-mailton-anunciado-vila-nova/",
+      "publicado_em": "2026-12-31T11:20:00-03:00",
+      "texto_completo": true,
+      "texto": "Apontado como um dos alvos do Botafogo para a Série B, o lateral-direito Maílton foi anunciado nesta quinta-feira (31/12) como reforço do Vila Nova, que volta à primeira divisão depois de 42 anos.\n\nMaílton chega ao Vila por empréstimo de um ano junto ao São Paulo. Ele se destacou pelo Fortaleza em 2026, também emprestado, com 13 gols e nove assistências em 57 jogos na temporada.\n\nNa posição, o elenco do Botafogo conta com Vitinho, Mateo Ponte (ambos com possibilidade de sair) e Kadu, que está sendo adquirido junto ao Remo e pode ter mais espaço em 2027."
+    },
     {
       "id": "627ae98fc4ba83b9",
       "titulo": "O que o Botafogo de fato espera para 2027?",
@@ -232,15 +241,6 @@
       "publicado_em": "2026-12-30T17:27:29-03:00",
       "texto_completo": true,
       "texto": "Volante teve passagem pelo Cruz-Maltino marcada por boas atuações e lesões\n\nO Botafogo anunciou, nesta quarta-feira (30), a contratação do volante Jair como primeiro reforço para a próxima temporada. A movimentação, no entanto, também repercutiu entre os torcedores do Vasco, ex-clube do jogador. Nas redes sociais, os vascaínos lamentaram a saída do camisa 8, mas aproveitaram a oportunidade para desejar sucesso ao volante em sua nova etapa da carreira.\n\nJair chegou ao Vasco em 2023 e teve uma passagem marcada por boas atuações, embora tenha enfrentado problemas físicos que o afastaram dos gramados por um longo período. Apesar das lesões, sua experiência e qualidade técnica fizeram com que o jogador continuasse sendo visto como uma opção importante para o elenco cruz-maltino.\n\nAntes de acertar com o Botafogo, Jair chegou a receber uma proposta de renovação contratual do Vasco, mas não aceitou os termos apresentados pelo clube. Diante do impasse, as partes optaram por encerrar o vínculo, que durou três temporadas, e o volante ficou livre para definir seu futuro. Veja algumas reações dos vascaínos:\n\nJair também havia recebido sondagens de outros clubes do futebol brasileiro, mas a chegada de Rodrigo Caetano ao Botafogo contribuiu para o avanço das negociações. O dirigente já havia trabalhado com o volante durante sua passagem pelo Atlético-MG. A data da apresentação oficial do jogador ainda será divulgada pelo clube alvinegro.\n\nCarreira de Jair\n\nRevelado pelo Internacional, Jair iniciou a carreira profissional após passar pelas categorias de base do clube gaúcho, onde conquistou a Copa do Brasil Sub-20 e dois títulos do Campeonato Gaúcho. Depois de passagens por equipes como Sport e outros clubes do futebol brasileiro, chegou ao Atlético-MG em 2019, onde viveu o período mais vitorioso da carreira.\n\nPelo clube mineiro, foi peça importante nas conquistas do Campeonato Brasileiro e da Copa do Brasil de 2021, além dos títulos estaduais de 2020, 2021 e 2022 e da Supercopa do Brasil de 2022. Na temporada de 2021, também recebeu a Bola de Prata da ESPN como melhor volante do Brasileirão. Em 2023, transferiu-se para o Vasco, onde permaneceu até 2026, antes de acertar com o Botafogo.\n\nClubes como profissional\n\n- 2011: Pedrabranca (RS)\n\n- 2012–2015: Internacional (RS)\n\n- 2017: Rio Verde (GO) – empréstimo\n\n- 2017: Boa Esporte (MG) – empréstimo\n\n- 2018: Veranópolis (RS) – empréstimo\n\n- 2018: Juventude (RS)\n\n- 2018: Sport (PE)\n\n- 2019–2022: Atlético-MG (MG)\n\n- 2023–2026: Vasco da Gama (RJ)\n\n- 2027: Botafogo (RJ)"
-    },
-    {
-      "id": "d2b90e452dfef61c",
-      "titulo": "Peñarol admite fim de negociação por Gastón Benedetti, acertado com Botafogo: ‘Queriam um pagamento pelo empréstimo’",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/penarol-admite-negociacao-gaston-benedetti-acertado-botafogo-queriam-pagamento-emprestimo/",
-      "publicado_em": "2026-12-30T17:24:00-03:00",
-      "texto_completo": true,
-      "texto": "O Peñarol bradou, garantiu estar perto da contratação de Gastón Benedetti e chegou a ter um dirigente falando que o jogador “não iria para um clube da Série B do Brasil“. Agora, o time uruguaio já admite que perdeu o lateral-esquerdo, encaminhado com o Botafogo para 2027.\n\n– As negociações por Benedetti e Damian García fracassaram, os clubes queriam um pagamento pelos empréstimos, mas o Peñarol não estava disposto a arcar com os custos – afirmou Victor Bedrossian, secretário-geral do Peñarol, à rádio Sport 890.\n\nO Botafogo acertou a contratação de Benedetti por empréstimo com opção de compra junto ao Estudiantes. O jogador argentino é aguardado na reapresentação do elenco, no próximo domingo (3/1)."
     },
     {
       "id": "67376313a53b1fe9",
