@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-31T10:30:49.135809-03:00",
+  "atualizado_em": "2026-12-31T10:45:55.513085-03:00",
   "contagem_fontes": {
     "ge": 15,
     "O Globo": 3,
@@ -9,13 +9,22 @@
   },
   "noticias": [
     {
+      "id": "627ae98fc4ba83b9",
+      "titulo": "O que o Botafogo de fato espera para 2027?",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/blog-do-mansell/o-que-o-botafogo-de-fato-espera-para-2027/",
+      "publicado_em": "2026-12-31T10:42:00-03:00",
+      "texto_completo": true,
+      "texto": "O que o Botafogo de fato espera para 2027? A pergunta está nos lábios dos torcedores, ainda abalados pelo rebaixamento surpreendente, gerado pela pior gestão da história do clube. Mas a nova vida faz com que os planos para a próxima temporada sejam melhores.\n\nLogicamente que a principal expectativa gira em torno do acesso para a elite do futebol brasileiro. Não por acaso está sendo montado o elenco mais caro da história da Série B do Campeonato Brasileiro. Mas seria muito simples limitar a isso o 2027 do Glorioso.\n\nO Botafogo vem montando um “elenco de transição”, expressão muito usada nos bastidores de General Severiano. Ou seja, um grupo em condições de não passar sustos na Série B, mas também entrar em 2028 sonhando bem alto.\n\nBotafogo quer ir bem na Copa do Brasil de 2027\n\nA ideia do Botafogo é que este elenco possa ir para a Copa do Brasil em condições de chegar em fases bem adiantadas e até mesmo brigar pelo título. Algo que garantiria uma verba muito importante.\n\nPor fim, se pudermos resumir o que o Botafogo espera de 2027, é que o torcedor, mesmo disputando a Série B, sinta seu time em condições de jogar de igual para igual com qualquer um. Além disso estar esperançoso de que 2028 é logo ali. Assim a torcida também espera. Feliz 2027!"
+    },
+    {
       "id": "5ace84910cf8e7bd",
       "titulo": "Botafogo abre espaço de mais de R$ 1,5 milhão na folha após barca com cinco jogadores",
       "fonte": "FogãoNET",
       "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-abre-espaco-1-5-milhao-folha-barca/",
       "publicado_em": "2026-12-31T10:31:13-03:00",
       "texto_completo": true,
-      "texto": "O Botafogo abriu um espaço de mais de R$ 1,5 milhão na folha salarial do elenco com a não renovação do contrato de cinco jogadores oficializada na noite desta quarta-feira (30/12), de acordo com o “Canal do TF”.\n\nMarçal, Allan, Edenílson e Tiquinho Soares não tiveram seus contratos renovados, enquanto Júnior Santos teve seu empréstimo encerrado junto ao Atlético-MG – o Botafogo dividia os salários do atacante com o Galo.\n\nEdenílson já foi anunciado pelo Juventude, que também acertou a chegada de Júnior Santos. Marçal, Allan e Tiquinho ficam livres no mercado para a temporada 2027.\n\nCom o rebaixamento para a Série B, o Botafogo estima reduzir pela metade a folha salarial, de R$ 25 milhões para até R$ 12 milhões. O clube já anunciou três reforços: Jair, Mateo Peralta e Túlio Eduardo."
+      "texto": "O Botafogo abriu um espaço de mais de R$ 1,5 milhão na folha salarial do elenco com a não renovação do contrato de cinco jogadores oficializada na noite desta quarta-feira (30/12), de acordo com o “Canal do TF”.\n\nMarçal, Allan, Edenílson e Tiquinho Soares não tiveram seus contratos renovados. Já Júnior Santos teve seu empréstimo encerrado junto ao Atlético-MG – o Botafogo dividia os salários do atacante com o Galo.\n\nEdenílson já foi anunciado pelo Juventude, que também acertou a chegada de Júnior Santos. Marçal, Allan e Tiquinho ficam livres no mercado para a temporada 2027.\n\nCom o rebaixamento para a Série B, o Botafogo estima reduzir pela metade a folha salarial, de R$ 25 milhões para até R$ 12 milhões. O clube já anunciou três reforços: Jair, Mateo Peralta e Túlio Eduardo."
     },
     {
       "id": "ef9bf80c65efbb0f",
@@ -232,15 +241,6 @@
       "publicado_em": "2026-12-30T17:24:00-03:00",
       "texto_completo": true,
       "texto": "O Peñarol bradou, garantiu estar perto da contratação de Gastón Benedetti e chegou a ter um dirigente falando que o jogador “não iria para um clube da Série B do Brasil“. Agora, o time uruguaio já admite que perdeu o lateral-esquerdo, encaminhado com o Botafogo para 2027.\n\n– As negociações por Benedetti e Damian García fracassaram, os clubes queriam um pagamento pelos empréstimos, mas o Peñarol não estava disposto a arcar com os custos – afirmou Victor Bedrossian, secretário-geral do Peñarol, à rádio Sport 890.\n\nO Botafogo acertou a contratação de Benedetti por empréstimo com opção de compra junto ao Estudiantes. O jogador argentino é aguardado na reapresentação do elenco, no próximo domingo (3/1)."
-    },
-    {
-      "id": "5d68b8058acc5d75",
-      "titulo": "Botafogo fecha preparação para a Copinha com empate contra o Bangu; Arthur Izaque é o artilheiro",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-fecha-preparacao-copinha-empate-bangu/",
-      "publicado_em": "2026-12-30T17:22:04-03:00",
-      "texto_completo": true,
-      "texto": "O Botafogo encerrou sua preparação para a Copa São Paulo com empate em 3 a 3 com o Bangu nesta quarta-feira (30/12), no campo anexo do Estádio Nilton Santos. Arthur Izaque (duas vezes) e Marcelo Maurício fizeram os gols alvineros.\n\nA equipe comandada pelo técnico Rodrigo Aragonez já havia feito dois jogos-treinos anteriormente, com vitórias sobre o Sampaio Corrêa por 6 a 2 e sobre o Monte Roraima (RR) por 2 a 1.\n\nArthur Izaque foi o artilheiro da pré-temporada, com quatro gols, enquanto William e Cauã Machado marcaram dois cada. Bernardo Germano, Pedro Pit e Marcelo Maurício completaram a lista de marcadores.\n\nO elenco recebeu folga após a atividade desta quarta e se reapresenta na sexta-feira (1/1) para a viagem até Ribeirão Preto (SP), sede do Grupo 13. A estreia do Botafogo será contra o Capivariano, domingo (3/1), às 21h, com transmissão da CazéTV."
     },
     {
       "id": "67376313a53b1fe9",
