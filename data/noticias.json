@@ -1,13 +1,31 @@
 {
-  "atualizado_em": "2026-12-31T12:15:36.241479-03:00",
+  "atualizado_em": "2026-12-31T12:45:54.836715-03:00",
   "contagem_fontes": {
     "ge": 15,
     "O Globo": 3,
-    "FogãoNET": 16,
+    "FogãoNET": 17,
     "ESPN": 7,
     "Lance!": 11
   },
   "noticias": [
+    {
+      "id": "9535f03b23ae943e",
+      "titulo": "Botafogo divulga lista de inscritos para a Copa São Paulo de Juniores",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-divulga-lista-inscritos-copa-sao-paulo-2027/",
+      "publicado_em": "2026-12-31T12:40:51-03:00",
+      "texto_completo": true,
+      "texto": "O Botafogo divulgou nesta quinta-feira (31/12) a lista de 30 jogadores inscritos na Copa São Paulo de Juniores, sem nenhum atleta nascido em 2006, último ano permitido na competição.\n\nNa relação há também jogadores que estão no elenco que vai disputar as rodadas iniciais do Campeonato Carioca sob o comando de Rodrigo Bellão, como Riquelme, Caio Valle, Wallace Davi e Juninho.\n\nO elenco dirigido pelo técnico Rodrigo Aragonez conta ainda com atletas que se destacaram no sub-17 em 2026, como o goleiro Bruninho Samudio, o lateral-direito Luiz Alberto e o meia Pedro Pit.\n\nO Botafogo está no Grupo 13, ao lado de Comercial-SP, QFC (RN) e Capivariano, adversário da estreia, no próximo domingo (3/1), às 21h, no Estádio Palma Travassos, em Ribeirão Preto.\n\nConfira a lista de inscritos do Botafogo para a Copinha:\n\nGoleiros: João Victor, Matheus Lima e Bruno\n\nZagueiros: Marcelo Maurício, Pedro Paulo, Riquelme, Herick e Luigi\n\nLaterais: Rogério, Gustavo Xisto e Luiz Alberto\n\nMeio-campistas: Victor Hugo, Miguel Caldas, Arthur Novaes, Pedro Pit, Caio Valle, Victor Michell e Wallace Davi\n\nAtacantes: Arthur Izaque, Martín Caetano, Felipe Januário, Iago Reis, Vitinho, Ivan Molina, Juninho, William, Felipe Biro, Cauã Machado, Gustavo Santiago e Bernardo Germano"
+    },
+    {
+      "id": "c4d289e858732687",
+      "titulo": "Com Bruno Samudio, Botafogo divulga lista de inscritos na Copinha 2027; veja nomes",
+      "fonte": "ge",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/31/com-bruno-samudio-botafogo-divulga-lista-de-inscritos-na-copinha-2027-veja-nomes.ghtml",
+      "publicado_em": "2026-12-31T12:37:39.238000-03:00",
+      "texto_completo": true,
+      "texto": "O Botafogo divulgou, nesta quarta-feira, a lista de jogadores inscritos para a disputa da Copa São Paulo de Futebol Júnior em 2027. A relação para a Copinha conta com diversos nomes do sub-17 alvinegro - Lucas Emanuel, joia escolhida pelo ge para a próxima temporada, está com o grupo profissional para a disputa do Campeonato Carioca.\n\nO Botafogo está no grupo 13 da Copinha, ao lado de Capivariano, Comercial-SP e QFC. O clube carioca vai ficar sediado em Ribeirão Preto, disputando jogos da primeira fase no estádio Palma Travassos.\n\nO clube carioca busca o título inédito na Copinha. A melhor campanha do Botafogo na história do torneio aconteceu em 1971, quando foi vice-campeão diante do rival Fluminense, nos pênaltis.\n\nNa última edição do torneio, no início de 2026, o Botafogo parou nas quartas de final da Copa São Paulo. Antes da eliminação para o São Paulo, o grupo sub-20 se dividiu entre jogos do torneio de base e as primeiras rodadas do Carioca profissional.\n\nVeja a lista completa:\n\n- Goleiros: João Ramos (2008), Matheus Lima (2007), Bruno Samudio (2010);\n\n- Zagueiros: Marcelo Mauricio (2008), Pedro Paulo (2008), Riquelme (2007), Herick (2008) e Luigi Moura (2008);\n\n- Laterais: Rogério (2008), Gustavo Xisto (2009), Luiz Alberto (2009);\n\n- Meio-campistas: Victor Hugo (2009), Miguel Caldas (2008), Arthur Novaes (2008), Pedro Pit (2009), Caio Valle (2007), Victor Michell (2009), Wallace Davi (2007);\n\n- Atacantes: Arthur Izaque (2007), Martin Caetano (2008), Felipe Januário (2007), Iago Reis (2007), Vitinho (2007), Ivan Molina (2008), Juninho (2008), William (2008), Felipe Biro (2009), Cauã Machado (2010), Gustavo Santiago (2009), Bernardo Germano (2010)."
+    },
     {
       "id": "0dc6ab8f5ca231a1",
       "titulo": "Júnior Santos se despede: ‘Obrigado por tudo, Botafogo. Você vai voltar mais forte que nunca. Vou estar na torcida’",
@@ -457,15 +475,6 @@
       "publicado_em": "2026-12-28T16:02:01.514000-03:00",
       "texto_completo": true,
       "texto": "Em entrevista ao jornal Clarín, o técnico foi questionado diretamente sobre a possibilidade de contratação de Medina, Montoro e Tagliafico, e confirmou o interesse do clube.\n\n— Mas, bem, esses jogadores que você mencionou estão sendo considerados e estão em nosso radar. Depois, há um processo até que tudo seja finalizado — afirmou Ponzio.\n\n— Sinto que, para disputar duas ou três competições, você precisa de jogadores. Neste mercado, serão poucos, mas de nível mundial, como tem sido a contratação. Que venham e tenham a capacidade de jogar desde o primeiro momento. A ideia é manter um pouco o que temos hoje, que é de primeiro nível. Tudo o que vier será para somar e vai ser bem-vindo — completou.\n\nCom a queda para a Série B, o Botafogo busca reduzir o orçamento do futebol para 2027 e está disposto a negociar jogadores. Montoro é o segundo nome mais valioso do elenco, com contrato avaliado em 16 milhões de euros, de acordo com levantamento feito pelo clube e enviado à justiça.\n\nA saída de Medina é vista como uma forma de reduzir a folha salarial da equipe. Ao fim da temporada, o clube decidiu não comprar os 50% dos direitos econômicos do jogador, que também não demonstrou interesse em permanecer. No momento, a direção alvinegra e o staff do atleta negociam um acordo para a rescisão antecipada."
-    },
-    {
-      "id": "a6ef2f4ce86a8a10",
-      "titulo": "Tiquinho Soares não terá contrato renovado e encerra passagem pelo Botafogo",
-      "fonte": "ge",
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/28/tiquinho-soares-nao-tera-contrato-renovado-e-encerra-passagem-o-botafogo.ghtml",
-      "publicado_em": "2026-12-28T14:47:03.555000-03:00",
-      "texto_completo": true,
-      "texto": "Tiquinho Soares não continuará no Botafogo em 2027. Em meio a um processo de reformulação do elenco, o clube informou ao atacante que não irá renovar seu contrato para a próxima temporada, encerrando assim sua segunda passagem pela equipe alvinegra.\n\nA informação foi publicada inicialmente pelo jornal \"O Globo\" e confirmada pelo ge.\n\nTiquinho retornou ao Botafogo em agosto deste ano e tinha contrato válido até 31 de dezembro. Havia uma cláusula de renovação automática no contrato atrelado a um número de gols marcados na temporada, mas ele não atingiu a meta.\n\nAinda assim, o jogador demonstrou interesse em permanecer no clube para a disputa a Série B de 2027. O clube adiou a decisão até este momento, em que optou por não continuar com o atacante.\n\nAos 35 anos, Tiquinho está no mercado. Nos últimos dias recebeu sondagens de clubes das séries A e B, mas seu futuro continua incerto.\n\nEm sua segunda passagem pelo Botafogo, Tiquinho disputou 12 partidas e fez dois gols. Ele chegou ao clube em um momento conturbado, de desconfiança sobre o setor ofensivo, assumiu a titularidade com Tite e teve atuações consistentes, apesar do rebaixamento."
     },
     {
       "id": "218952ef4bcc1c02",
