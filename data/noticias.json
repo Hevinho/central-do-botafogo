@@ -1,9 +1,9 @@
 {
-  "atualizado_em": "2026-12-31T15:00:30.722669-03:00",
+  "atualizado_em": "2026-12-31T15:30:31.500319-03:00",
   "contagem_fontes": {
     "ge": 12,
     "O Globo": 1,
-    "FogãoNET": 16,
+    "FogãoNET": 17,
     "ESPN": 2,
     "Lance!": 7
   },
@@ -15,11 +15,20 @@
       "url": "https://www.fogaonet.com/noticias-do-botafogo/briga-seria-vestiario-atrasos-treinos-canal-conta-bastidores-montoro-botafogo/",
       "publicado_em": "2026-12-31T14:59:00-03:00",
       "texto_completo": true,
-      "texto": "Álvaro Montoro terminou 2026 em baixa, jogando pouco no Botafogo e titular apenas nas partidas finais do rebaixamento. Segundo informação de Thiago Grachet, do canal “Glorioso Play”, o argentino teve problemas extracampo.\n\n– Eu acho que o Montoro foi o jogador mais displicente, mais indolente, do ano de 2026. Tem muita coisa que a gente não pode falar mesmo que vai expor outros jogadores. O Montoro teve briga séria, dentro do vestiário. Briga de briga, tá? – afirmou Thiago Grachet.\n\n– O Montoro, realmente, teve briga séria no vestiário do Botafogo, teve problema não só… Quando ele chegou, ele é um pouco complicado, né? Ele já tinha brigado com o Davide Ancelotti. Vocês lembram da discussão dele com o Davide, no intervalo de um jogo do ano passado? Já tinha brigado com o Davide. Então, o Montoro já é um pouco complicado. E com o Tite, ele teve problema. Chegou atrasado para caramba, chegou atrasado em vários treinos. Acho que o Montoro ele tem um potencial muito grande. Mas ele se acha muito mais do que ele realmente é. Ele tem certeza que ele é o Messi – acrescentou Grachet.\n\nCobiçado por diversos clubes no mercado, com o River Plate como um dos principais candidatos, Montoro pode ser vendido pelo Botafogo. O preço atual é de no mínimo € 16 milhões."
+      "texto": "Álvaro Montoro terminou 2026 em baixa, jogando pouco no Botafogo e titular apenas nas partidas finais do rebaixamento para a Série B. De acordo com Thiago Grachet, do canal “Glorioso Play“, o argentino teve problemas extracampo.\n\n– Eu acho que o Montoro foi o jogador mais displicente, mais indolente, do ano de 2026. Tem muita coisa que a gente não pode falar mesmo que vai expor outros jogadores. O Montoro teve briga séria, dentro do vestiário. Briga de briga, tá? – afirmou Thiago Grachet.\n\n– O Montoro, realmente, teve briga séria no vestiário do Botafogo, teve problema não só… Quando ele chegou, ele é um pouco complicado, né? Ele já tinha brigado com o Davide Ancelotti. Vocês lembram da discussão dele com o Davide, no intervalo de um jogo do ano passado? Já tinha brigado com o Davide. Então, o Montoro já é um pouco complicado. E com o Tite, ele teve problema. Chegou atrasado para caramba, chegou atrasado em vários treinos. Acho que o Montoro ele tem um potencial muito grande. Mas ele se acha muito mais do que ele realmente é. Ele tem certeza que ele é o Messi – acrescentou Grachet.\n\nCobiçado por diversos clubes no mercado, com o River Plate como um dos principais candidatos, Montoro pode ser vendido pelo Botafogo. O preço atual é de no mínimo € 16 milhões."
+    },
+    {
+      "id": "26832e76e58f99c2",
+      "titulo": "Após ter contrato rescindido no Botafogo, Rwan Cruz assina em definitivo com Ludogorets como parte de acordo por dívida",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/contrato-rescindido-botafogo-rwan-cruz-assina-definitivo-ludogorets/",
+      "publicado_em": "2026-12-31T14:42:10-03:00",
+      "texto_completo": true,
+      "texto": "Após ter seu contrato com o Botafogo rescindido nesta quarta-feira (31/12), o atacante Rwan Cruz vai assinar em definitivo com o Ludogorets, clube ao qual estava emprestado, informa o “GE”.\n\nA liberação de Rwan Cruz faz parte de um acordo que o Botafogo fez com o Ludogorets pela dívida relacionada à contratação do atacante em 2025. Os valores da transferência não foram divulgados.\n\nSegundo a lista de credores da recuperação judicial da SAF, o Botafogo deve ao Ludogorets € 6,35 milhões (R$ 38,5 milhões na cotação atual) por aquela que até hoje é considerada a maior venda da história do futebol búlgaro.\n\nRwan Cruz terminou o ano como titular do Ludogorets, com oito gols marcados em 19 jogos na temporada. Com a camisa do Botafogo, no entanto, o atacante fez apenas dois gols em 14 partidas."
     },
     {
       "id": "4bd93cfe0dfb35d6",
-      "titulo": "Tiquinho se despede: \"Não nasci Botafogo, mas prometo ser para sempre\"",
+      "titulo": "Tiquinho Soares e Júnior Santos se despedem: \"Não nasci Botafogo, mas prometo ser para sempre\"",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/31/tiquinho-soares-se-despede-nao-nasci-botafogo-mas-prometo-ser-para-sempre.ghtml",
       "publicado_em": "2026-12-31T14:25:52.182000-03:00",
@@ -28,7 +37,7 @@
     },
     {
       "id": "b050d8052fb46b0d",
-      "titulo": "Rwan Cruz rescinde contrato com Botafogo e segue em definitivo para o Ludogorets",
+      "titulo": "Rwan Cruz rescinde com Botafogo e segue para o Ludogorets",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/31/rwan-cruz-rescinde-contrato-com-botafogo-e-segue-em-definitivo-para-o-ludogorets.ghtml",
       "publicado_em": "2026-12-31T13:54:29.524000-03:00",
@@ -42,7 +51,7 @@
       "url": "https://www.fogaonet.com/noticias-do-botafogo/mateo-peralta-celebra-acerto-botafogo-nem-pensei-duas-vezes-realizando-sonho/",
       "publicado_em": "2026-12-31T13:27:00-03:00",
       "texto_completo": true,
-      "texto": "Contratado pelo Botafogo até dezembro de 2030 e anunciado oficialmente nesta quarta-feira, Mateo Peralta celebrou o acerto com o clube. Em um vídeo divulgado pelo Glorioso, o uruguaio destacou a alegria com o novo passo na carreira.\n\n– Olá, família Botafogo. Eu sou Mateo Peralta, tenho 20 anos e sou o novo meia-atacante do Botafogo. Quando eu soube que tinha a possibilidade de vir ao Botafogo, nem pensei das vezes. É um clube muito grande aqui no Brasil, a infraestrutura que tem é um espetáculo. Estou super feliz por estar aqui e estou realizando um sonho – afirmou Mateo Peralta.\n\n– Quero dizer à torcida do Botafogo que da minha parte vai ter muito compromisso, muito trabalho, muita entrega. Que ela fique tranquila, que vamos dar o nosso melhor para subir a equipe para onde merece. Vamos, Botafogo! – completou.\n\nPeralta chega ao Botafogo após passagem pelo Danubio. O clube alvinegro pagou US$ 200 mil (R$ 1,1 milhão) para o jogador de forma imediata, adquirindo 70% dos direitos econômicos."
+      "texto": "Contratado pelo Botafogo até dezembro de 2030 e anunciado oficialmente nesta quarta-feira (30/12), Mateo Peralta celebrou o acerto com o clube. Em um vídeo divulgado pelo Glorioso, o uruguaio destacou a alegria com o novo passo na carreira.\n\n– Olá, família Botafogo. Eu sou Mateo Peralta, tenho 20 anos e sou o novo meia-atacante do Botafogo. Quando eu soube que tinha a possibilidade de vir ao Botafogo, nem pensei das vezes. É um clube muito grande aqui no Brasil, a infraestrutura que tem é um espetáculo. Estou super feliz por estar aqui e estou realizando um sonho – afirmou Mateo Peralta.\n\n– Quero dizer à torcida do Botafogo que da minha parte vai ter muito compromisso, muito trabalho, muita entrega. Que ela fique tranquila, que vamos dar o nosso melhor para subir a equipe para onde merece. Vamos, Botafogo! – completou.\n\nPeralta chega ao Botafogo após passagem pelo Danubio. O clube alvinegro pagou US$ 200 mil (R$ 1,1 milhão) para o jogador de forma imediata, adquirindo 70% dos direitos econômicos."
     },
     {
       "id": "9535f03b23ae943e",
