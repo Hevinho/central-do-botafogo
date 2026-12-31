@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-31T16:45:32.454452-03:00",
+  "atualizado_em": "2026-12-31T17:45:47.128246-03:00",
   "contagem_fontes": {
     "ge": 12,
     "O Globo": 1,
@@ -8,6 +8,15 @@
     "Lance!": 6
   },
   "noticias": [
+    {
+      "id": "17c87f9998a6598d",
+      "titulo": "Gastón Benedetti curte últimos dias de férias na Argentina antes de se juntar ao Botafogo: ‘Estou motivado’",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/gaston-benedetti-curte-ultimos-dias-ferias-argentina-juntar-botafogo-motivado/",
+      "publicado_em": "2026-12-31T17:35:00-03:00",
+      "texto_completo": true,
+      "texto": "Reforço do Botafogo, o lateral-esquerdo Gastón Benedetti está passando os últimos dias em sua cidade natal, a pequena Larroque, na província de Entre Ríos, a cerca de 45km da fronteira com o Uruguai.\n\nBenedetti viaja neste sábado (1/1) para o Rio de Janeiro para se apresentar ao Botafogo. Em contato com a reportagem do jornal “Acción”, de Larroque, o lateral falou brevemente sobre a mudança.\n\n– Estou motivado – disse Benedetti, sorridente, enquanto fazia compras numa loja da cidade, onde descansa com seus familiares.\n\nBenedetti é um dos jogadores com mais títulos na história do Estudiantes, ao lado de lendas como Juan Ramón Verón, Carlos Bilardo e Carlos Pachamé. Ele fechou com o Botafogo por empréstimo de um ano, com opção de compra – ou obrigação em caso de acesso à Série A."
+    },
     {
       "id": "cc31800fe686c3e2",
       "titulo": "Palmeiras não supera recorde histórico do Botafogo no prêmio Rei da América",
@@ -205,15 +214,6 @@
       "publicado_em": "2026-12-30T22:00:00-03:00",
       "texto_completo": true,
       "texto": "Especulado recentemente para refoçar o Botafogo na Série B de 2027, o atacante Geovany Soares vai ficar no Atlético-GO, segundo informou o repórter Henrique Alcaraz, da Rádio BandNews Goiânia.\n\nO Dragão acertou a compra dos direitos econômicos de Geovany junto ao Tubarão (SC) por cerca de R$ 2 milhões e vai assinar contrato válido por três temporadas.\n\nO clube goiano tinha a prioridade de compra até esta quinta-feira (31/12), quando encerra o contrato de empréstimo. Além do Botafogo, Remo e Santa Cruz também haviam demonstrado interesse para 2027.\n\nGeovany Soares mrcou quatro gols e deu dez assistências em 42 jogos pelo Atlético-GO na última temporada e atua majoritariamente pelo lado esquerdo do ataque, como ponta.\n\nPara o setor ofensivo, o Botafogo já anunciou a contratação do centroavante Túlio Eduardo, ex-Chapecoens e está fechado com o ponta-direita Ademir, do Bahia."
-    },
-    {
-      "id": "b65f8c8fe1a241ff",
-      "titulo": "BOTAFOGO COMUNICA SAÍDAS DE ALLAN, EDENÍLSON, JÚNIOR SANTOS, MARÇAL E TIQUINHO SOARES",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-comunica-saidas-de-allan-edenilson-junior-santos-marcal-e-tiquinho-soares/",
-      "publicado_em": "2026-12-30T21:33:09-03:00",
-      "texto_completo": true,
-      "texto": "No mesmo dia em que anunciou as contratações de Jair, Túlio Eduardo e Mateo Peralta, o Botafogo comunicou a saída de cinco jogadores que não terão seus contratos renovados para 2027: são eles Marçal, Allan, Edenílson, Júnior Santos e Tiquinho Soares.\n\nDos cinco, apenas Júnior Santos não pertencia ao clube e foi devolvido ao Atlético-MG – ele tem negociações avançadas com o Juventude, clube que já anunciou a chegada de Edenílson.\n\n“O clube reconhece o profissionalismo, a dedicação e o comprometimento demonstrados por cada atleta e deseja sucesso em seus próximos desafios profissionais“, afirmou o Botafogo em breve comunicado na noite desta quarta-feira (30/12).\n\nDo quinteto, apenas Edenílson não esteve presente na temporada mágica de 2024 com os títulos do Campeonato Brasileiro e da Libertadores. É o começo de uma reformulação no elenco para a temporada 2027.\n\nVeja o comunicado do Botafogo:\n\n“O Botafogo comunica que os atletas Allan, Edenilson, Júnior Santos, Marçal e Tiquinho Soares encerram seus ciclos no Clube e não integrarão o elenco alvinegro na próxima temporada.\n\nO Clube reconhece o profissionalismo, a dedicação e o comprometimento demonstrados por cada atleta e deseja sucesso em seus próximos desafios profissionais”."
     },
     {
       "id": "84177699bea37540",
