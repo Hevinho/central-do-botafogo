@@ -86,7 +86,7 @@ PRIORIDADE_FONTES = {
 
 # Limites operacionais
 MAX_ITENS_POR_FONTE = 18
-MAX_IDADE_DIAS = 10
+MAX_IDADE_DIAS = 3
 LIMIAR_SIMILARIDADE = 0.68
 JANELA_DEDUP_HORAS = 48
 MIN_CARACTERES_TEXTO = 350
@@ -206,10 +206,7 @@ FONTES_CONFIG: dict[str, dict[str, Any]] = {
         "rss_direto": ["https://ge.globo.com/rss/ge/futebol/times/botafogo/"],
         "rss_google": [
             "https://news.google.com/rss/search?"
-            "q=site:ge.globo.com/futebol/times/botafogo+botafogo+when:7d"
-            "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
-            "https://news.google.com/rss/search?"
-            "q=site:ge.globo.com/futebol/times/botafogo+botafogo+when:14d"
+            "q=site:ge.globo.com/futebol/times/botafogo+botafogo+when:3d"
             "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
         ],
         "dedicada": True,
@@ -225,13 +222,10 @@ FONTES_CONFIG: dict[str, dict[str, Any]] = {
         "rss_direto": [],
         "rss_google": [
             "https://news.google.com/rss/search?"
-            "q=site:oglobo.globo.com/esportes/futebol/botafogo+botafogo+when:7d"
+            "q=site:oglobo.globo.com/esportes/futebol/botafogo+botafogo+when:3d"
             "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
             "https://news.google.com/rss/search?"
-            "q=site:oglobo.globo.com/esportes+%22Botafogo%22+when:7d"
-            "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
-            "https://news.google.com/rss/search?"
-            "q=site:oglobo.globo.com/esportes/futebol/botafogo+botafogo+when:14d"
+            "q=site:oglobo.globo.com/esportes+%22Botafogo%22+when:3d"
             "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
         ],
         "dedicada": False,
@@ -254,10 +248,7 @@ FONTES_CONFIG: dict[str, dict[str, Any]] = {
         "rss_direto": [],
         "rss_google": [
             "https://news.google.com/rss/search?"
-            "q=site:espn.com.br+botafogo+when:7d"
-            "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
-            "https://news.google.com/rss/search?"
-            "q=site:espn.com.br+botafogo+when:14d"
+            "q=site:espn.com.br+botafogo+when:3d"
             "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
         ],
         "dedicada": False,
@@ -277,13 +268,10 @@ FONTES_CONFIG: dict[str, dict[str, Any]] = {
         "rss_direto": [],
         "rss_google": [
             "https://news.google.com/rss/search?"
-            "q=site:lance.com.br/botafogo+botafogo+when:7d"
+            "q=site:lance.com.br/botafogo+botafogo+when:3d"
             "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
             "https://news.google.com/rss/search?"
-            "q=site:lance.com.br+%22Botafogo%22+when:7d"
-            "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
-            "https://news.google.com/rss/search?"
-            "q=site:lance.com.br/botafogo+botafogo+when:14d"
+            "q=site:lance.com.br+%22Botafogo%22+when:3d"
             "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
         ],
         "dedicada": False,
@@ -1259,6 +1247,18 @@ def extrair_texto_espn_api(
 
 def extrair_texto_completo(item: dict[str, Any]) -> dict[str, Any]:
     """Baixa a página com User-Agent iPhone/Safari (ou API pública ESPN), refina data e extrai texto."""
+    preservado = item.get("_preservado")
+    if isinstance(preservado, dict) and preservado.get("texto_completo") is True:
+        return {
+            "id": preservado["id"],
+            "titulo": preservado["titulo"],
+            "fonte": preservado["fonte"],
+            "url": preservado["url"],
+            "publicado_em": preservado["publicado_em"],
+            "texto_completo": True,
+            "texto": preservado.get("texto"),
+        }
+
     sessao = obter_sessao()
     url = item["url"]
     texto_limpo: str | None = None
@@ -1441,18 +1441,101 @@ def atualizar_proximo_jogo() -> None:
 # Execução principal
 # ---------------------------------------------------------------------------
 
+def _carregar_noticias_anteriores() -> dict[str, Any] | None:
+    """Carrega data/noticias.json anterior para deduplicação de push e proteção contra cache antigo."""
+    if not NOTICIAS_PATH.exists():
+        return None
+    try:
+        dados = json.loads(NOTICIAS_PATH.read_text(encoding="utf-8"))
+        return dados if isinstance(dados, dict) else None
+    except Exception:
+        return None
+
+
+def _resolver_candidatos_fonte(
+    fonte: str,
+    candidatos_novos: list[dict[str, Any]],
+    antigas_recentes: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """
+    Evita regressão quando uma fonte falha momentaneamente ou devolve cache CDN
+    antigo (ex.: RSS do FogãoNET servindo itens mais velhos que a coleta anterior).
+    """
+    if not antigas_recentes:
+        return candidatos_novos
+
+    if not candidatos_novos:
+        logger.warning(
+            "[%s] Feed vazio ou com cache mais antigo que a coleta anterior; preservando %d itens recentes.",
+            fonte,
+            len(antigas_recentes),
+        )
+        return antigas_recentes
+
+    max_dt_novo = max((item["dt"] for item in candidatos_novos if item.get("dt")), default=None)
+    max_dt_antigo = max((item["dt"] for item in antigas_recentes if item.get("dt")), default=None)
+    if max_dt_novo and max_dt_antigo and max_dt_novo < max_dt_antigo - timedelta(minutes=5):
+        logger.warning(
+            "[%s] Feed vazio ou com cache mais antigo que a coleta anterior; preservando %d itens recentes.",
+            fonte,
+            len(antigas_recentes),
+        )
+        return antigas_recentes
+
+    return candidatos_novos
+
+
 def executar_coleta() -> dict[str, Any]:
     """Executa a coleta completa, deduplicação, extração limpa e gravação condicional do JSON."""
     inicio = time.monotonic()
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
+    agora_inicio = datetime.now(FUSO_BRASILIA)
+    limite_idade_inicio = agora_inicio - timedelta(days=MAX_IDADE_DIAS)
+    antigo = _carregar_noticias_anteriores()
+    antigas_noticias: list[dict[str, Any]] = (
+        antigo["noticias"]
+        if isinstance(antigo, dict) and isinstance(antigo.get("noticias"), list)
+        else []
+    )
+    antigas_recentes_por_fonte: dict[str, list[dict[str, Any]]] = {
+        fonte: [] for fonte in ORDEM_FILTROS
+    }
+    for item in antigas_noticias:
+        if not isinstance(item, dict):
+            continue
+        fonte_item = item.get("fonte")
+        if fonte_item not in antigas_recentes_por_fonte:
+            continue
+        dt_item = _parse_iso_seguro(str(item.get("publicado_em") or ""))
+        if not dt_item or dt_item < limite_idade_inicio:
+            continue
+        antigas_recentes_por_fonte[fonte_item].append(
+            {
+                "titulo": item.get("titulo", ""),
+                "fonte": fonte_item,
+                "url": item.get("url", ""),
+                "dt": dt_item,
+                "publicado_em": dt_item.isoformat(),
+                "_preservado": item,
+            }
+        )
+
     todos_candidatos: list[dict[str, Any]] = []
     for fonte in ORDEM_FILTROS:
+        candidatos_fonte: list[dict[str, Any]] = []
         try:
-            todos_candidatos.extend(coletar_fonte(fonte))
+            candidatos_fonte = coletar_fonte(fonte)
         except Exception as exc:
             # Garante isolamento total caso ocorra exceção inesperada
             logger.error("[%s] Erro inesperado na coleta da fonte: %s", fonte, exc)
+        todos_candidatos.extend(
+            _resolver_candidatos_fonte(
+                fonte,
+                candidatos_fonte,
+                antigas_recentes_por_fonte[fonte],
+            )
+        )
 
     deduplicados = deduplicar_noticias(todos_candidatos)
     logger.info(
@@ -1472,6 +1555,14 @@ def executar_coleta() -> dict[str, Any]:
                 except Exception as exc:
                     logger.warning("Erro inesperado na extração paralela: %s", exc)
 
+    # Corte final de idade após refinamento da data real nas páginas
+    limite_idade_final = datetime.now(FUSO_BRASILIA) - timedelta(days=MAX_IDADE_DIAS)
+    noticias_finais = [
+        n
+        for n in noticias_finais
+        if datetime.fromisoformat(n["publicado_em"]) >= limite_idade_final
+    ]
+
     # Ordenação final estrita: da mais nova para a mais antiga (após refinamento de datas)
     noticias_finais.sort(
         key=lambda n: datetime.fromisoformat(n["publicado_em"]),
@@ -1485,20 +1576,13 @@ def executar_coleta() -> dict[str, Any]:
 
     # Guarda contra commits vazios: não reescreve data/noticias.json se nada mudou no conteúdo
     sem_alteracoes = False
-    antigas_noticias: list[dict[str, Any]] = []
-    if NOTICIAS_PATH.exists():
-        try:
-            antigo = json.loads(NOTICIAS_PATH.read_text(encoding="utf-8"))
-            if isinstance(antigo.get("noticias"), list):
-                antigas_noticias = antigo["noticias"]
-            if (
-                antigo.get("contagem_fontes") == contagem_fontes
-                and antigo.get("noticias") == noticias_finais
-            ):
-                sem_alteracoes = True
-                resultado = antigo
-        except Exception:
-            pass
+    if (
+        isinstance(antigo, dict)
+        and antigo.get("contagem_fontes") == contagem_fontes
+        and antigo.get("noticias") == noticias_finais
+    ):
+        sem_alteracoes = True
+        resultado = antigo
 
     if not sem_alteracoes:
         resultado = {

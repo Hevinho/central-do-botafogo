@@ -206,7 +206,7 @@ const STORAGE_TEMA = "color-scheme";
 const TAMANHOS_FONTE_LEITOR = ["1.00rem", "1.13rem", "1.28rem", "1.44rem"];
 const LIMITE_OCULTAS = 500;
 const LIMITE_VISTAS = 300;
-const MAX_IDADE_DIAS = 10;
+const MAX_IDADE_DIAS = 3;
 const JANELA_GRACA_AO_VIVO_MS = 12 * 60 * 60 * 1000;
 const JANELA_DEDUP_HORAS = 48;
 const MIN_CARACTERES_TEXTO = 350;
@@ -2521,8 +2521,15 @@ function aplicarPayloadBase(resNoticias, resJogo) {
     noticiasOk = true;
     const payload = resNoticias.value;
     const listaBruta = Array.isArray(payload.noticias) ? payload.noticias : [];
+    const limiteIdadeMs = Date.now() - MAX_IDADE_DIAS * 86400000;
     state.baseNoticias = listaBruta
-      .filter((item) => item && typeof item.id === "string" && FONTES_PERMITIDAS.includes(item.fonte))
+      .filter(
+        (item) =>
+          item &&
+          typeof item.id === "string" &&
+          FONTES_PERMITIDAS.includes(item.fonte) &&
+          timestampSeguro(item.publicado_em) >= limiteIdadeMs,
+      )
       .map((item) => ({ ...item, extracaoTentada: true }))
       .toSorted((a, b) => timestampSeguro(b.publicado_em) - timestampSeguro(a.publicado_em));
     state.baseAtualizadoEm = typeof payload.atualizado_em === "string" ? payload.atualizado_em : "";
