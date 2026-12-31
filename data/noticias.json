@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-31T13:15:42.081055-03:00",
+  "atualizado_em": "2026-12-31T13:30:53.401604-03:00",
   "contagem_fontes": {
     "ge": 11,
     "O Globo": 1,
@@ -9,13 +9,22 @@
   },
   "noticias": [
     {
+      "id": "4ac3c19e7d658fec",
+      "titulo": "Mateo Peralta celebra acerto com Botafogo: ‘Nem pensei duas vezes. Estou realizando um sonho’",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/mateo-peralta-celebra-acerto-botafogo-nem-pensei-duas-vezes-realizando-sonho/",
+      "publicado_em": "2026-12-31T13:27:00-03:00",
+      "texto_completo": true,
+      "texto": "Contratado pelo Botafogo até dezembro de 2030 e anunciado oficialmente nesta quarta-feira, Mateo Peralta celebrou o acerto com o clube. Em um vídeo divulgado pelo Glorioso, o uruguaio destacou a alegria com o novo passo na carreira.\n\n– Olá, família Botafogo. Eu sou Mateo Peralta, tenho 20 anos e sou o novo meia-atacante do Botafogo. Quando eu soube que tinha a possibilidade de vir ao Botafogo, nem pensei das vezes. É um clube muito grande aqui no Brasil, a infraestrutura que tem é um espetáculo. Estou super feliz por estar aqui e estou realizando um sonho – afirmou Mateo Peralta.\n\n– Quero dizer à torcida do Botafogo que da minha parte vai ter muito compromisso, muito trabalho, muita entrega. Que ela fique tranquila, que vamos dar o nosso melhor para subir a equipe para onde merece. Vamos, Botafogo! – completou.\n\nPeralta chega ao Botafogo após passagem pelo Danubio. O clube alvinegro pagou US$ 200 mil (R$ 1,1 milhão) para o jogador de forma imediata, adquirindo 70% dos direitos econômicos."
+    },
+    {
       "id": "9535f03b23ae943e",
       "titulo": "Botafogo divulga lista de inscritos para a Copa São Paulo de Juniores",
       "fonte": "FogãoNET",
       "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-divulga-lista-inscritos-copa-sao-paulo-2027/",
       "publicado_em": "2026-12-31T12:40:51-03:00",
       "texto_completo": true,
-      "texto": "O Botafogo divulgou nesta quinta-feira (31/12) a lista de 30 jogadores inscritos na Copa São Paulo de Juniores, sem nenhum atleta nascido em 2006, último ano permitido na competição.\n\nNa relação há também jogadores que estão no elenco que vai disputar as rodadas iniciais do Campeonato Carioca sob o comando de Rodrigo Bellão, como Riquelme, Caio Valle, Wallace Davi e Juninho.\n\nO elenco dirigido pelo técnico Rodrigo Aragonez conta ainda com atletas que se destacaram no sub-17 em 2026, como o goleiro Bruninho Samudio, o lateral-direito Luiz Alberto e o meia Pedro Pit.\n\nO Botafogo está no Grupo 13, ao lado de Comercial-SP, QFC (RN) e Capivariano, adversário da estreia, no próximo domingo (3/1), às 21h, no Estádio Palma Travassos, em Ribeirão Preto.\n\nConfira a lista de inscritos do Botafogo para a Copinha:\n\nGoleiros: João Victor, Matheus Lima e Bruno\n\nZagueiros: Marcelo Maurício, Pedro Paulo, Riquelme, Herick e Luigi\n\nLaterais: Rogério, Gustavo Xisto e Luiz Alberto\n\nMeio-campistas: Victor Hugo, Miguel Caldas, Arthur Novaes, Pedro Pit, Caio Valle, Victor Michell e Wallace Davi\n\nAtacantes: Arthur Izaque, Martín Caetano, Felipe Januário, Iago Reis, Vitinho, Ivan Molina, Juninho, William, Felipe Biro, Cauã Machado, Gustavo Santiago e Bernardo Germano"
+      "texto": "O Botafogo divulgou nesta quinta-feira (31/12) a lista de 30 jogadores inscritos na Copa São Paulo de Juniores de 2027, sem nenhum atleta nascido em 2006, último ano permitido na competição.\n\nNa relação para a Copinha há também jogadores que estão no elenco que vai disputar as rodadas iniciais do Campeonato Carioca sob o comando de Rodrigo Bellão, como Riquelme, Caio Valle, Wallace Davi e Juninho.\n\nO elenco dirigido pelo técnico Rodrigo Aragonez conta ainda com atletas que se destacaram no sub-17 em 2026, como o goleiro Bruninho Samudio, o lateral-direito Luiz Alberto e o meia Pedro Pit.\n\nO Botafogo está no Grupo 13, ao lado de Comercial-SP, QFC (RN) e Capivariano, adversário da estreia, no próximo domingo (3/1), às 21h, no Estádio Palma Travassos, em Ribeirão Preto.\n\nLista de inscritos do Botafogo para a Copinha-2027:\n\nGoleiros: João Victor, Matheus Lima e Bruno\n\nZagueiros: Marcelo Maurício, Pedro Paulo, Riquelme, Herick e Luigi\n\nLaterais: Rogério, Gustavo Xisto e Luiz Alberto\n\nMeio-campistas: Victor Hugo, Miguel Caldas, Arthur Novaes, Pedro Pit, Caio Valle, Victor Michell e Wallace Davi\n\nAtacantes: Arthur Izaque, Martín Caetano, Felipe Januário, Iago Reis, Vitinho, Ivan Molina, Juninho, William, Felipe Biro, Cauã Machado, Gustavo Santiago e Bernardo Germano"
     },
     {
       "id": "c4d289e858732687",
@@ -223,15 +232,6 @@
       "publicado_em": "2026-12-30T19:04:36.620000-03:00",
       "texto_completo": true,
       "texto": "Depois do volante Jair e do meia Peralta, o Botafogo anunciou a contratação do atacante Túlio Eduardo nesta quarta-feira. O jogador, de 22 anos, defendia a Chapecoense e assinou com a equipe alvinegra por quatro temporadas. Ele chega ao Rio de Janeiro na noite de sábado, no Galeão.\n\nO clube carioca vai pagar a multa rescisória de R$ 8 milhões para contar com o jogador por quatro temporadas.\n\nEle chega para disputar uma vaga no ataque do Botafogo em um momento de reformulação do setor. Com o fim da temporada, Junior Santos e Tiquinho deixaram a equipe. A permanência de nomes como Arthur Cabral e Matheus Martins é incerta.\n\nEntre suas principais características, estão a atuação nas bolas aéreas, a mobilidade para jogar dentro e fora da área, a capacidade de fazer o pivô e construir jogadas.\n\nO centroavante chega ao clube com o peso de carregar um nome emblemático. Um dos principais ídolos alvinegros é Túlio Maravilha, que liderou a equipe na conquista do Campeonato Brasileiro de 1995. Além de Túlio Lustosa, volante que marcou seu nome no Botafogo nos anos 2000, com seu forte poder de marcação e liderança.\n\nTúlio chega ao Botafogo depois de uma ascensão vertiginosa. Ele começou o ano no Bandeirante, de São Paulo, que não divisão nacional. Em seguida, disputou a Série D pelo Decisão (PE) e encerrou a temporada jogando a Série A, pela Chapecoense."
-    },
-    {
-      "id": "c508b2ad5d83f18f",
-      "titulo": "Jornal português põe volante descartado por Franclim Carvalho no Braga na mira do Botafogo",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/volante-descartado-franclim-carvalho-braga-mira-botafogo/",
-      "publicado_em": "2026-12-30T18:37:10-03:00",
-      "texto_completo": true,
-      "texto": "Alvo de proposta do Botafogo no começo de 2026, o volante Vítor Carvalho, do Braga, está mais uma vez na mira do clube alvinegro. É o que informa o jornal português “A Bola” nesta quarta (30/12).\n\nVítor Carvalho não faz parte dos planos do técnico Franclim Carvalho, ex-Botafogo, no Braga, que projeta uma negociação na casa dos € 2,5 milhões.\n\nAinda segundo “A Bola”, o Samsuspor, da Turquia, já tem negociações em andamento com o Braga pelo jogador, mas ainda não chegou às cifras exigidas.\n\nPara a posição de volante em 2027, o Botafogo anunciou nesta quarta-feira (30/12) a contratação de Jair, ex-Vasco. O elenco atual conta também com Danilo, Huguinho e Domingos Andrade para a posição."
     },
     {
       "id": "fff17c81f1dc1b9b",
