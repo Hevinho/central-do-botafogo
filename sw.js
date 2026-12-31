@@ -1,16 +1,16 @@
-/* Service Worker da Central do Botafogo (v17).
+/* Service Worker da Central do Botafogo (v18).
  * - Dados (data/*.json): network-first com cache: 'no-store' (fallback offline).
  * - Shell (HTML/CSS/JS/manifest/navigate): network-first com cache: 'no-cache' (evita versão presa no iPhone).
  * - Ícones (icons/*): cache-first com fallback de rede.
  * - Web Push + Badge (Declarative Web Push e fallback via push/notificationclick).
  */
 
-const CACHE_NAME = "central-botafogo-v17";
+const CACHE_NAME = "central-botafogo-v18";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
-  "./style.css?v=17",
-  "./app.js?v=17",
+  "./style.css?v=18",
+  "./app.js?v=18",
   "./manifest.json",
   "./icons/icon.svg",
   "./icons/icon-192.png",

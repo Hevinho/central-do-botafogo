@@ -86,7 +86,7 @@ PRIORIDADE_FONTES = {
 
 # Limites operacionais
 MAX_ITENS_POR_FONTE = 18
-MAX_IDADE_DIAS = 3
+MAX_IDADE_DIAS = 2
 LIMIAR_SIMILARIDADE = 0.68
 JANELA_DEDUP_HORAS = 48
 MIN_CARACTERES_TEXTO = 350
@@ -206,7 +206,7 @@ FONTES_CONFIG: dict[str, dict[str, Any]] = {
         "rss_direto": ["https://ge.globo.com/rss/ge/futebol/times/botafogo/"],
         "rss_google": [
             "https://news.google.com/rss/search?"
-            "q=site:ge.globo.com/futebol/times/botafogo+botafogo+when:3d"
+            "q=site:ge.globo.com/futebol/times/botafogo+botafogo+when:2d"
             "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
         ],
         "dedicada": True,
@@ -222,10 +222,10 @@ FONTES_CONFIG: dict[str, dict[str, Any]] = {
         "rss_direto": [],
         "rss_google": [
             "https://news.google.com/rss/search?"
-            "q=site:oglobo.globo.com/esportes/futebol/botafogo+botafogo+when:3d"
+            "q=site:oglobo.globo.com/esportes/futebol/botafogo+botafogo+when:2d"
             "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
             "https://news.google.com/rss/search?"
-            "q=site:oglobo.globo.com/esportes+%22Botafogo%22+when:3d"
+            "q=site:oglobo.globo.com/esportes+%22Botafogo%22+when:2d"
             "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
         ],
         "dedicada": False,
@@ -248,7 +248,7 @@ FONTES_CONFIG: dict[str, dict[str, Any]] = {
         "rss_direto": [],
         "rss_google": [
             "https://news.google.com/rss/search?"
-            "q=site:espn.com.br+botafogo+when:3d"
+            "q=site:espn.com.br+botafogo+when:2d"
             "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
         ],
         "dedicada": False,
@@ -268,10 +268,10 @@ FONTES_CONFIG: dict[str, dict[str, Any]] = {
         "rss_direto": [],
         "rss_google": [
             "https://news.google.com/rss/search?"
-            "q=site:lance.com.br/botafogo+botafogo+when:3d"
+            "q=site:lance.com.br/botafogo+botafogo+when:2d"
             "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
             "https://news.google.com/rss/search?"
-            "q=site:lance.com.br+%22Botafogo%22+when:3d"
+            "q=site:lance.com.br+%22Botafogo%22+when:2d"
             "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
         ],
         "dedicada": False,

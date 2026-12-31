@@ -206,7 +206,7 @@ const STORAGE_TEMA = "color-scheme";
 const TAMANHOS_FONTE_LEITOR = ["1.00rem", "1.13rem", "1.28rem", "1.44rem"];
 const LIMITE_OCULTAS = 500;
 const LIMITE_VISTAS = 300;
-const MAX_IDADE_DIAS = 3;
+const MAX_IDADE_DIAS = 2;
 const JANELA_GRACA_AO_VIVO_MS = 12 * 60 * 60 * 1000;
 const JANELA_DEDUP_HORAS = 48;
 const MIN_CARACTERES_TEXTO = 350;
@@ -538,12 +538,50 @@ function aplicarTamanhoFonte(idx) {
   }
 }
 
+function ocultaExpirada(entry, limiteMs = Date.now() - MAX_IDADE_DIAS * 86400000) {
+  if (!entry || typeof entry !== "object") return true;
+  const msPub = entry.publicado_em ? timestampSeguro(entry.publicado_em) : 0;
+  if (msPub > 0) return msPub < limiteMs;
+  const msMarca = Number.isFinite(entry.timestamp) && entry.timestamp > 0 ? entry.timestamp : 0;
+  return msMarca > 0 && msMarca < limiteMs;
+}
+
+function limparOcultasAntigas({ salvar = true } = {}) {
+  const limiteMs = Date.now() - MAX_IDADE_DIAS * 86400000;
+  let alterou = false;
+  for (const [id, entry] of Object.entries(state.ocultas)) {
+    if (ocultaExpirada(entry, limiteMs)) {
+      delete state.ocultas[id];
+      alterou = true;
+    }
+  }
+  if (alterou && salvar) {
+    salvarOcultas();
+  }
+  return alterou;
+}
+
 function carregarOcultas() {
   try {
     const bruto = localStorage.getItem(STORAGE_OCULTAS);
     if (!bruto) return {};
     const parsed = JSON.parse(bruto);
-    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+
+    const limiteMs = Date.now() - MAX_IDADE_DIAS * 86400000;
+    const limpo = {};
+    let podou = false;
+    for (const [id, entry] of Object.entries(parsed)) {
+      if (ocultaExpirada(entry, limiteMs)) {
+        podou = true;
+        continue;
+      }
+      limpo[id] = entry;
+    }
+    if (podou) {
+      localStorage.setItem(STORAGE_OCULTAS, JSON.stringify(limpo));
+    }
+    return limpo;
   } catch {
     return {};
   }
@@ -665,7 +703,11 @@ function enriquecerMetadadosOcultas() {
  */
 async function buscarStatusSupabase() {
   try {
-    const url = `${SUPABASE_ENDPOINT_STATUS}?select=id_noticia,status&order=atualizado_em.desc&limit=${LIMITE_OCULTAS}`;
+    const limiteIso = new Date(Date.now() - MAX_IDADE_DIAS * 86400000).toISOString();
+    const url =
+      `${SUPABASE_ENDPOINT_STATUS}?select=id_noticia,status,atualizado_em` +
+      `&atualizado_em=gte.${encodeURIComponent(limiteIso)}` +
+      `&order=atualizado_em.desc&limit=${LIMITE_OCULTAS}`;
     const resp = await fetch(url, {
       method: "GET",
       headers: criarHeadersSupabase({ Accept: "application/json" }),
@@ -700,31 +742,40 @@ async function buscarStatusSupabase() {
 /**
  * Mescla os registros remotos do Supabase com `state.ocultas` (localStorage).
  * - Preserva operações locais em andamento (`operacoesSupabaseEmAndamento`).
- * - Aplica inclusões/alterações vindas de outros dispositivos.
- * - Remove itens já sincronizados que foram restaurados em outro dispositivo.
- * - Mantém itens locais ainda não sincronizados (offline/legado).
+ * - Aplica inclusões/alterações vindas de outros dispositivos (últimos 2 dias).
+ * - Remove itens já sincronizados que foram restaurados ou expiraram (> 2 dias).
+ * - Mantém itens locais recentes ainda não sincronizados (offline/legado).
  */
 function mesclarStatusSupabase(registros) {
+  const limiteMs = Date.now() - MAX_IDADE_DIAS * 86400000;
   const mapaRemoto = new Map();
   for (const row of registros) {
-    mapaRemoto.set(row.id_noticia, row.status);
+    const tsRemoto = timestampSeguro(row.atualizado_em) || Date.now();
+    mapaRemoto.set(row.id_noticia, { status: row.status, timestamp: tsRemoto });
   }
 
   const mapaNoticias = buscarMapaNoticiasConhecidas();
   let alterou = false;
 
   // 1) Remoto -> Local (novos ou atualizados em outro dispositivo)
-  for (const [id, statusRemoto] of mapaRemoto.entries()) {
+  for (const [id, remoto] of mapaRemoto.entries()) {
     const operacaoLocal = state.operacoesSupabaseEmAndamento.get(id);
     if (operacaoLocal === "delete") continue;
 
+    const statusRemoto = remoto.status;
     const local = state.ocultas[id];
     const noticia = mapaNoticias.get(id);
 
     if (!local) {
+      if (noticia?.publicado_em && timestampSeguro(noticia.publicado_em) < limiteMs) {
+        continue;
+      }
+      if (!noticia && remoto.timestamp < limiteMs) {
+        continue;
+      }
       state.ocultas[id] = {
         status: statusRemoto,
-        timestamp: Date.now(),
+        timestamp: remoto.timestamp,
         titulo: noticia?.titulo || "",
         fonte: noticia?.fonte || "",
         url: noticia?.url || "",
@@ -762,6 +813,11 @@ function mesclarStatusSupabase(registros) {
       delete state.ocultas[id];
       alterou = true;
     }
+  }
+
+  // 3) Remove qualquer item expirado (> MAX_IDADE_DIAS)
+  if (limparOcultasAntigas({ salvar: false })) {
+    alterou = true;
   }
 
   if (alterou) {
@@ -3410,9 +3466,10 @@ function renderizarLista(ativas) {
 }
 
 function renderizarArquivadas() {
-  const entradas = Object.entries(state.ocultas).toSorted(
-    (a, b) => (b[1]?.timestamp || 0) - (a[1]?.timestamp || 0),
-  );
+  const limiteMs = Date.now() - MAX_IDADE_DIAS * 86400000;
+  const entradas = Object.entries(state.ocultas)
+    .filter(([, meta]) => !ocultaExpirada(meta, limiteMs))
+    .toSorted((a, b) => (b[1]?.timestamp || 0) - (a[1]?.timestamp || 0));
 
   dom.contadorArquivadas.textContent = String(entradas.length);
   dom.archiveToolbar.hidden = entradas.length < 2;

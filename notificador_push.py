@@ -31,6 +31,7 @@ import requests
 
 from coletor import (
     FUSO_BRASILIA,
+    MAX_IDADE_DIAS,
     NOTICIAS_PATH,
     _parse_iso_seguro,
     _sao_duplicatas,
@@ -116,6 +117,32 @@ def buscar_ids_ocultas_supabase(sessao: requests.Session) -> set[str] | None:
     except Exception as exc:
         logger.warning("[Supabase] Erro de rede ao buscar status_noticias: %s", exc)
         return None
+
+
+def limpar_status_antigos_supabase(
+    sessao: requests.Session | None = None,
+    dias: int = MAX_IDADE_DIAS,
+) -> bool:
+    """Remove registros de status_noticias mais antigos que `dias` para manter a tabela enxuta."""
+    cliente = sessao or requests.Session()
+    limite_iso = (datetime.now(FUSO_BRASILIA) - timedelta(days=dias)).isoformat()
+    try:
+        url = f"{SUPABASE_ENDPOINT_STATUS}?atualizado_em=lt.{quote(limite_iso, safe='')}"
+        resp = cliente.delete(
+            url,
+            headers=criar_headers_supabase(),
+            timeout=TIMEOUT_SUPABASE,
+        )
+        if not resp.ok:
+            logger.warning(
+                "[Supabase] Falha ao limpar status_noticias antigos (HTTP %s).",
+                resp.status_code,
+            )
+            return False
+        return True
+    except Exception as exc:
+        logger.warning("[Supabase] Erro de rede ao limpar status_noticias antigos: %s", exc)
+        return False
 
 
 def buscar_assinaturas_supabase(sessao: requests.Session) -> list[dict[str, str]]:
@@ -477,6 +504,7 @@ def main() -> int:
     args = parser.parse_args()
 
     try:
+        limpar_status_antigos_supabase()
         enviar_notificacoes_push(diff_path=args.diff or None, teste=args.teste)
     except Exception as exc:
         logger.warning("Erro não fatal no notificador_push: %s", exc)
