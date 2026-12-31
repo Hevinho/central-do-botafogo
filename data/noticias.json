@@ -1,13 +1,22 @@
 {
-  "atualizado_em": "2026-12-31T13:30:53.401604-03:00",
+  "atualizado_em": "2026-12-31T13:45:49.257488-03:00",
   "contagem_fontes": {
     "ge": 11,
     "O Globo": 1,
-    "FogãoNET": 17,
+    "FogãoNET": 18,
     "ESPN": 2,
     "Lance!": 7
   },
   "noticias": [
+    {
+      "id": "988faf8f712df59e",
+      "titulo": "Tiquinho Soares se despede: ‘Não nasci Botafogo, mas prometo ser para sempre Botafogo’",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/tiquinho-soares-se-despede-nao-nasci-botafogo-prometo-ser-sempre/",
+      "publicado_em": "2026-12-31T13:45:01-03:00",
+      "texto_completo": true,
+      "texto": "Campeão brasileiro e da Libertadores em 2024, Tiquinho Soares fez um post de despedida do Botafogo nesta quinta-feira (31/12), um dia após o clube comunicar sua saída e a de mais quatro jogadores.\n\n“Não nasci Botafogo, mas prometo ser para sempre BOTAFOGO 🔥 Obrigado por tudo Glorioso , aos Torcedores os meus sinceros agradecimentos, vocês foram FODA , Para sempre em meu coração 🖤\n\n@botafogo até sempre 🖤”, escreveu Tiquinho no Instagram.\n\nTiquinho Soares não teve seu contrato renovado pelo Botafogo e fica livre no mercado. Ele deixa o clube com 46 gols e 17 assistências em 132 jogos no total de suas duas passagens.\n\nAlém do centroavante, o Botafogo também comunicou a saída de outros quatro jogadores em fim de contrato: o lateral-esquerdo Marçal, os volantes Allan e Edenílson e o atacante Júnior Santos."
+    },
     {
       "id": "4ac3c19e7d658fec",
       "titulo": "Mateo Peralta celebra acerto com Botafogo: ‘Nem pensei duas vezes. Estou realizando um sonho’",
