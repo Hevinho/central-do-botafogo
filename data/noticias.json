@@ -1,21 +1,30 @@
 {
-  "atualizado_em": "2027-01-01T15:30:25.376168-03:00",
+  "atualizado_em": "2027-01-01T16:00:26.198765-03:00",
   "contagem_fontes": {
-    "ge": 10,
+    "ge": 11,
     "O Globo": 3,
-    "FogãoNET": 16,
-    "ESPN": 4,
+    "FogãoNET": 15,
+    "ESPN": 3,
     "Lance!": 7
   },
   "noticias": [
     {
-      "id": "49b447a4b42307ce",
-      "titulo": "Bahia formaliza proposta ao Botafogo pelo atacante Artur",
+      "id": "d22a2319acd0c82e",
+      "titulo": "Além do Bahia, Botafogo tem proposta do Corinthians por Artur",
       "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/bahia-formaliza-proposta-botafogo-artur/",
-      "publicado_em": "2027-01-01T15:24:16-03:00",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/alem-bahia-botafogo-proposta-corinthians-artur/",
+      "publicado_em": "2027-01-01T15:53:36-03:00",
       "texto_completo": true,
-      "texto": "De volta ao Botafogo após atuar por empréstimo no São Paulo, o atacante Artur está na mira do Bahia, que já formalizou uma proposta. A informação é do jornalista André Hernan.\n\nO Grupo City, que controla o futebol do Bahia, tem bom trânsito com os representantes de Artur, o que pode ser um diferencial nas negociações. Os valores da proposta não forem revelados.\n\nArtur não ficou no São Paulo porque o clube não tinha condições de pagar o valor da opção de compra: € 6 milhões (cerca de R$ 36 milhões) por 60% dos direitos econômicos.\n\nO atacante também está sendo alvo de clubes do Oriente Médio e da MLS, dos Estados Unidos. Artur fez cinco gols e deu cinco assistências em 35 pelo São Paulo em 2026."
+      "texto": "Além do Bahia, o Corinthians também fez uma proposta pelo atacante Artur, que está de volta ao Botafogo após ser emprestado para o São Paulo, informa o “GE”.\n\nOs valores das ofertas não fora divulgados, mas o Botafogo busca uma venda, já que Artur não se encaixa na atual realidade financeira do clube devido ao alto salário.\n\nDe acordo com o “GE”, o Bahia é quem tem negociações avançadas pelo jogador, superando a concorrência do Corinthians.\n\nArtur não ficou no São Paulo porque o clube tricolor não tinha condições de pagar o valor da opção de compra: € 6 milhões (cerca de R$ 36 milhões) por 60% dos direitos econômicos.\n\nCom a camisa do Botafogo, Artur marcou dez gols e deu cinco assistências em 60 partidas."
+    },
+    {
+      "id": "778b42f286b22f12",
+      "titulo": "Botafogo tem negociações avançadas por transferência do atacante Artur ao Bahia",
+      "fonte": "ge",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/01/botafogo-negocia-a-transferencia-do-atacante-artur-ao-bahia.ghtml",
+      "publicado_em": "2027-01-01T15:44:44.578000-03:00",
+      "texto_completo": true,
+      "texto": "O Botafogo negocia uma transferência do atacante Artur ao Bahia. O jogador estava emprestado ao São Paulo, mas retornou ao clube carioca neste 1º de janeiro. A negociação seria pela cessão definitiva dos direitos.\n\nO clube carioca está disposto a negociar jogadores devido ao cenário de reestruturação financeira para a Série B. Desta forma, Artur não se encaixa nos atuais moldes orçamentários do Botafogo pelo alto salário. O novo diretor Rodrigo Caetano, anunciado nesta sexta-feira, é quem vai conduzir a reestruturação do futebol alvinegro em 2027.\n\nCaso o negócio por Artur se concretize, o Bahia vencerá a concorrência do Corinthians, que também fez proposta, e do São Paulo, que tentou fazer oferta para manter o atleta.\n\nA negociação foi divulgada primeiramente pela ESPN e confirmada pelo ge. Para ficar com Artur, o São Paulo precisaria ter pagado 6 milhões de euros (R$ 36 milhões), o que não aconteceu. Ele chegou à equipe do Morumbis em março e logo virou titular, com 35 jogos, cinco gols e cinco assistências pelo agora ex-clube.\n\nArtur chegou ao Botafogo em janeiro de 2025, vindo do Zenit, da Rússia. O clube carioca fechou acordo em 10 milhões de euros (R$ 61,9 milhões, à época) e posteriormente sofreu um transfer ban pela dívida junto aos russos na transação. No Botafogo, foram 60 jogos disputados, com dez gols e cinco assistências."
     },
     {
       "id": "e730acb2097055c9",
@@ -207,15 +216,6 @@
       "texto": "Botafogo e Internacional serão os dois gigantes que terão de passar pela Série B em 2027. O clube gaúcho vem tendo dificuldades no mercado, com a saída de jogadores importantes, enquanto o Glorioso já começou a anunciar contratações. No programa “Central do Mercado”, da GE TV, o jornalista Thiago Benevenutte comparou as duas situações.\n\n– Quando a gente fala em montagem de time, acho que o Inter sai bem atrás. A gente viu o Botafogo se movimentando, claro que estamos em dezembro ainda, a janela ainda fica aberta durante um bom tempo, mas olhando para o que o Botafogo está fazendo, e é inevitável comparar, porque só são duas vagas diretas, a situação do Inter é mais complicada, a gente não consegue nem montar um campinho imaginário desse time do Inter para um ano tão difícil como esse – afirmou Benevenutte.\n\n– O Botafogo a gente já sabe que está contratando o Jair, que estava no Vasco, o Benedetti, lateral titular dos Estudiantes em final de Libertadores… Na medida do possível, vai conseguindo se ajeitar para o ano que vem. Eu acho que o Inter tem mais dificuldades se a gente puder fazer essa comparação – completou.\n\nNo debate, a jornalista Sofia Miranda concordou e disse que os movimentos do Botafogo no mercado até o momento chegam a ser surpreendentes.\n\n– É tudo muito embrionário ainda, muito difícil, ainda mais num ano que os dois times vão disputar a Série B, as receitas despencam, e tudo muda muito numa Série B. Assim como na Série A também, às vezes o time começa jogando de um jeito e daqui a pouco o time está completamente diferente, daqui a pouco o técnico não é mais o mesmo. Acho muito difícil fazer essas previsões, mas o Botafogo até que me surpreendeu, indo um pouco rápido no mercado, achei que teria mais dificuldades. Não que o do Botafogo não esteja, mas o torcedor do Inter deve estar bem angustiado com esse ano de 2027 – afirmou Sofia.\n\nO Internacional, que terá Jair Ventura como técnico, já acertou as contratações do goleiro Tadeu, dos zagueiros Lyncon e Pedrão, do lateral Djalma e dos atacantes Dadá Belmonte e Pedro Raul. Já o Botafogo anunciou Jair, Mateo Peralta e Túlio Eduardo e vai oficializar em breve Ademir e Gastón Benedetti."
     },
     {
-      "id": "a141a1d6b4a7fdcb",
-      "titulo": "Cristian Medina assina rescisão contratual e não é mais jogador do Botafogo",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/cristian-medina-assina-rescisao-contratual-nao-mais-jogador-botafogo/",
-      "publicado_em": "2026-12-31T18:33:46-03:00",
-      "texto_completo": true,
-      "texto": "Tem mais jogador saindo do Botafogo. Segundo o jornalista Matheus Mandy, o volante Cristian Medina assinou na última quarta-feira (30/12) a rescisão contratual e não é mais jogador do clube.\n\nMedina chegou com bastante expectativa, mas decepcionou em sua passagem pelo Botafogo, com dois gols marcados e uma assistência em 39 jogos (35 como titular).\n\nApesar de ter contrato até 2029, o volante tinha direito de rescindir o vínculo em caso de rebaixamento. Além disso, o Botafogo também não quis pagar US$ 6 milhões para adquirir 50% de seus direitos econômicos.\n\nCristian Medina tem negociações em andamento com o Inter Miami, da MLS, e foi alvo de diversas sondagens, entre elas do River Plate, de um clube da segunda divisão da Inglaterra e do Al-Gharafa, do Catar."
-    },
-    {
       "id": "4bd93cfe0dfb35d6",
       "titulo": "Tiquinho se despede: \"Não nasci Botafogo, mas prometo ser para sempre\"",
       "fonte": "ge",
@@ -358,15 +358,6 @@
       "publicado_em": "2026-12-30T16:25:37-03:00",
       "texto_completo": true,
       "texto": "Jair assinou contrato válido até dezembro de 2028; clube ainda marcará data oficial de apresentação\n\nO Botafogo anunciou, na tarde desta quarta-feira (30), a contratação do volante Jair para a temporada 2027. Aos 32 anos, o jogador assinou contrato válido até dezembro de 2028.\n\nJair havia recebido sondagens de outros clubes do futebol brasileiro, mas a chegada de Rodrigo Caetano ao clube carioca contribuiu para o avanço das negociações. O dirigente trabalhou com o volante durante sua passagem pelo Atlético-MG. A data da apresentação oficial ainda será divulgada pelo Botafogo.\n\nO volante chega ao Botafogo com a missão de ajudar o clube a retornar à elite do futebol nacional após o rebaixamento nesta temporada. Jair reforçará o elenco comandado por Paulo Pezzolano, anunciado como técnico da equipe antes do Natal.\n\nCarreira de Jair\n\nRevelado pelo Internacional, Jair iniciou a carreira profissional após passar pelas categorias de base do clube gaúcho, onde conquistou a Copa do Brasil Sub-20 e dois títulos do Campeonato Gaúcho. Depois de passagens por equipes como Sport e outros clubes do futebol brasileiro, chegou ao Atlético-MG em 2019, onde viveu o período mais vitorioso da carreira.\n\nPelo clube mineiro, foi peça importante nas conquistas do Campeonato Brasileiro e da Copa do Brasil de 2021, além dos títulos estaduais de 2020, 2021 e 2022 e da Supercopa do Brasil de 2022. Na temporada de 2021, também recebeu a Bola de Prata da ESPN como melhor volante do Brasileirão. Em 2023, transferiu-se para o Vasco, onde permaneceu até 2026, antes de acertar com o Botafogo.\n\nClubes como profissional\n\n- 2011: Pedrabranca (RS)\n\n- 2012–2015: Internacional (RS)\n\n- 2017: Rio Verde (GO) – empréstimo\n\n- 2017: Boa Esporte (MG) – empréstimo\n\n- 2018: Veranópolis (RS) – empréstimo\n\n- 2018: Juventude (RS)\n\n- 2018: Sport (PE)\n\n- 2019–2022: Atlético-MG (MG)\n\n- 2023–2026: Vasco da Gama (RJ)\n\n- 2027: Botafogo (RJ)"
-    },
-    {
-      "id": "5d2a6d3781a454d6",
-      "titulo": "Com recorde de vitórias, Luis Castro relembra e compara passagens por Botafogo e Grêmio",
-      "fonte": "ESPN",
-      "url": "https://www.espn.com.br/futebol/artigo/_/id/17688078/recorde-vitorias-luis-castro-relembra-compara-passagens-botafogo-gremio",
-      "publicado_em": "2026-12-30T15:45:53-03:00",
-      "texto_completo": true,
-      "texto": "Luís Castro, com passagens por Botafogo e Grêmio no Brasil, comemora o aniversário de três anos da temporada em que sagrou como o técnico mais vencedor do mundo.\n\nEm 2023, o comandante português conseguiu incríveis 52 triunfos em 75 jogos oficiais. Aquela foi justamente a temporada em que estava no Botafogo. Foram 25 vitórias no clube carioca, até o momento em que decidiu aceitar uma proposta do Al Nassr e rumou para a Arábia Saudita, onde venceu mais 27 vezes à frente do time de Cristiano Ronaldo.\n\nEste número de 52 vitórias nunca foi superado. Pep Guardiola, por exemplo, teve 47 vitórias no ano em que conquistou a tripleta com o Manchester City. Hansi Flick teve 48 triunfos a frente do Barcelona em 2026. Quem chegou mais perto foi Luis Enrique, que venceu 50 vezes com o PSG no ano passado.\n\nLuís Castro participou do Fala a Fonte, no YouTube da ESPN, relembrou e comparou as suas duas passagens no Brasil, tanto pelo Botafogo quanto pelo Grêmio.\n\n“Há um lado comum aos dois trabalhos: uma construção de dois clubes em dificuldades. “O Botafogo precisava por uma reconstrução de infraestrutura e elenco, e o Grêmio debaixo de uma crise financeira, pretendendo reunir seu elenco com a base. No Botafogo, houve tempo para fazer, tive momentos críticos...no futebol brasileiro, se você tem duas derrotas, é crise. Mas no Botafogo houve o tempo necessário para erguer tudo aquilo que queríamos fazer. Havia um objetivo claro: ser campeão em três temporadas e disputar a final da Libertadores O Artur Jorge conseguiu ser campeão. Eu estive em outro tempo, de reconstrução, ele esteve no de títulos”, disse Luís Castro.\n\n“No Grêmio, eu também acho que as coisas foram conseguidas. O Renato termina a temporada em uma final da Copa (do Brasil), fora do Z-4. Portanto, com objetivos cumpridos. Eu tinha objetivo de rentabilizar meninos da base, conseguimos (Luís Castro citou Gabriel Mec e Viery como jovens que foram vendidos). Ganhar o Gauchão, conseguimos. Na Copa do Brasil estávamos na semifinal, o Renato levou à final. Além de permanecer na Série A, conseguiu ir à Libertadores. Esses são os fatos. Agora, não me preocupo como as pessoas me olham, me preocupo muito mais como me olho. O que me interessa é levar o clube aos objetivos. Nem sempre conseguimos cumprir o que os outros esperam de nós”, completou.\n\nLuís Castro deixou o Grêmio em setembro, depois de uma derrota para o Vasco. Desde então, admite que recebeu algumas propostas, mas não acerto com nenhum clube.\n\n“Na saída do Grêmio, a decisão foi clara: parar para refletir e tomar a melhor decisão. Tem tido situações para decidirmos, mas a decisão tem sido não voltar ao trabalho e fazer somente no próximo ano. É isso o que faremos”, disse."
     }
   ]
 }
