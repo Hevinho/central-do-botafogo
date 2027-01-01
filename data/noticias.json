@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2027-01-01T09:00:29.858759-03:00",
+  "atualizado_em": "2027-01-01T09:45:33.911058-03:00",
   "contagem_fontes": {
     "ge": 12,
     "O Globo": 3,
@@ -8,6 +8,33 @@
     "Lance!": 7
   },
   "noticias": [
+    {
+      "id": "e58dbdd5f65f23f3",
+      "titulo": "Botafogo anuncia a contratação do diretor Rodrigo Caetano",
+      "fonte": "ge",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/01/botafogo-anuncia-a-contratacao-do-diretor-rodrigo-caetano.ghtml",
+      "publicado_em": "2027-01-01T09:40:35.275000-03:00",
+      "texto_completo": true,
+      "texto": "O Botafogo anunciou, nesta sexta-feira, a contratação do diretor Rodrigo Caetano para ser o novo executivo de futebol. O ex-coordenador executivo das seleções masculinas, que não teve o contrato renovado pela Confederação Brasileira de Futebol (CBF), vai ser o nome forte para chefiar a reestruturação do departamento alvinegro.\n\nRodrigo Caetano iniciou o trabalho no Botafogo antes mesmo de ser anunciado oficialmente. O dirigente participa ativamente de reuniões sobre o planejamento para 2027, com envolvimento em movimentações no mercado.\n\nQuem tocou as negociações foi Gabriel de Alba, empresário mexicano que é o novo investidor da SAF alvinegra. Nos últimos dias, Rodrigo Caetano pediu mais informações sobre o clube carioca. Na sexta, o dirigente e Gabriel de Alba se reuniram mais uma vez de forma virtual.\n\nO nome do dirigente sempre agradou internamente, mas o vínculo com a CBF afastou Rodrigo do Botafogo anteriormente. Com a saída da entidade, ele voltou à pauta alvinegra."
+    },
+    {
+      "id": "6a69f8164a081805",
+      "titulo": "Meia do Botafogo, Ziyech é especulado em clubes do Cazaquistão, mas valores assustam",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-ziyech-alvo-clube-cazaquistao-valores-assustam/",
+      "publicado_em": "2027-01-01T09:35:00-03:00",
+      "texto_completo": true,
+      "texto": "O futuro de Hakim Ziyech segue sendo alvo de especulações ao redor do planeta. Após Rússia, Marrocos e Belarus, o meia do Botafogo agora está sendo oferecido a clubes do Cazaquistão, segundo o portal cazaque “AS News”.\n\nUm dos clubes que recebeu o nome de Ziyech foi o Okzhetpes, quarto colocado na última Premier League do Cazaquistão. No entanto, a pedida salarial foi considerada alta demais e as conversas não avançaram.\n\nA reportagem citou também a mesma situação acontecendo com o ML Vitebsk, de Belarus, quando Ziyech teria pedido um salário na casa dos US$ 150 mil (cerca de R$ 860 mil).\n\nZiyech tem contrato com o Botafogo até dezembro de 2028, mas sua permanência para a Série B é considerada improvável. O marroquino fez apenas nove jogos com a camisa alvinegra, sem gols ou assistências."
+    },
+    {
+      "id": "d64db46295ca6402",
+      "titulo": "Botafogo em 2027: quando time volta e os primeiros jogos da temporada",
+      "fonte": "ESPN",
+      "url": "https://www.espn.com.br/futebol/botafogo/artigo/_/id/17679098/botafogo-calendario-quando-volta-primeiros-jogos-temporada-2027",
+      "publicado_em": "2027-01-01T09:00:11-03:00",
+      "texto_completo": true,
+      "texto": "Pouco mais de um mês depois de ter sido rebaixado no Campeonato Brasileiro, o Botafogo inicia a temporada 2027. A estreia será contra o Sampaio Corrêa, entre os dias 13 e 14 de janeiro, pelo Campeonato Carioca.\n\nNa primeira fase do Estadual, o Botafogo fará dois clássicos: contra Vasco (20 ou 21 de janeiro) e Flamengo (30 ou 31 de janeiro).\n\nAlém do Estadual, o Fogão tem outros dois torneios em 2027: a Copa do Brasil e a Série B do Brasileirão.\n\nPor conta do rebaixamento, o Botafogo entra na segunda fase da Copa do Brasil. Já o início da Série B está previsto para o fim de março.\n\nVeja a tabela de jogos do Botafogo em 2027:\n\n13 ou 14/01 - Botafogo x Sampaio Corrêa - Campeonato Carioca\n\n16 ou 17/01 - Botafogo x Bangu - Campeonato Carioca\n\n20 ou 21/01 - Vasco x Botafogo - Campeonato Carioca\n\n23 ou 24/01 - Nova Iguaçu x Botafogo - Campeonato Carioca\n\n30 ou 31/01 - Botafogo x Flamengo - Campeonato Carioca\n\n06 ou 07/02 - Volta Redonda x Botafogo - Campeonato Carioca"
+    },
     {
       "id": "db947cd49fb539ed",
       "titulo": "Confiança de Gabriel de Alba, valorização salarial e ódio a vazamentos: o início do ‘detalhista’ Rodrigo Caetano no Botafogo",
@@ -19,7 +46,7 @@
     },
     {
       "id": "a87b78444fbbf5a4",
-      "titulo": "Quais são os desejos do Botafogo para 2027?",
+      "titulo": "Quais são os desejos do Botafogo para 2027? Veja lista de pendências para a temporada",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/01/quais-sao-os-desejos-do-botafogo-para-2027-veja-lista-de-pendencias-para-a-temporada.ghtml",
       "publicado_em": "2027-01-01T04:00:00.766000-03:00",
@@ -54,13 +81,13 @@
       "texto": "Argentino de 25 anos chega ao Glorioso com vínculo de uma temporada e opção de compra\n\nO Botafogo anunciou nesta quinta-feira (31) a contratação do lateral-esquerdo Gastón Benedetti, de 25 anos, que pertence ao Estudiantes, da Argentina. O defensor chega ao Glorioso por empréstimo de uma temporada, com possibilidade de compra ao término do vínculo, e será reforço da equipe para 2027.\n\nRevelado pelo próprio Estudiantes, Benedetti construiu sua trajetória profissional no futebol argentino. O lateral chegou ao clube ainda aos 11 anos e passou pelas categorias de base antes de alcançar a equipe principal. Aos 21, também teve uma experiência por empréstimo no Guillermo Brown, da Argentina.\n\nPassagem com títulos no Estudiantes\n\nA primeira temporada de destaque no time profissional foi em 2023. Naquele ano, disputou 42 partidas, participou diretamente de seis gols e conquistou a Copa Argentina. O desempenho também rendeu uma convocação para a Seleção Argentina Sub-23, pela qual participou de amistosos.\n\nNos anos seguintes, Benedetti ampliou a lista de conquistas pelo Estudiantes. Em 2024 e 2025, foi bicampeão do Campeonato Argentino e do Trofeo de Campeones.\n\nNa última temporada, o lateral voltou a levantar uma taça com a equipe argentina, desta vez na Supercopa Argentina. Também participou da campanha que terminou com o vice-campeonato da Libertadores. Ao longo do ano, entrou em campo 38 vezes e distribuiu quatro assistências.\n\nNo total, Benedetti soma aproximadamente 150 partidas pelo Estudiantes. Agora, o argentino terá sua primeira experiência no futebol brasileiro ao defender o Botafogo a partir de 2027. O clube ainda divulgará os detalhes da coletiva de apresentação do jogador."
     },
     {
-      "id": "4e0c18605d735239",
-      "titulo": "Bota anuncia a contratação do lateral-esquerdo Benedetti",
-      "fonte": "ge",
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/31/botafogo-anuncia-a-contratacao-do-lateral-esquerdo-benedetti-ex-estudiantes.ghtml",
-      "publicado_em": "2026-12-31T21:03:57.389000-03:00",
+      "id": "3996b6e85201a3c6",
+      "titulo": "Botafogo anuncia as contratações de Ademir e do argentino Benedetti",
+      "fonte": "O Globo",
+      "url": "https://oglobo.globo.com/esportes/futebol/botafogo/noticia/2026/12/31/botafogo-anuncia-as-contratacoes-de-ademir-e-do-argentino-benedetti.ghtml",
+      "publicado_em": "2026-12-31T21:30:30.286000-03:00",
       "texto_completo": true,
-      "texto": "O Botafogo anunciou a contratação do lateral-esquerdo Gastón Benedetti. O ex-jogador do Estudiantes, titular no clube argentino, chega por empréstimo até 2027. O clube carioca vai pagar US$ 150 mil (R$ 851 mil) pela transação.\n\nNos últimos dias, o Botafogo anunciou o volante Jair, o centroavante Túlio Eduardo e o meia Mateo Peralta. Nesta quinta-feira, o clube carioca também oficializou a contratação do atacante Ademir, ex-Bahia.\n\nO Botafogo tem duas possibilidades de adquirir os direitos de Benedetti. São elas:\n\n- Opção de comprar o lateral por US$ 1,8 milhão até novembro de 2027\n\n- Obrigação de comprar o lateral por US$ 1,5 milhão em caso de acesso à Série A\n\nBenedetti foi oferecido por intermediários e agradou ao departamento de futebol do Botafogo. Além do Peñarol, o Coritiba tentou contratá-lo. Benedetti foi titular do Estudiantes em 2026, ano que terminou com o vice-campeonato da Conmebol Libertadores e a conquista da Supercopa Argentina. Foram 38 partidas e quatro assistências.\n\nO defensor argentino foi revelado pelo clube de La Plata. Estreou profissionalmente no Guillermo Brown, em 2022, quando foi emprestado. Voltou em 2023 e desde então é peça titular da equipe vice-campeão continental de 2026.\n\nConquistou a Copa Argentina (2023), a Copa de la Liga (2024) e o clausura do Campeonato Argentino em 2025. São 150 partidas, com cinco gols e dez assistências. A contratação de Benedetti é uma forma de o Botafogo se antecipar a uma possível saída do capitão e ídolo Alex Telles nesta janela."
+      "texto": "Com o atacante e o lateral-esquerdo, alvinegro chega a cinco reforços até o momento para a temporada 2027\n\nPor O Globo — Rio de Janeiro\n\nAtualizado\n\nNo apagar das luzes de 2026, o Botafogo fechou com mais dois jogadores para a temporada 2027. Nesta quinta-feira (31/12), o clube anunciou as contratações do lateral-esquerdo argentino Benedetti, que estava no Estudiantes-ARG, e do atacante Ademir, ex-América-MG, Atlético-MG e Bahia, time que defendeu nesta temporada.\n\nBenedetti, de 25 anos e vice-campeão da Libertadores, chega por empréstimo de um ano, com possibilidade de compra após o período. Já Ademir, de 31, foi contratado em definitivo, com vínculo até o fim de 2028. Segundo o comunicado do Botafogo, as apresentações de ambos \"serão divulgadas em breve\".\n\nCom Benedetti e Ademir, o Botafogo até o momento contratou cinco jogadores. Na quarta-feira, dia 30, o alvinegro anunciou os acertos com o volante Jair, o meia uruguaio Mateo Peralta e o atacante Túlio Eduardo.\n\nPor outro lado, o Botafogo não renovou o contrato de cinco jogadores: os atacantes Tiquinho Soares e Júnior Santos; os volantes Allan e Edenílson — já foi anunciado pelo Juventude —; e o lateral-esquerdo Marçal."
     },
     {
       "id": "6daa34aa2d1d693f",
@@ -88,15 +115,6 @@
       "publicado_em": "2026-12-31T20:35:55-03:00",
       "texto_completo": true,
       "texto": "O Botafogo segue anunciado contratações. A poucas horas da virada para 2027, o clube confirmou a chegada do atacante Ademir, de 31 anos, que estava no Bahia e assina contrato até o fim de 2028.\n\nCarinhosamente conhecido como “Fumacinha”, Ademir é o quarto reforço anunciado pelo clube, após Jair, Mateo Peralta e Túlio Eduardo. O atacante é um desejo antigo do clube e agora chega sem custos.\n\nAdemir teria seu contrato renovado pelo Bahia por ter atingido metas desportivas, mas abriu mão de mais um ano de vínculo para topar o desafio de se juntar ao Mais Tradicional.\n\nO atacante canhoto costuma atuar pelo lado direito e já trabalhou com o executivo Rodrigo Caetano no Atlético-MG, clube pelo qual foi campeão da Supercopa de 2022 e do Campeonato Mineiro daquele ano.\n\nVeja o anúncio oficial de Ademir:\n\nNesta quinta-feira (31), o Botafogo anuncia a contratação do atacante Ademir, que atuava no Bahia. Aos 31 anos, o atleta soma experiência no futebol brasileiro e reforçará o alvinegro em 2027. O contrato defenitivo vai até 31 de dezembro de 2028.\n\nInformações sobre a apresentação oficial serão divulgadas em breve.\n\nConheça mais sobre o atacante:\n\nNascido em São Paulo, Ademir se tornou profissional no Patrocinense, de Minas Gerais, em 2015. No mesmo período, teve passagens por empréstimo por Andraus, Jaraguá e Nacional (SP).\n\nEm 2018, chegou ao América Mineiro e ganhou notoriedade no cenário nacional. Foi o artilheiro da equipe na Série B em 2020, com 13 gols em , mesmo ano em que também ajudou o time a chegar a semifinal da Copa do Brasil. Na sequência, foi peça importante para o Coelho no Brasileirão, com 13 gols e 3 assistências, classificando a equipe para Libertadores pela primeira vez.\n\nAinda no futebol mineiro, Ademir foi contratado pelo Atlético Mineiro e conquistou os títulos da Supercopa do Brasil 2022 e Campeonato Mineiro 2022.\n\nEntre 2023 e 2026, o atacante defendeu o Bahia, com quase 200 jogos disputados e mais de 40 participações em gols. Destacado pela sua velocidade no setor ofensivo, Ademir ajudou o Esquadrão de Aço nas conquistas do tricampeonato Baiano (2023, 2025 e 2026) e na Copa do Nordeste (2025). Agora, chega ao Botafogo para somar com o elenco Glorioso!\n\nBem-vindo, Ademir!\n\nFICHA TÉCNICA\n\nNome: Ademir Silva Santos Junior\n\nIdade: 31 anos\n\nData de nascimento: 16/02/1995\n\nCLUBES\n\n2013: Uberlândia (Sub-20) – BRA\n\n2014–2015: Patrocinense – BRA\n\n2016: Andraus – BRA (empréstimo)\n\n2017: Patrocinense – BRA\n\n2017: Jaraguá – BRA (empréstimo)\n\n2017: Nacional – BRA (empréstimo)\n\n2018: Patrocinense – BRA\n\n2018–2021: América-MG – BRA\n\n2022–2023: Atlético-MG – BRA\n\n2023–2026: Bahia – BRA\n\n2027: Botafogo – BRA"
-    },
-    {
-      "id": "d3cfe41daaab0a1b",
-      "titulo": "Botafogo anuncia contratação de Ademir, ex-atacante do Bahia",
-      "fonte": "ge",
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/31/botafogo-anuncia-contratacao-de-ademir-ex-atacante-do-bahia.ghtml",
-      "publicado_em": "2026-12-31T20:34:26.054000-03:00",
-      "texto_completo": true,
-      "texto": "O Botafogo anunciou a contratação do atacante Ademir, de 31 anos. O jogador havia atingido metas para renovar automaticamente com o Bahia, mas foi liberado sem custos por não estar nos planos do departamento de futebol tricolor. O contrato se estende até o fim de 2028.\n\nA diretoria do Bahia explicou ao jogador que ele não teria muitos minutos na próxima temporada. A partir dessa posição, Ademir entendeu que seria melhor abrir mão do contrato mesmo com a renovação automática garantida.\n\nO atacante então passou a buscar um novo clube e entrou na mira do Botafogo, que reformula o elenco para disputar a Série B. Nos últimos dias, a SAF carioca anunciou também o volante Jair, o centroavante Túlio Eduardo e o meia uruguaio Mateo Peralta.\n\nAdemir chegou ao Bahia em 2023 e fez parte da primeira leva de contratações do clube sob a gestão do Grupo City. O clube baiano pagou US$ 2,5 milhões (R$ 14 milhões na cotação atual) para tirar o atacante do Atlético-MG. Em quatro temporadas, ele entrou em campo 188 vezes, marcou 20 gols e deu 27 assistências."
     },
     {
       "id": "3e8f279ee5d2602b",
@@ -198,15 +216,6 @@
       "texto": "Contratado pelo Botafogo até dezembro de 2030 e anunciado oficialmente nesta quarta-feira (30/12), Mateo Peralta celebrou o acerto com o clube. Em um vídeo divulgado pelo Glorioso, o uruguaio destacou a alegria com o novo passo na carreira.\n\n– Olá, família Botafogo. Eu sou Mateo Peralta, tenho 20 anos e sou o novo meia-atacante do Botafogo. Quando eu soube que tinha a possibilidade de vir ao Botafogo, nem pensei das vezes. É um clube muito grande aqui no Brasil, a infraestrutura que tem é um espetáculo. Estou super feliz por estar aqui e estou realizando um sonho – afirmou Mateo Peralta.\n\n– Quero dizer à torcida do Botafogo que da minha parte vai ter muito compromisso, muito trabalho, muita entrega. Que ela fique tranquila, que vamos dar o nosso melhor para subir a equipe para onde merece. Vamos, Botafogo! – completou.\n\nPeralta chega ao Botafogo após passagem pelo Danubio. O clube alvinegro pagou US$ 200 mil (R$ 1,1 milhão) para o jogador de forma imediata, adquirindo 70% dos direitos econômicos."
     },
     {
-      "id": "9535f03b23ae943e",
-      "titulo": "Botafogo divulga lista de inscritos para a Copa São Paulo de Juniores",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-divulga-lista-inscritos-copa-sao-paulo-2027/",
-      "publicado_em": "2026-12-31T12:40:51-03:00",
-      "texto_completo": true,
-      "texto": "O Botafogo divulgou nesta quinta-feira (31/12) a lista de 30 jogadores inscritos na Copa São Paulo de Juniores de 2027, sem nenhum atleta nascido em 2006, último ano permitido na competição.\n\nNa relação para a Copinha há também jogadores que estão no elenco que vai disputar as rodadas iniciais do Campeonato Carioca sob o comando de Rodrigo Bellão, como Riquelme, Caio Valle, Wallace Davi e Juninho.\n\nO elenco dirigido pelo técnico Rodrigo Aragonez conta ainda com atletas que se destacaram no sub-17 em 2026, como o goleiro Bruninho Samudio, o lateral-direito Luiz Alberto e o meia Pedro Pit.\n\nO Botafogo está no Grupo 13, ao lado de Comercial-SP, QFC (RN) e Capivariano, adversário da estreia, no próximo domingo (3/1), às 21h, no Estádio Palma Travassos, em Ribeirão Preto.\n\nLista de inscritos do Botafogo para a Copinha-2027:\n\nGoleiros: João Victor, Matheus Lima e Bruno\n\nZagueiros: Marcelo Maurício, Pedro Paulo, Riquelme, Herick e Luigi\n\nLaterais: Rogério, Gustavo Xisto e Luiz Alberto\n\nMeio-campistas: Victor Hugo, Miguel Caldas, Arthur Novaes, Pedro Pit, Caio Valle, Victor Michell e Wallace Davi\n\nAtacantes: Arthur Izaque, Martín Caetano, Felipe Januário, Iago Reis, Vitinho, Ivan Molina, Juninho, William, Felipe Biro, Cauã Machado, Gustavo Santiago e Bernardo Germano"
-    },
-    {
       "id": "c4d289e858732687",
       "titulo": "Com Bruno Samudio, Botafogo divulga lista de inscritos na Copinha 2027",
       "fonte": "ge",
@@ -289,21 +298,12 @@
     },
     {
       "id": "fff17c81f1dc1b9b",
-      "titulo": "Botafogo anuncia contratação de joia uruguaia como segundo reforço para 2027",
+      "titulo": "Botafogo anuncia contratação de joia uruguaia para 2027",
       "fonte": "Lance!",
       "url": "https://www.lance.com.br/botafogo/botafogo-anuncia-contratacao-de-joia-uruguaia-como-segundo-reforco-para-2027.html",
       "publicado_em": "2026-12-30T18:10:52-03:00",
       "texto_completo": true,
-      "texto": "Meia-atacante Mateo Peralta, de 20 anos, estava no Danubio e assinou contrato com o Alvinegro até dezembro de 2030\n\nO Botafogo anunciou nesta quarta-feira (30) a contratação do meia-atacante Mateo Peralta, de 20 anos, como segundo reforço para a temporada de 2027. O uruguaio estava no Danubio, do Uruguai, e assinou contrato com o clube carioca até dezembro de 2030.\n\nA chegada do jogador acontece após o anúncio do volante Jair, primeiro reforço confirmado pelo Alvinegro para o próximo ano, quando a equipe disputará a Série B do Campeonato Brasileiro.\n\nPeralta já tinha um acordo encaminhado com o Botafogo desde outubro, quando assinou um pré-contrato. Inicialmente, o jogador chegaria ao clube apenas após o término de seu vínculo com o Danubio, em março de 2027. No entanto, as partes chegaram a um acordo para antecipar a transferência.\n\nConheça Mateo Peralta, novo reforço do Botafogo\n\nNascido em Montevidéu, Mateo Gabriel Peralta Píriz iniciou sua trajetória no futebol nas categorias de base do Nacional, onde atuou entre o Sub-14 e o Sub-16. No fim de 2022, transferiu-se para o Danubio, clube pelo qual concluiu sua formação e estreou profissionalmente em fevereiro de 2024.\n\nAo longo de sua passagem pela equipe uruguaia, o meia-atacante disputou 100 partidas. Na última temporada, foram oito gols marcados em 39 jogos.\n\nO jogador também acumula convocações para as seleções de base do Uruguai. Peralta disputou o Sul-Americano Sub-17, em 2023, e o Sul-Americano Sub-20, em 2025, competição na qual contribuiu com uma assistência em sete partidas.\n\nA partir de 2027, o uruguaio passará a integrar o elenco profissional do Botafogo. Além de Jair e Peralta, o clube também tem encaminhadas as contratações de Benedetti, Ademir e Túlio Eduardo para a próxima temporada."
-    },
-    {
-      "id": "b3f6149458fb7450",
-      "titulo": "Botafogo anuncia a contratação do meia uruguaio Mateo Peralta, ex-Danubio",
-      "fonte": "O Globo",
-      "url": "https://oglobo.globo.com/esportes/futebol/botafogo/noticia/2026/12/30/botafogo-anuncia-a-contratacao-do-meia-uruguaio-mateo-peralta-ex-danubio.ghtml",
-      "publicado_em": "2026-12-30T18:01:11.825000-03:00",
-      "texto_completo": true,
-      "texto": "Volante Jair havia sido oficializado antes\n\nPor Redação do GLOBO — Rio de Janeiro\n\nAtualizado\n\nPintou o segundo reforço do Botafogo para 2027. Depois do volante Jair, o clube anunciou a contratação do meio-campista uruguaio Mateo Peralta, ex-Danubio. O contrato foi assinado por quatro temporadas, ou seja, até dezembro de 2030.\n\nAos 20 anos, Peralta chega ao Botafogo credenciado por passagens nas categorias de base da seleção uruguaia sub-17 e sub-20.\n\nEm 2026, Mateo Peralta fez 39 partidas e anotou oito gols pelo Danubio.\n\nAlém dele, o Botafogo também já encaminhou as contratações do lateral argentino Benedetti, ex-Estudiantes, do atacante Ademir, que estava no Bahia, e do centroavante Tulio Eduardo, da Chapecoense."
+      "texto": "Botafogo anuncia contratação de joia uruguaia como segundo reforço para 2027\n\nMeia-atacante Mateo Peralta, de 20 anos, estava no Danubio e assinou contrato com o Alvinegro até dezembro de 2030\n\nO Botafogo anunciou nesta quarta-feira (30) a contratação do meia-atacante Mateo Peralta, de 20 anos, como segundo reforço para a temporada de 2027. O uruguaio estava no Danubio, do Uruguai, e assinou contrato com o clube carioca até dezembro de 2030.\n\nA chegada do jogador acontece após o anúncio do volante Jair, primeiro reforço confirmado pelo Alvinegro para o próximo ano, quando a equipe disputará a Série B do Campeonato Brasileiro.\n\nPeralta já tinha um acordo encaminhado com o Botafogo desde outubro, quando assinou um pré-contrato. Inicialmente, o jogador chegaria ao clube apenas após o término de seu vínculo com o Danubio, em março de 2027. No entanto, as partes chegaram a um acordo para antecipar a transferência.\n\nConheça Mateo Peralta, novo reforço do Botafogo\n\nNascido em Montevidéu, Mateo Gabriel Peralta Píriz iniciou sua trajetória no futebol nas categorias de base do Nacional, onde atuou entre o Sub-14 e o Sub-16. No fim de 2022, transferiu-se para o Danubio, clube pelo qual concluiu sua formação e estreou profissionalmente em fevereiro de 2024.\n\nAo longo de sua passagem pela equipe uruguaia, o meia-atacante disputou 100 partidas. Na última temporada, foram oito gols marcados em 39 jogos.\n\nO jogador também acumula convocações para as seleções de base do Uruguai. Peralta disputou o Sul-Americano Sub-17, em 2023, e o Sul-Americano Sub-20, em 2025, competição na qual contribuiu com uma assistência em sete partidas.\n\nA partir de 2027, o uruguaio passará a integrar o elenco profissional do Botafogo. Além de Jair e Peralta, o clube também tem encaminhadas as contratações de Benedetti, Ademir e Túlio Eduardo para a próxima temporada."
     },
     {
       "id": "a5e8eb4019ce25d8",
@@ -315,15 +315,6 @@
       "texto": "Volante teve passagem pelo Cruz-Maltino marcada por boas atuações e lesões\n\nO Botafogo anunciou, nesta quarta-feira (30), a contratação do volante Jair como primeiro reforço para a próxima temporada. A movimentação, no entanto, também repercutiu entre os torcedores do Vasco, ex-clube do jogador. Nas redes sociais, os vascaínos lamentaram a saída do camisa 8, mas aproveitaram a oportunidade para desejar sucesso ao volante em sua nova etapa da carreira.\n\nJair chegou ao Vasco em 2023 e teve uma passagem marcada por boas atuações, embora tenha enfrentado problemas físicos que o afastaram dos gramados por um longo período. Apesar das lesões, sua experiência e qualidade técnica fizeram com que o jogador continuasse sendo visto como uma opção importante para o elenco cruz-maltino.\n\nAntes de acertar com o Botafogo, Jair chegou a receber uma proposta de renovação contratual do Vasco, mas não aceitou os termos apresentados pelo clube. Diante do impasse, as partes optaram por encerrar o vínculo, que durou três temporadas, e o volante ficou livre para definir seu futuro. Veja algumas reações dos vascaínos:\n\nJair também havia recebido sondagens de outros clubes do futebol brasileiro, mas a chegada de Rodrigo Caetano ao Botafogo contribuiu para o avanço das negociações. O dirigente já havia trabalhado com o volante durante sua passagem pelo Atlético-MG. A data da apresentação oficial do jogador ainda será divulgada pelo clube alvinegro.\n\nCarreira de Jair\n\nRevelado pelo Internacional, Jair iniciou a carreira profissional após passar pelas categorias de base do clube gaúcho, onde conquistou a Copa do Brasil Sub-20 e dois títulos do Campeonato Gaúcho. Depois de passagens por equipes como Sport e outros clubes do futebol brasileiro, chegou ao Atlético-MG em 2019, onde viveu o período mais vitorioso da carreira.\n\nPelo clube mineiro, foi peça importante nas conquistas do Campeonato Brasileiro e da Copa do Brasil de 2021, além dos títulos estaduais de 2020, 2021 e 2022 e da Supercopa do Brasil de 2022. Na temporada de 2021, também recebeu a Bola de Prata da ESPN como melhor volante do Brasileirão. Em 2023, transferiu-se para o Vasco, onde permaneceu até 2026, antes de acertar com o Botafogo.\n\nClubes como profissional\n\n- 2011: Pedrabranca (RS)\n\n- 2012–2015: Internacional (RS)\n\n- 2017: Rio Verde (GO) – empréstimo\n\n- 2017: Boa Esporte (MG) – empréstimo\n\n- 2018: Veranópolis (RS) – empréstimo\n\n- 2018: Juventude (RS)\n\n- 2018: Sport (PE)\n\n- 2019–2022: Atlético-MG (MG)\n\n- 2023–2026: Vasco da Gama (RJ)\n\n- 2027: Botafogo (RJ)"
     },
     {
-      "id": "67376313a53b1fe9",
-      "titulo": "Botafogo anuncia volante Jair, ex-Vasco e Atlético-MG, como primeiro reforço para 2027; veja os detalhes",
-      "fonte": "ESPN",
-      "url": "https://www.espn.com.br/futebol/botafogo/artigo/_/id/17688625/botafogo-anuncia-jair-ex-vasco-atletico-mg-primeiro-reforco-2027-veja-detalhes",
-      "publicado_em": "2026-12-30T16:53:34-03:00",
-      "texto_completo": true,
-      "texto": "No penúltimo dia do ano, o Botafogo anunciou o seu primeiro reforço para 2027. Livre no mercado após não renovar com o Vasco, o volante Jair foi oficializado pelo Glorioso.\n\nDesde 2023 no rival carioca, Jair assinou contrato válido até dezembro de 2028 com o Botafogo, que nos últimos dias anunciou Paulo Pezzolano como técnico para a próxima temporada.\n\nRevelado pelo Internacional, o volante de 32 anos ganhou destaque com a camisa do Atlético-MG, onde foi campeão do Brasileirão e da Copa do Brasil em 2021.\n\nNo Vasco, Jair teve um bom começo no clube, porém, perdeu espaço no time por conta de lesões sérias, quase que em sequência, no joelho. Em 2026, o atleta disputou apenas 15 partidas.\n\nO Botafogo ainda não informou quando será a data da apresentação do jogador, que é a primeira novidade para o time, que disputará a Série B em 2027."
-    },
-    {
       "id": "49b796ebca8878f8",
       "titulo": "Botafogo acerta contratação de reforço para disputa da Série B",
       "fonte": "Lance!",
@@ -331,6 +322,15 @@
       "publicado_em": "2026-12-30T16:25:37-03:00",
       "texto_completo": true,
       "texto": "Jair assinou contrato válido até dezembro de 2028; clube ainda marcará data oficial de apresentação\n\nO Botafogo anunciou, na tarde desta quarta-feira (30), a contratação do volante Jair para a temporada 2027. Aos 32 anos, o jogador assinou contrato válido até dezembro de 2028.\n\nJair havia recebido sondagens de outros clubes do futebol brasileiro, mas a chegada de Rodrigo Caetano ao clube carioca contribuiu para o avanço das negociações. O dirigente trabalhou com o volante durante sua passagem pelo Atlético-MG. A data da apresentação oficial ainda será divulgada pelo Botafogo.\n\nO volante chega ao Botafogo com a missão de ajudar o clube a retornar à elite do futebol nacional após o rebaixamento nesta temporada. Jair reforçará o elenco comandado por Paulo Pezzolano, anunciado como técnico da equipe antes do Natal.\n\nCarreira de Jair\n\nRevelado pelo Internacional, Jair iniciou a carreira profissional após passar pelas categorias de base do clube gaúcho, onde conquistou a Copa do Brasil Sub-20 e dois títulos do Campeonato Gaúcho. Depois de passagens por equipes como Sport e outros clubes do futebol brasileiro, chegou ao Atlético-MG em 2019, onde viveu o período mais vitorioso da carreira.\n\nPelo clube mineiro, foi peça importante nas conquistas do Campeonato Brasileiro e da Copa do Brasil de 2021, além dos títulos estaduais de 2020, 2021 e 2022 e da Supercopa do Brasil de 2022. Na temporada de 2021, também recebeu a Bola de Prata da ESPN como melhor volante do Brasileirão. Em 2023, transferiu-se para o Vasco, onde permaneceu até 2026, antes de acertar com o Botafogo.\n\nClubes como profissional\n\n- 2011: Pedrabranca (RS)\n\n- 2012–2015: Internacional (RS)\n\n- 2017: Rio Verde (GO) – empréstimo\n\n- 2017: Boa Esporte (MG) – empréstimo\n\n- 2018: Veranópolis (RS) – empréstimo\n\n- 2018: Juventude (RS)\n\n- 2018: Sport (PE)\n\n- 2019–2022: Atlético-MG (MG)\n\n- 2023–2026: Vasco da Gama (RJ)\n\n- 2027: Botafogo (RJ)"
+    },
+    {
+      "id": "3d39b23349dd40ef",
+      "titulo": "Botafogo anuncia a contratação do volante Jair, ex-Vasco",
+      "fonte": "ge",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/30/botafogo-anuncia-a-contratacao-de-jair.ghtml",
+      "publicado_em": "2026-12-30T16:10:36.887000-03:00",
+      "texto_completo": true,
+      "texto": "O Botafogo anunciou, nesta quarta-feira, a contratação do volante Jair, campeão do Brasileiro, da Copa do Brasil e do Campeonato Mineiro com o Atlético-MG em 2021. O jogador de 32 anos, vindo do rival Vasco, chega ao clube sem custos por estar livre no mercado. O contrato firmado com o Botafogo se estende por duas temporadas, até o fim de 2028.\n\nJair recebeu uma proposta de renovação com redução salarial do Vasco, mas não aceitou as condições impostas pelo clube. Ele também recebeu sondagens de Internacional e Grêmio, mas a chegada de Rodrigo Caetano, novo CEO do Botafogo, foi fundamental para a escolha pelo novo clube.\n\nO volante trabalhou com Caetano no Atlético-MG em 2021 e tem boa relação com o dirigente. Ele é esperado no novo clube a partir do ano que vem. A data de apresentação à torcida e à imprensa ainda não foi definida.\n\nO Botafogo também fechou as contratações do meia Mateo Peralta, do atacante Túlio Eduardo, do atacante Ademir, do lateral-esquerdo Benedetti e do técnico Paulo Pezzolano. Veja todas as movimentações do clube no mercado aqui."
     },
     {
       "id": "5d2a6d3781a454d6",
@@ -361,7 +361,7 @@
     },
     {
       "id": "7412533d41879a4c",
-      "titulo": "River Plate aposta em desejo de Montoro em retornar à Argentina por acerto com Botafogo",
+      "titulo": "River aposta em desejo de Montoro em retornar à Argentina",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/30/river-plate-aposta-em-desejo-de-montoro-em-retornar-a-argentina-por-acerto-com-botafogo.ghtml",
       "publicado_em": "2026-12-30T12:11:45.143000-03:00",
