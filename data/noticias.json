@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2027-01-01T17:00:28.045723-03:00",
+  "atualizado_em": "2027-01-01T17:15:25.147307-03:00",
   "contagem_fontes": {
     "ge": 11,
     "O Globo": 3,
@@ -8,6 +8,24 @@
     "Lance!": 6
   },
   "noticias": [
+    {
+      "id": "01cab8b614ae7f2f",
+      "titulo": "Botafogo lamenta morte de Arthur Sales, atacante brasileiro do Mamelodi Sundowns",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-lamenta-morte-arthur-sales-mamelodi-sundowns/",
+      "publicado_em": "2027-01-01T17:11:40-03:00",
+      "texto_completo": true,
+      "texto": "O Botafogo se uniu a diversos outros clubes e entidades e lamentou a morte do atacante Arthur Sales, do Mamelodi Sundows, após sofrer um traumatismo craniano devido a um choque durante um treinamento da equipe.\n\nRevelado nas categorias de base do Vasco, Arthur Sales estava internado devido ao choque de cabeça desde o dia 19 de dezembro, passou por cirurgias e não resistiu, falecendo nesta sexta-feira (1/1).\n\n“O Botafogo lamenta profundamente o falecimento do atleta Arthur Sales, do Mamelodi Sundowns. O Clube manifesta sua solidariedade e deseja força aos familiares e amigos de Arthur neste momento de dor“, publicou o clube alvinegro.\n\nArthur Sales tinha 24 anos e deixa esposa e a filha Maitê, de três anos. O atleta tinha sido vice-campeão da Copa Intercontinental há poucos dias, quando o Mamelodi eliminou o Palmeiras na semifinal e perdeu para o PSG na decisão."
+    },
+    {
+      "id": "0857cd0c513e87d9",
+      "titulo": "Artur negocia com Bahia após adeus ao São Paulo e retorno ao Botafogo",
+      "fonte": "ESPN",
+      "url": "https://www.espn.com.br/futebol/brasileirao/artigo/_/id/17692121/bahia-negocia-artur-atacante-adeus-sao-paulo-retorno-botafogo",
+      "publicado_em": "2027-01-01T16:50:17-03:00",
+      "texto_completo": true,
+      "texto": "Artur Victor, atacante do Botafogo que esteve emprestado ao São Paulo, é alvo do Bahia. De acordo com apuração da ESPN, o Tricolor de Aço fez uma oferta de compra ao clube carioca e negocia a contratação do jogador, que já vestiu a camisa da equipe, em 2019.\n\nOs dois clubes conversam neste momento com o empresário do atleta, que tem bom trânsito com a diretoria do Grupo City, que é responsável pela gestão de futebol da SAF do Bahia, o que pode ajudar a facilitar o negócio a sair do papel.\n\nArtur negociou nas últimas semanas uma permanência no São Paulo. No entanto, o Tricolor do Morumbi, em processo profundo de reformulação e em meio a uma grave crise econômica, não teve condições de seguir com a aquisição do jogador.\n\nNa última temporada, entre Botafogo e São Paulo, Artur realizou 47 partidas, com sete gols marcados e cinco assistências concedidas."
+    },
     {
       "id": "4cac0e02b6f5b366",
       "titulo": "Cristhian Loor rescinde contrato que iria até 2028 e não é mais jogador do Botafogo",
@@ -25,15 +43,6 @@
       "publicado_em": "2027-01-01T15:53:36-03:00",
       "texto_completo": true,
       "texto": "Além do Bahia, o Corinthians também fez uma proposta pelo atacante Artur, que está de volta ao Botafogo após ser emprestado para o São Paulo, informa o “GE”.\n\nOs valores das ofertas não fora divulgados, mas o Botafogo busca uma venda, já que Artur não se encaixa na atual realidade financeira do clube devido ao alto salário.\n\nDe acordo com o “GE”, o Bahia é quem tem negociações avançadas pelo jogador, superando a concorrência do Corinthians.\n\nArtur não ficou no São Paulo porque o clube tricolor não tinha condições de pagar o valor da opção de compra: € 6 milhões (cerca de R$ 36 milhões) por 60% dos direitos econômicos.\n\nCom a camisa do Botafogo, Artur marcou dez gols e deu cinco assistências em 60 partidas."
-    },
-    {
-      "id": "0857cd0c513e87d9",
-      "titulo": "Artur negocia com Bahia após adeus ao São Paulo e retorno ao Botafogo",
-      "fonte": "ESPN",
-      "url": "https://www.espn.com.br/futebol/brasileirao/artigo/_/id/17692121/bahia-negocia-artur-atacante-adeus-sao-paulo-retorno-botafogo",
-      "publicado_em": "2027-01-01T15:47:52-03:00",
-      "texto_completo": true,
-      "texto": "Artur Victor, atacante do Botafogo que esteve emprestado ao São Paulo, é alvo do Bahia. De acordo com apuração da ESPN, o Tricolor de Aço fez uma oferta de compra ao clube carioca e negocia a contratação do jogador, que já vestiu a camisa da equipe, em 2019.\n\nOs dois clubes conversam neste momento com o empresário do atleta, que tem bom trânsito com a diretoria do Grupo City, que é responsável pela gestão de futebol da SAF do Bahia, o que pode ajudar a facilitar o negócio a sair do papel.\n\nArtur negociou nas últimas semanas uma permanência no São Paulo. No entanto, o Tricolor do Morumbi, em processo profundo de reformulação e em meio a uma grave crise econômica, não teve condições de seguir com a aquisição do jogador.\n\nNa última temporada, entre Botafogo e São Paulo, Artur realizou 47 partidas, com sete gols marcados e cinco assistências concedidas."
     },
     {
       "id": "778b42f286b22f12",
@@ -214,15 +223,6 @@
       "publicado_em": "2026-12-31T20:35:55-03:00",
       "texto_completo": true,
       "texto": "O Botafogo segue anunciado contratações. A poucas horas da virada para 2027, o clube confirmou a chegada do atacante Ademir, de 31 anos, que estava no Bahia e assina contrato até o fim de 2028.\n\nCarinhosamente conhecido como “Fumacinha”, Ademir é o quarto reforço anunciado pelo clube, após Jair, Mateo Peralta e Túlio Eduardo. O atacante é um desejo antigo do clube e agora chega sem custos.\n\nAdemir teria seu contrato renovado pelo Bahia por ter atingido metas desportivas, mas abriu mão de mais um ano de vínculo para topar o desafio de se juntar ao Mais Tradicional.\n\nO atacante canhoto costuma atuar pelo lado direito e já trabalhou com o executivo Rodrigo Caetano no Atlético-MG, clube pelo qual foi campeão da Supercopa de 2022 e do Campeonato Mineiro daquele ano.\n\nVeja o anúncio oficial de Ademir:\n\nNesta quinta-feira (31), o Botafogo anuncia a contratação do atacante Ademir, que atuava no Bahia. Aos 31 anos, o atleta soma experiência no futebol brasileiro e reforçará o alvinegro em 2027. O contrato defenitivo vai até 31 de dezembro de 2028.\n\nInformações sobre a apresentação oficial serão divulgadas em breve.\n\nConheça mais sobre o atacante:\n\nNascido em São Paulo, Ademir se tornou profissional no Patrocinense, de Minas Gerais, em 2015. No mesmo período, teve passagens por empréstimo por Andraus, Jaraguá e Nacional (SP).\n\nEm 2018, chegou ao América Mineiro e ganhou notoriedade no cenário nacional. Foi o artilheiro da equipe na Série B em 2020, com 13 gols em , mesmo ano em que também ajudou o time a chegar a semifinal da Copa do Brasil. Na sequência, foi peça importante para o Coelho no Brasileirão, com 13 gols e 3 assistências, classificando a equipe para Libertadores pela primeira vez.\n\nAinda no futebol mineiro, Ademir foi contratado pelo Atlético Mineiro e conquistou os títulos da Supercopa do Brasil 2022 e Campeonato Mineiro 2022.\n\nEntre 2023 e 2026, o atacante defendeu o Bahia, com quase 200 jogos disputados e mais de 40 participações em gols. Destacado pela sua velocidade no setor ofensivo, Ademir ajudou o Esquadrão de Aço nas conquistas do tricampeonato Baiano (2023, 2025 e 2026) e na Copa do Nordeste (2025). Agora, chega ao Botafogo para somar com o elenco Glorioso!\n\nBem-vindo, Ademir!\n\nFICHA TÉCNICA\n\nNome: Ademir Silva Santos Junior\n\nIdade: 31 anos\n\nData de nascimento: 16/02/1995\n\nCLUBES\n\n2013: Uberlândia (Sub-20) – BRA\n\n2014–2015: Patrocinense – BRA\n\n2016: Andraus – BRA (empréstimo)\n\n2017: Patrocinense – BRA\n\n2017: Jaraguá – BRA (empréstimo)\n\n2017: Nacional – BRA (empréstimo)\n\n2018: Patrocinense – BRA\n\n2018–2021: América-MG – BRA\n\n2022–2023: Atlético-MG – BRA\n\n2023–2026: Bahia – BRA\n\n2027: Botafogo – BRA"
-    },
-    {
-      "id": "3e8f279ee5d2602b",
-      "titulo": "Goleiro do Internacional pedido por Pezzolano no Botafogo pode assinar pré-contrato em breve",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/goleiro-internacional-pedido-pezzolano-botafogo-assinar-pre-contrato-breve/",
-      "publicado_em": "2026-12-31T19:52:00-03:00",
-      "texto_completo": true,
-      "texto": "O Botafogo pode ter um trunfo para contratar Filipe Sirio, goleiro de 19 anos do Internacional que é um pedido do técnico Paulo Pezzolano para reforçar o clube alvinegro.\n\nSegundo informações do jornalista Lucas Collar, que cobre o dia a dia do Inter, o goleiro tem contrato até o dia 1º de julho de 2027 e, nos próximos dias, já pode assinar um pré-contrato e sair livre no meio do ano.\n\nFilipe Sirio é uma promessa das divisões de base do Internacional e chegou a ficar no banco de reservas do time profissional em três partidas do Campeonato Brasileiro.\n\nO Botafogo atualmente conta com Gabriel Batista, Warleson e Cléber Lucas para a posição de goleiro."
     },
     {
       "id": "4bd93cfe0dfb35d6",
