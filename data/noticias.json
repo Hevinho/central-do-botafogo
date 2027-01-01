@@ -1,13 +1,22 @@
 {
-  "atualizado_em": "2027-01-01T16:00:26.198765-03:00",
+  "atualizado_em": "2027-01-01T16:15:26.135437-03:00",
   "contagem_fontes": {
     "ge": 11,
     "O Globo": 3,
     "FogãoNET": 15,
-    "ESPN": 3,
+    "ESPN": 4,
     "Lance!": 7
   },
   "noticias": [
+    {
+      "id": "4cac0e02b6f5b366",
+      "titulo": "Cristhian Loor rescinde contrato que iria até 2028 e não é mais jogador do Botafogo",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/cristhian-loor-rescinde-contrato-2028-nao-mais-jogador-botafogo/",
+      "publicado_em": "2027-01-01T16:07:00-03:00",
+      "texto_completo": true,
+      "texto": "Lembra do Cristhian Loor? O goleiro equatoriano de 20 anos não é mais jogador do Botafogo. Ele rescindiu o contrato com o clube na última semana. A informação é do jornalista Matheus Mandy, no X.\n\nO vínculo de Cristhian Loor com o Botafogo era até 2028, mas o final foi antecipado.\n\nO jovem goleiro era considerado uma promessa e teve convocações para a seleção do Equador. No entanto, não se firmou nem no sub-20 do Botafogo e não teve chances no profissional."
+    },
     {
       "id": "d22a2319acd0c82e",
       "titulo": "Além do Bahia, Botafogo tem proposta do Corinthians por Artur",
@@ -18,13 +27,22 @@
       "texto": "Além do Bahia, o Corinthians também fez uma proposta pelo atacante Artur, que está de volta ao Botafogo após ser emprestado para o São Paulo, informa o “GE”.\n\nOs valores das ofertas não fora divulgados, mas o Botafogo busca uma venda, já que Artur não se encaixa na atual realidade financeira do clube devido ao alto salário.\n\nDe acordo com o “GE”, o Bahia é quem tem negociações avançadas pelo jogador, superando a concorrência do Corinthians.\n\nArtur não ficou no São Paulo porque o clube tricolor não tinha condições de pagar o valor da opção de compra: € 6 milhões (cerca de R$ 36 milhões) por 60% dos direitos econômicos.\n\nCom a camisa do Botafogo, Artur marcou dez gols e deu cinco assistências em 60 partidas."
     },
     {
+      "id": "0857cd0c513e87d9",
+      "titulo": "Artur negocia com Bahia após adeus ao São Paulo e retorno ao Botafogo",
+      "fonte": "ESPN",
+      "url": "https://www.espn.com.br/futebol/brasileirao/artigo/_/id/17692121/bahia-negocia-artur-atacante-adeus-sao-paulo-retorno-botafogo",
+      "publicado_em": "2027-01-01T15:47:52-03:00",
+      "texto_completo": true,
+      "texto": "Artur Victor, atacante do Botafogo que esteve emprestado ao São Paulo, é alvo do Bahia. De acordo com apuração da ESPN, o Tricolor de Aço fez uma oferta de compra ao clube carioca e negocia a contratação do jogador, que já vestiu a camisa da equipe, em 2019.\n\nOs dois clubes conversam neste momento com o empresário do atleta, que tem bom trânsito com a diretoria do Grupo City, que é responsável pela gestão de futebol da SAF do Bahia, o que pode ajudar a facilitar o negócio a sair do papel.\n\nArtur negociou nas últimas semanas uma permanência no São Paulo. No entanto, o Tricolor do Morumbi, em processo profundo de reformulação e em meio a uma grave crise econômica, não teve condições de seguir com a aquisição do jogador.\n\nNa última temporada, entre Botafogo e São Paulo, Artur realizou 47 partidas, com sete gols marcados e cinco assistências concedidas."
+    },
+    {
       "id": "778b42f286b22f12",
       "titulo": "Botafogo tem negociações avançadas por transferência do atacante Artur ao Bahia",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/01/botafogo-negocia-a-transferencia-do-atacante-artur-ao-bahia.ghtml",
       "publicado_em": "2027-01-01T15:44:44.578000-03:00",
       "texto_completo": true,
-      "texto": "O Botafogo negocia uma transferência do atacante Artur ao Bahia. O jogador estava emprestado ao São Paulo, mas retornou ao clube carioca neste 1º de janeiro. A negociação seria pela cessão definitiva dos direitos.\n\nO clube carioca está disposto a negociar jogadores devido ao cenário de reestruturação financeira para a Série B. Desta forma, Artur não se encaixa nos atuais moldes orçamentários do Botafogo pelo alto salário. O novo diretor Rodrigo Caetano, anunciado nesta sexta-feira, é quem vai conduzir a reestruturação do futebol alvinegro em 2027.\n\nCaso o negócio por Artur se concretize, o Bahia vencerá a concorrência do Corinthians, que também fez proposta, e do São Paulo, que tentou fazer oferta para manter o atleta.\n\nA negociação foi divulgada primeiramente pela ESPN e confirmada pelo ge. Para ficar com Artur, o São Paulo precisaria ter pagado 6 milhões de euros (R$ 36 milhões), o que não aconteceu. Ele chegou à equipe do Morumbis em março e logo virou titular, com 35 jogos, cinco gols e cinco assistências pelo agora ex-clube.\n\nArtur chegou ao Botafogo em janeiro de 2025, vindo do Zenit, da Rússia. O clube carioca fechou acordo em 10 milhões de euros (R$ 61,9 milhões, à época) e posteriormente sofreu um transfer ban pela dívida junto aos russos na transação. No Botafogo, foram 60 jogos disputados, com dez gols e cinco assistências."
+      "texto": "O Botafogo negocia uma transferência do atacante Artur ao Bahia. O jogador estava emprestado ao São Paulo, mas retornou ao clube carioca neste 1º de janeiro. A negociação seria pela cessão definitiva dos direitos.\n\nO clube carioca está disposto a negociar jogadores devido ao cenário de reestruturação financeira para a Série B. Desta forma, Artur não se encaixa nos atuais moldes orçamentários do Botafogo pelo alto salário. O novo diretor Rodrigo Caetano, anunciado nesta sexta-feira, é quem vai conduzir a reestruturação do futebol alvinegro em 2027.\n\nCaso o negócio por Artur se concretize, o Bahia vencerá a concorrência do Corinthians, que também fez proposta, e do São Paulo, que tentou fazer oferta para manter o atleta.\n\nA negociação foi divulgada primeiramente pela ESPN e confirmada pelo ge. Para ficar com Artur, o São Paulo precisaria ter pagado 6 milhões de euros (R$ 36 milhões), o que não aconteceu.\n\nEle chegou à equipe do Morumbis em março e logo virou titular, se transformando no grande nome do ataque do São Paulo no segundo semestre de 2026. Foram 35 jogos, cinco gols e cinco assistências pelo agora ex-clube.\n\nArtur chegou ao Botafogo em janeiro de 2025, vindo do Zenit, da Rússia. O clube carioca fechou acordo em 10 milhões de euros (R$ 61,9 milhões, à época) e posteriormente sofreu um transfer ban pela dívida junto aos russos na transação. No Botafogo, foram 60 jogos disputados, com dez gols e cinco assistências."
     },
     {
       "id": "e730acb2097055c9",
@@ -205,15 +223,6 @@
       "publicado_em": "2026-12-31T19:52:00-03:00",
       "texto_completo": true,
       "texto": "O Botafogo pode ter um trunfo para contratar Filipe Sirio, goleiro de 19 anos do Internacional que é um pedido do técnico Paulo Pezzolano para reforçar o clube alvinegro.\n\nSegundo informações do jornalista Lucas Collar, que cobre o dia a dia do Inter, o goleiro tem contrato até o dia 1º de julho de 2027 e, nos próximos dias, já pode assinar um pré-contrato e sair livre no meio do ano.\n\nFilipe Sirio é uma promessa das divisões de base do Internacional e chegou a ficar no banco de reservas do time profissional em três partidas do Campeonato Brasileiro.\n\nO Botafogo atualmente conta com Gabriel Batista, Warleson e Cléber Lucas para a posição de goleiro."
-    },
-    {
-      "id": "98080a1c0f7d6adf",
-      "titulo": "Programa vê Botafogo à frente do Internacional na montagem de elenco para a Série B: ‘Vai conseguindo se ajeitar’",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/programa-botafogo-frente-internacional-montagem-elenco-serie-b/",
-      "publicado_em": "2026-12-31T18:40:00-03:00",
-      "texto_completo": true,
-      "texto": "Botafogo e Internacional serão os dois gigantes que terão de passar pela Série B em 2027. O clube gaúcho vem tendo dificuldades no mercado, com a saída de jogadores importantes, enquanto o Glorioso já começou a anunciar contratações. No programa “Central do Mercado”, da GE TV, o jornalista Thiago Benevenutte comparou as duas situações.\n\n– Quando a gente fala em montagem de time, acho que o Inter sai bem atrás. A gente viu o Botafogo se movimentando, claro que estamos em dezembro ainda, a janela ainda fica aberta durante um bom tempo, mas olhando para o que o Botafogo está fazendo, e é inevitável comparar, porque só são duas vagas diretas, a situação do Inter é mais complicada, a gente não consegue nem montar um campinho imaginário desse time do Inter para um ano tão difícil como esse – afirmou Benevenutte.\n\n– O Botafogo a gente já sabe que está contratando o Jair, que estava no Vasco, o Benedetti, lateral titular dos Estudiantes em final de Libertadores… Na medida do possível, vai conseguindo se ajeitar para o ano que vem. Eu acho que o Inter tem mais dificuldades se a gente puder fazer essa comparação – completou.\n\nNo debate, a jornalista Sofia Miranda concordou e disse que os movimentos do Botafogo no mercado até o momento chegam a ser surpreendentes.\n\n– É tudo muito embrionário ainda, muito difícil, ainda mais num ano que os dois times vão disputar a Série B, as receitas despencam, e tudo muda muito numa Série B. Assim como na Série A também, às vezes o time começa jogando de um jeito e daqui a pouco o time está completamente diferente, daqui a pouco o técnico não é mais o mesmo. Acho muito difícil fazer essas previsões, mas o Botafogo até que me surpreendeu, indo um pouco rápido no mercado, achei que teria mais dificuldades. Não que o do Botafogo não esteja, mas o torcedor do Inter deve estar bem angustiado com esse ano de 2027 – afirmou Sofia.\n\nO Internacional, que terá Jair Ventura como técnico, já acertou as contratações do goleiro Tadeu, dos zagueiros Lyncon e Pedrão, do lateral Djalma e dos atacantes Dadá Belmonte e Pedro Raul. Já o Botafogo anunciou Jair, Mateo Peralta e Túlio Eduardo e vai oficializar em breve Ademir e Gastón Benedetti."
     },
     {
       "id": "4bd93cfe0dfb35d6",
