@@ -1,16 +1,25 @@
 {
-  "atualizado_em": "2026-12-31T21:45:30.135133-03:00",
+  "atualizado_em": "2026-12-31T22:00:31.183922-03:00",
   "contagem_fontes": {
-    "ge": 13,
-    "O Globo": 2,
+    "ge": 12,
+    "O Globo": 3,
     "FogãoNET": 15,
     "ESPN": 3,
-    "Lance!": 6
+    "Lance!": 7
   },
   "noticias": [
     {
+      "id": "928b6566a4d3df5d",
+      "titulo": "Botafogo anuncia contratação de Benedetti, lateral do Estudiantes, por empréstimo",
+      "fonte": "Lance!",
+      "url": "https://www.lance.com.br/botafogo/botafogo-anuncia-contratacao-de-benedetti-lateral-do-estudiantes-por-emprestimo.html",
+      "publicado_em": "2026-12-31T21:50:06-03:00",
+      "texto_completo": true,
+      "texto": "Argentino de 25 anos chega ao Glorioso com vínculo de uma temporada e opção de compra\n\nO Botafogo anunciou nesta quinta-feira (31) a contratação do lateral-esquerdo Gastón Benedetti, de 25 anos, que pertence ao Estudiantes, da Argentina. O defensor chega ao Glorioso por empréstimo de uma temporada, com possibilidade de compra ao término do vínculo, e será reforço da equipe para 2027.\n\nRevelado pelo próprio Estudiantes, Benedetti construiu sua trajetória profissional no futebol argentino. O lateral chegou ao clube ainda aos 11 anos e passou pelas categorias de base antes de alcançar a equipe principal. Aos 21, também teve uma experiência por empréstimo no Guillermo Brown, da Argentina.\n\nPassagem com títulos no Estudiantes\n\nA primeira temporada de destaque no time profissional foi em 2023. Naquele ano, disputou 42 partidas, participou diretamente de seis gols e conquistou a Copa Argentina. O desempenho também rendeu uma convocação para a Seleção Argentina Sub-23, pela qual participou de amistosos.\n\nNos anos seguintes, Benedetti ampliou a lista de conquistas pelo Estudiantes. Em 2024 e 2025, foi bicampeão do Campeonato Argentino e do Trofeo de Campeones.\n\nNa última temporada, o lateral voltou a levantar uma taça com a equipe argentina, desta vez na Supercopa Argentina. Também participou da campanha que terminou com o vice-campeonato da Libertadores. Ao longo do ano, entrou em campo 38 vezes e distribuiu quatro assistências.\n\nNo total, Benedetti soma aproximadamente 150 partidas pelo Estudiantes. Agora, o argentino terá sua primeira experiência no futebol brasileiro ao defender o Botafogo a partir de 2027. O clube ainda divulgará os detalhes da coletiva de apresentação do jogador."
+    },
+    {
       "id": "4e0c18605d735239",
-      "titulo": "Botafogo anuncia a contratação do lateral-esquerdo Benedetti, ex-Estudiantes",
+      "titulo": "Bota anuncia a contratação do lateral-esquerdo Benedetti",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/31/botafogo-anuncia-a-contratacao-do-lateral-esquerdo-benedetti-ex-estudiantes.ghtml",
       "publicado_em": "2026-12-31T21:03:57.389000-03:00",
@@ -279,13 +288,13 @@
       "texto": "Meia-atacante Mateo Peralta, de 20 anos, estava no Danubio e assinou contrato com o Alvinegro até dezembro de 2030\n\nO Botafogo anunciou nesta quarta-feira (30) a contratação do meia-atacante Mateo Peralta, de 20 anos, como segundo reforço para a temporada de 2027. O uruguaio estava no Danubio, do Uruguai, e assinou contrato com o clube carioca até dezembro de 2030.\n\nA chegada do jogador acontece após o anúncio do volante Jair, primeiro reforço confirmado pelo Alvinegro para o próximo ano, quando a equipe disputará a Série B do Campeonato Brasileiro.\n\nPeralta já tinha um acordo encaminhado com o Botafogo desde outubro, quando assinou um pré-contrato. Inicialmente, o jogador chegaria ao clube apenas após o término de seu vínculo com o Danubio, em março de 2027. No entanto, as partes chegaram a um acordo para antecipar a transferência.\n\nConheça Mateo Peralta, novo reforço do Botafogo\n\nNascido em Montevidéu, Mateo Gabriel Peralta Píriz iniciou sua trajetória no futebol nas categorias de base do Nacional, onde atuou entre o Sub-14 e o Sub-16. No fim de 2022, transferiu-se para o Danubio, clube pelo qual concluiu sua formação e estreou profissionalmente em fevereiro de 2024.\n\nAo longo de sua passagem pela equipe uruguaia, o meia-atacante disputou 100 partidas. Na última temporada, foram oito gols marcados em 39 jogos.\n\nO jogador também acumula convocações para as seleções de base do Uruguai. Peralta disputou o Sul-Americano Sub-17, em 2023, e o Sul-Americano Sub-20, em 2025, competição na qual contribuiu com uma assistência em sete partidas.\n\nA partir de 2027, o uruguaio passará a integrar o elenco profissional do Botafogo. Além de Jair e Peralta, o clube também tem encaminhadas as contratações de Benedetti, Ademir e Túlio Eduardo para a próxima temporada."
     },
     {
-      "id": "90edacabfefaf96c",
-      "titulo": "Botafogo anuncia a contratação do meia Mateo Peralta",
-      "fonte": "ge",
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/30/botafogo-anuncia-contratacao-de-peralta.ghtml",
-      "publicado_em": "2026-12-30T17:52:03.688000-03:00",
+      "id": "b3f6149458fb7450",
+      "titulo": "Botafogo anuncia a contratação do meia uruguaio Mateo Peralta, ex-Danubio",
+      "fonte": "O Globo",
+      "url": "https://oglobo.globo.com/esportes/futebol/botafogo/noticia/2026/12/30/botafogo-anuncia-a-contratacao-do-meia-uruguaio-mateo-peralta-ex-danubio.ghtml",
+      "publicado_em": "2026-12-30T18:01:11.825000-03:00",
       "texto_completo": true,
-      "texto": "Peralta defendia o Danubio, do Uruguai, desde 2024. A negociação com a equipe uruguaia começou ainda em outubro do ano passado. Como o contrato do jovem terminava apenas em março de 2027, a equipe alvinegra precisou fazer um acordo com o clube uruguaio para antecipar a contratação.\n\nNo Danubio, Peralta vestia a camisa 10 e, na última temporada, atuou em 39 partidas e marcou oito gols.\n\nO jovem é considerado uma das grandes promessas do futebol de seu país e vem acumulando convocações para as seleções de base. No ano passado, ele disputou o Sul-Americano Sub-20, que foi vencido pelo Brasil."
+      "texto": "Volante Jair havia sido oficializado antes\n\nPor Redação do GLOBO — Rio de Janeiro\n\nAtualizado\n\nPintou o segundo reforço do Botafogo para 2027. Depois do volante Jair, o clube anunciou a contratação do meio-campista uruguaio Mateo Peralta, ex-Danubio. O contrato foi assinado por quatro temporadas, ou seja, até dezembro de 2030.\n\nAos 20 anos, Peralta chega ao Botafogo credenciado por passagens nas categorias de base da seleção uruguaia sub-17 e sub-20.\n\nEm 2026, Mateo Peralta fez 39 partidas e anotou oito gols pelo Danubio.\n\nAlém dele, o Botafogo também já encaminhou as contratações do lateral argentino Benedetti, ex-Estudiantes, do atacante Ademir, que estava no Bahia, e do centroavante Tulio Eduardo, da Chapecoense."
     },
     {
       "id": "a5e8eb4019ce25d8",
