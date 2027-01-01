@@ -1,16 +1,25 @@
 {
-  "atualizado_em": "2026-12-31T21:15:27.365719-03:00",
+  "atualizado_em": "2026-12-31T21:30:27.893889-03:00",
   "contagem_fontes": {
     "ge": 12,
     "O Globo": 3,
-    "FogãoNET": 15,
+    "FogãoNET": 16,
     "ESPN": 3,
     "Lance!": 6
   },
   "noticias": [
     {
+      "id": "3d3ae35c946f3862",
+      "titulo": "NÃO PARA: BOTAFOGO ANUNCIA CONTRATAÇÃO DE GASTÓN BENEDETTI, LATERAL DO ESTUDIANTES",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-anuncia-contratacao-gaston-benedetti-estudiantes/",
+      "publicado_em": "2026-12-31T21:08:01-03:00",
+      "texto_completo": true,
+      "texto": "Modo turbo no Botafogo nos últimos dias de 2026. Faltando três horas para o Ano Novo, o clube anunciou a quinta contratação para a próxima temporada, o lateral-esquerdo Gastón Benedetti, do Estudiantes.\n\nUm dos jogadores mais vitoriosos da história do clube argentino, Benedetti foi vice-campeão da Libertadores no mês passado como titular e chega por empréstimo até o fim de 2027, com opção de compra.\n\nSegundo o “GE”, o Botafogo terá a opção de adquirir os direitos econômicos por US$ 1,8 milhão (R$ 10,2 milhões) até novembro. Em caso de acesso à Série A, a opção vira obrigação de compra, por US$ 1,5 milhão (R$ 8,5 milhões).\n\nPelo empréstimo, o Botafogo paga US$ 150 mil (R$ 850 mil) ao Estudiantes. O lateral é o quinto reforço para 2027, depois de Jair, Mateo Peralta, Túlio Eduardo e Ademir.\n\nVeja o anúncio de Benedetti:\n\nO Botafogo anuncia, nesta quinta-feira (31), o lateral-esquerdo Gastón Benedetti, argentino de 25 anos formado no Estudiantes. O defensor chega ao clube por empréstimo de um ano, com possibilidade de compra após o período. Em breve, mais informações sobre a coletiva de apresentação do atleta.\n\nSaiba mais sobre a carreira de Benedetti:\n\nRevelado pelo Estudiantes, Gastón Benedetti é um lateral-esquerdo de 25 anos, com carreira construída no futebol argentino. O atleta se formou na base do Estudiantes, onde chegou com apenas 11 anos, e teve também uma rápida passagem por empréstimo no Guilherme Brown (ARG), aos 21.\n\nSeu inicio na equipe principal do Estudiantes chamou atenção, com 42 partidas e seis participações em gols em 2023, além do título da Copa Argentina. Também nesse ano, foi convocado para Seleção Argentina Sub-23, para jogos amistosos. Na sequência, Benedetti foi bicampeão do Campeonato Argentino e bicampeão do Trofeo de Campeones, em 2024 e 2025.\n\nNa última temporada, conquistou a Supercopa Argentina e foi vice-campeão da Libertadores. Foram 38 jogos e quatro assistências no ano. E ao longo da sua trajetória no Estudiantes, o lateral disputou cerca de 150 partidas.\n\nA partir de 2027, o lateral será reforço do Botafogo para os próximos desafios.\n\nSeja bem-vindo, Benedetti!\n\nFICHA TÉCNICA\n\nNome: Gastón Benedetti Taffarel\n\nIdade: 25 anos\n\nData de nascimento: 29/03/2001\n\nCLUBES\n\n2020: Estudiantes (Sub-20) – ARG\n\n2021: Estudiantes – ARG\n\n2022: Guilherme Brown – ARG (empréstimo)\n\n2023–2026: Estudiantes – ARG\n\n2027: Botafogo – BRA"
+    },
+    {
       "id": "4e0c18605d735239",
-      "titulo": "Botafogo anuncia a contratação do lateral-esquerdo Benedetti, ex-Estudiantes",
+      "titulo": "Bota anuncia a contratação do lateral-esquerdo Benedetti",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/31/botafogo-anuncia-a-contratacao-do-lateral-esquerdo-benedetti-ex-estudiantes.ghtml",
       "publicado_em": "2026-12-31T21:03:57.389000-03:00",
@@ -46,7 +55,7 @@
     },
     {
       "id": "d3cfe41daaab0a1b",
-      "titulo": "Botafogo anuncia contratação do atacante Ademir",
+      "titulo": "Botafogo anuncia contratação de Ademir, ex-atacante do Bahia",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/31/botafogo-anuncia-contratacao-de-ademir-ex-atacante-do-bahia.ghtml",
       "publicado_em": "2026-12-31T20:34:26.054000-03:00",
