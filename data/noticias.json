@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2027-01-01T12:15:39.698442-03:00",
+  "atualizado_em": "2027-01-01T14:00:28.470228-03:00",
   "contagem_fontes": {
     "ge": 10,
     "O Globo": 3,
@@ -8,6 +8,15 @@
     "Lance!": 8
   },
   "noticias": [
+    {
+      "id": "4a133b73e102c559",
+      "titulo": "Rodrigo Bellão faz balanço de 2026 ‘muito intenso’ no Botafogo e confia: ‘Tenho certeza de que em 2027 daremos a volta por cima’",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/rodrigo-bellao-faz-balanco-2026-muito-intenso-botafogo-confia-tenho-certeza-2027-volta-por-cima/",
+      "publicado_em": "2027-01-01T13:53:00-03:00",
+      "texto_completo": true,
+      "texto": "No mesmo ano, Rodrigo Bellão foi técnico do Botafogo no sub-20 e no profissional, comandou o time principal em 11 jogos e se tornou auxiliar permanente. Com uma postagem no Instagram, ele fez um balanço de 2026 e projetou volta por cima do clube em 2027.\n\n– Tenho certeza de que em 2027 daremos a volta por cima. Tenho muito orgulho de pertencer ao Botafogo e a certeza de que vamos recolocar o Glorioso no seu devido lugar – escreveu Bellão.\n\nLeia o relato do auxiliar do Botafogo, que será o técnico nos dois primeiros jogos no Cariocão.\n\n“2026 foi um ano muito intenso para mim. E também um ano de muitos aprendizados.\n\nEm janeiro, começamos fazendo uma grande campanha na Copinha e podendo defender as cores da nossa equipe principal. Inclusive, fazendo dois jogos no mesmo dia e vencendo os dois.\n\nUm pouco depois, tive a oportunidade de vivenciar a experiência de um jogo de Libertadores (que é um dos meus grandes sonhos) e ficar 8 dias na altitude de Potosí- BOL. Um momento marcante na minha carreira que levarei para o resto da vida.\n\nNo sub-20, tivemos mais uma conquista, a maior, foi ver aproximadamente 12 jogadores atuarem pela equipe principal nessa temporada. Esse é o maior orgulho que tenho aqui. São as “Joias do Bairro” 💎.\n\nUm ano que pude também atuar por 11 partidas como treinador na equipe principal do Glorioso. Duas passagens como interino, sendo duas partidas do Carioca, uma partida da Sul-americana e oito partidas do Brasileirão.\n\nA vitória no clássico contra o Vasco, em São Januário, é algo que nunca vou esquecer na vida.\n\nMas como nem tudo na vida é do jeito que a gente quer, acabamos com um desfecho que não estava nos planos.\n\nTenho certeza de que em 2027 daremos a volta por cima. Tenho muito orgulho de pertencer ao Botafogo e a certeza de que vamos recolocar o Glorioso no seu devido lugar.\n\nComo comecei o texto, esse foi um ano intenso e de muitos aprendizados.\n\nSeguimos para o próximo, com muitos sonhos nas nossas almas e muita intensidade no coração.\n\nObrigado a todos, que mesmo com todas as dificuldades, me apoiaram. Obrigado pelo carinho!\n\n“NUNCA, mas nunca mesmo, DEIXE DE SONHAR!!!””"
+    },
     {
       "id": "99518bf9c86a8e75",
       "titulo": "Kauan Toledo destaca intensidade de treinos do Botafogo e se motiva com Carioca: ‘Vejo uma excelente oportunidade’",
@@ -196,15 +205,6 @@
       "publicado_em": "2026-12-31T15:52:53-03:00",
       "texto_completo": true,
       "texto": "São Januário pode estar com os dias contados para receber clássico. O estádio, que já não recebia jogos do Vasco contra Flamengo ou Fluminense, também deve ficar sem as partidas contra o Botafogo neste início de 2027. A informação é do site “GE” e do jornalista Thiago Carvalho, da Band.\n\nO Bepe (Batalhão Especializado em Policiamento em Estádios) detectou “elevação do grau de risco” em Vasco x Botafogo. Por ora, o clássico está vetado e só será autorizado mediante “análise mais criteriosa das condições de segurança”.\n\nO motivo é que o laudo de segurança aponta que “atualmente o entorno do Estádio e sobretudo seus acessos não oferecem condições mínimas de segurança para a realização de clássicos regionais, ainda que com emprego massivo da Polícia Militar“.\n\nHá um Vasco x Botafogo previsto para janeiro pelo Campeonato Carioca. O clássico pode ser disputado em outro estado. Uma das possibilidades já ventiladas é que a partida seja disputada no Castelão, em São Luís, no Maranhão."
-    },
-    {
-      "id": "032abc41e22511d0",
-      "titulo": "River Plate envia proposta de € 10 milhões ao Botafogo por Álvaro Montoro",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/river-plate-envia-proposta-10-milhoes-botafogo-alvaro-montoro/",
-      "publicado_em": "2026-12-31T15:35:23-03:00",
-      "texto_completo": true,
-      "texto": "Otimista em selar a contratação, o River Plate formalizou uma proposta de € 10 milhões (R$ 60,2 milhões) ao Botafogo para fechar com Álvaro Montoro. A informação é dos jornalistas Germán García Grova e César Luis Merlo nesta quinta-feira (31/12).\n\nSegundo a emissora “TyC Sports”, a oferta é para adquirir 80% dos direitos econômicos do meia-atacante de 19 anos, que também vem sendo cobiçado por clubes do mercado europeu.\n\nOs valores apresentados pelo River estão abaixo do que o Botafogo estipulou para negociá-lo no pedido prévio à Justiça para vender atletas no recesso judicial. O Glorioso quer, no mínimo, € 16 milhões (R$ 96,4 milhões) para liberar Montoro."
     },
     {
       "id": "4bd93cfe0dfb35d6",
