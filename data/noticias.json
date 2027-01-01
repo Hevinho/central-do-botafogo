@@ -1,11 +1,11 @@
 {
-  "atualizado_em": "2027-01-01T18:00:23.981785-03:00",
+  "atualizado_em": "2027-01-01T18:15:19.018362-03:00",
   "contagem_fontes": {
     "ge": 11,
-    "O Globo": 3,
+    "O Globo": 2,
     "FogãoNET": 15,
     "ESPN": 3,
-    "Lance!": 5
+    "Lance!": 4
   },
   "noticias": [
     {
@@ -163,7 +163,7 @@
     },
     {
       "id": "a87b78444fbbf5a4",
-      "titulo": "Quais são os desejos do Botafogo para 2027?",
+      "titulo": "Quais são os desejos do Botafogo para 2027? Veja lista de pendências para a temporada",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/01/quais-sao-os-desejos-do-botafogo-para-2027-veja-lista-de-pendencias-para-a-temporada.ghtml",
       "publicado_em": "2027-01-01T04:00:00.766000-03:00",
@@ -322,24 +322,6 @@
       "publicado_em": "2026-12-30T19:10:56.559000-03:00",
       "texto_completo": true,
       "texto": "Atacante de 22 anos defendeu a Chapecoense no Campeonato Brasileiro de 2026\n\nPor O Globo — Rio de Janeiro\n\nAtualizado\n\nO Botafogo tem o seu terceiro reforço para a temporada 2027. Nesta quarta-feira (30/12), momentos após anunciar as contratações do volante Jair, ex-Vasco, e do meia uruguaio Mateo Peralta, que estava no Danubio-URU, o alvinegro oficializou o acerto com o atacante Túlio Eduardo, que disputou o Campeonato Brasileiro de 2026 pela Chapecoense.\n\nTúlio Eduardo, de 22 anos, assinou contrato por quatro temporadas (até o fim de 2030). De acordo com o Botafogo, o jogador \"será apresentado em breve\".\n\nPernambucano, Túlio Eduardo iniciou sua formação no Retrô (PE), pelo sub-17. Teve passagem pela base do Santa Cruz e do Rio Grande (RN), mas fez sua estreia no profissional pelo Íbis (PE). Em 2025, começou a se destacar com passagens pelo Santa Cruz, agora no profissional, Nação (SC) e Baraúnas (RN). No ano seguinte, também atuou por Bandeirante (SP) e Decisão (PE).\n\nTúlio Eduardo chegou à Chapecoense em julho de 2026, após destaque na Série D pelo Decisão, com nove participações em gols em nove partidas. Pelo time de Santa Catarina, foram três bolas na rede em 19 jogos."
-    },
-    {
-      "id": "fff17c81f1dc1b9b",
-      "titulo": "Botafogo anuncia contratação de joia uruguaia como segundo reforço para 2027",
-      "fonte": "Lance!",
-      "url": "https://www.lance.com.br/botafogo/botafogo-anuncia-contratacao-de-joia-uruguaia-como-segundo-reforco-para-2027.html",
-      "publicado_em": "2026-12-30T18:10:52-03:00",
-      "texto_completo": true,
-      "texto": "Meia-atacante Mateo Peralta, de 20 anos, estava no Danubio e assinou contrato com o Alvinegro até dezembro de 2030\n\nO Botafogo anunciou nesta quarta-feira (30) a contratação do meia-atacante Mateo Peralta, de 20 anos, como segundo reforço para a temporada de 2027. O uruguaio estava no Danubio, do Uruguai, e assinou contrato com o clube carioca até dezembro de 2030.\n\nA chegada do jogador acontece após o anúncio do volante Jair, primeiro reforço confirmado pelo Alvinegro para o próximo ano, quando a equipe disputará a Série B do Campeonato Brasileiro.\n\nPeralta já tinha um acordo encaminhado com o Botafogo desde outubro, quando assinou um pré-contrato. Inicialmente, o jogador chegaria ao clube apenas após o término de seu vínculo com o Danubio, em março de 2027. No entanto, as partes chegaram a um acordo para antecipar a transferência.\n\nConheça Mateo Peralta, novo reforço do Botafogo\n\nNascido em Montevidéu, Mateo Gabriel Peralta Píriz iniciou sua trajetória no futebol nas categorias de base do Nacional, onde atuou entre o Sub-14 e o Sub-16. No fim de 2022, transferiu-se para o Danubio, clube pelo qual concluiu sua formação e estreou profissionalmente em fevereiro de 2024.\n\nAo longo de sua passagem pela equipe uruguaia, o meia-atacante disputou 100 partidas. Na última temporada, foram oito gols marcados em 39 jogos.\n\nO jogador também acumula convocações para as seleções de base do Uruguai. Peralta disputou o Sul-Americano Sub-17, em 2023, e o Sul-Americano Sub-20, em 2025, competição na qual contribuiu com uma assistência em sete partidas.\n\nA partir de 2027, o uruguaio passará a integrar o elenco profissional do Botafogo. Além de Jair e Peralta, o clube também tem encaminhadas as contratações de Benedetti, Ademir e Túlio Eduardo para a próxima temporada."
-    },
-    {
-      "id": "b3f6149458fb7450",
-      "titulo": "Botafogo anuncia a contratação do meia uruguaio Mateo Peralta, ex-Danubio",
-      "fonte": "O Globo",
-      "url": "https://oglobo.globo.com/esportes/futebol/botafogo/noticia/2026/12/30/botafogo-anuncia-a-contratacao-do-meia-uruguaio-mateo-peralta-ex-danubio.ghtml",
-      "publicado_em": "2026-12-30T18:01:11.825000-03:00",
-      "texto_completo": true,
-      "texto": "Volante Jair havia sido oficializado antes\n\nPor Redação do GLOBO — Rio de Janeiro\n\nAtualizado\n\nPintou o segundo reforço do Botafogo para 2027. Depois do volante Jair, o clube anunciou a contratação do meio-campista uruguaio Mateo Peralta, ex-Danubio. O contrato foi assinado por quatro temporadas, ou seja, até dezembro de 2030.\n\nAos 20 anos, Peralta chega ao Botafogo credenciado por passagens nas categorias de base da seleção uruguaia sub-17 e sub-20.\n\nEm 2026, Mateo Peralta fez 39 partidas e anotou oito gols pelo Danubio.\n\nAlém dele, o Botafogo também já encaminhou as contratações do lateral argentino Benedetti, ex-Estudiantes, do atacante Ademir, que estava no Bahia, e do centroavante Tulio Eduardo, da Chapecoense."
     }
   ]
 }
