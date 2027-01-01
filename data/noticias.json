@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-31T20:55:52.177039-03:00",
+  "atualizado_em": "2026-12-31T21:00:24.602370-03:00",
   "contagem_fontes": {
     "ge": 11,
     "O Globo": 3,
@@ -8,6 +8,15 @@
     "Lance!": 6
   },
   "noticias": [
+    {
+      "id": "6daa34aa2d1d693f",
+      "titulo": "Programa elege Botafogo a decepção de 2026 em retrospectiva: ‘Um dos rebaixados mais qualificados tecnicamente da história. Muito enigmático’",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/programa-elege-botafogo-decepcao-2026/",
+      "publicado_em": "2026-12-31T21:01:00-03:00",
+      "texto_completo": true,
+      "texto": "O programa “Seleção SporTV” fez uma retrospectiva do futebol em 2026 e escolheu o Botafogo como a decepção do ano no Brasil. O clube alvinegro foi rebaixado no Campeonato Brasileiro após um segundo turno sofrível sob o comando do técnico Tite, entrando na zona da degola apenas na última rodada. O apresentador André Rizek classificou o desempenho do time como “enigmático”.\n\n– A equipe do programa vai aclamar o Botafogo como a grande decepção do ano. É um grande fiasco. O Inter caiu também, mas do Inter a gente já esperava pouca coisa, com todo respeito. O Botafogo é um dos rebaixados mais qualificados tecnicamente, se não o mais, da história dos nossos pontos corridos. É um elenco que no segundo turno chegou à quinta posição. Após a primeira rodada do returno, o Botafogo dormiu na quinta posição. Só que foram tantas escolhas ruins, tantos trabalhos ruins, que o Botafogo foi definhando – disse Rizek.\n\n– E ele cai com um jogador de Copa do Mundo, Danilo, com uma joia do futebol argentino que disputou o Mundial Sub-20, Montoro, com um bom jogador como o Medina, com um centroavante caro como o Arthur Cabral, com o Ziyech, com um lateral de Copa do Mundo que é o Alex Telles, com outro de Seleção, que é o Vitinho, com um bom goleiro que ele achou no decorrer do ano, Gabriel Batista. Com Huguinho, que é uma boa revelação, tecnicamente um bom jogador… – listou.\n\n– É muito enigmático, do ponto de vista técnico, esse time do Botafogo ser rebaixado. Talvez seja, na história dos pontos corridos, tecnicamente, o rebaixado mais qualificado. E com salários em dia! – concluiu Rizek, incrédulo.\n\nO programa também elegeu Carlo Ancelotti, da Seleção Brasileira, como o pior técnico do ano, após Tite, Luís Castro e Fernando Diniz serem os candidatos. Já a seleção de 2026 teve Weverton; Giay, Gustavo Gómez, Léo Pereira e Luciano Juba; Marlon Freitas, Jorginho e Matheus Pereira; Samuel Lino, Flaco López e Viveros – Técnico: Abel Ferreira."
+    },
     {
       "id": "6ef27a41c2c27499",
       "titulo": "Contratações do Botafogo: quem chega, quem sai e atualizações sobre o mercado para 2027",
@@ -141,7 +150,7 @@
       "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-divulga-lista-inscritos-copa-sao-paulo-2027/",
       "publicado_em": "2026-12-31T12:40:51-03:00",
       "texto_completo": true,
-      "texto": "O Botafogo divulgou nesta quinta-feira (31/12) a lista de 30 jogadores inscritos na Copa São Paulo de Juniores, sem nenhum atleta nascido em 2006, último ano permitido na competição.\n\nNa relação há também jogadores que estão no elenco que vai disputar as rodadas iniciais do Campeonato Carioca sob o comando de Rodrigo Bellão, como Riquelme, Caio Valle, Wallace Davi e Juninho.\n\nO elenco dirigido pelo técnico Rodrigo Aragonez conta ainda com atletas que se destacaram no sub-17 em 2026, como o goleiro Bruninho Samudio, o lateral-direito Luiz Alberto e o meia Pedro Pit.\n\nO Botafogo está no Grupo 13, ao lado de Comercial-SP, QFC (RN) e Capivariano, adversário da estreia, no próximo domingo (3/1), às 21h, no Estádio Palma Travassos, em Ribeirão Preto.\n\nConfira a lista de inscritos do Botafogo para a Copinha:\n\nGoleiros: João Victor, Matheus Lima e Bruno\n\nZagueiros: Marcelo Maurício, Pedro Paulo, Riquelme, Herick e Luigi\n\nLaterais: Rogério, Gustavo Xisto e Luiz Alberto\n\nMeio-campistas: Victor Hugo, Miguel Caldas, Arthur Novaes, Pedro Pit, Caio Valle, Victor Michell e Wallace Davi\n\nAtacantes: Arthur Izaque, Martín Caetano, Felipe Januário, Iago Reis, Vitinho, Ivan Molina, Juninho, William, Felipe Biro, Cauã Machado, Gustavo Santiago e Bernardo Germano"
+      "texto": "O Botafogo divulgou nesta quinta-feira (31/12) a lista de 30 jogadores inscritos na Copa São Paulo de Juniores de 2027, sem nenhum atleta nascido em 2006, último ano permitido na competição.\n\nNa relação para a Copinha há também jogadores que estão no elenco que vai disputar as rodadas iniciais do Campeonato Carioca sob o comando de Rodrigo Bellão, como Riquelme, Caio Valle, Wallace Davi e Juninho.\n\nO elenco dirigido pelo técnico Rodrigo Aragonez conta ainda com atletas que se destacaram no sub-17 em 2026, como o goleiro Bruninho Samudio, o lateral-direito Luiz Alberto e o meia Pedro Pit.\n\nO Botafogo está no Grupo 13, ao lado de Comercial-SP, QFC (RN) e Capivariano, adversário da estreia, no próximo domingo (3/1), às 21h, no Estádio Palma Travassos, em Ribeirão Preto.\n\nLista de inscritos do Botafogo para a Copinha-2027:\n\nGoleiros: João Victor, Matheus Lima e Bruno\n\nZagueiros: Marcelo Maurício, Pedro Paulo, Riquelme, Herick e Luigi\n\nLaterais: Rogério, Gustavo Xisto e Luiz Alberto\n\nMeio-campistas: Victor Hugo, Miguel Caldas, Arthur Novaes, Pedro Pit, Caio Valle, Victor Michell e Wallace Davi\n\nAtacantes: Arthur Izaque, Martín Caetano, Felipe Januário, Iago Reis, Vitinho, Ivan Molina, Juninho, William, Felipe Biro, Cauã Machado, Gustavo Santiago e Bernardo Germano"
     },
     {
       "id": "c4d289e858732687",
@@ -187,15 +196,6 @@
       "publicado_em": "2026-12-31T10:31:13-03:00",
       "texto_completo": true,
       "texto": "O Botafogo abriu um espaço de mais de R$ 1,5 milhão na folha salarial do elenco com a não renovação do contrato de cinco jogadores oficializada na noite desta quarta-feira (30/12), de acordo com o “Canal do TF”.\n\nMarçal, Allan, Edenílson e Tiquinho Soares não tiveram seus contratos renovados. Já Júnior Santos teve seu empréstimo encerrado junto ao Atlético-MG – o Botafogo dividia os salários do atacante com o Galo.\n\nEdenílson já foi anunciado pelo Juventude, que também acertou a chegada de Júnior Santos. Marçal, Allan e Tiquinho ficam livres no mercado para a temporada 2027.\n\nCom o rebaixamento para a Série B, o Botafogo estima reduzir pela metade a folha salarial, de R$ 25 milhões para até R$ 12 milhões. O clube já anunciou três reforços: Jair, Mateo Peralta e Túlio Eduardo."
-    },
-    {
-      "id": "ef9bf80c65efbb0f",
-      "titulo": "Arthur Chaves vive situação indefinida no Botafogo, e Hoffenheim já estuda destinos no mercado europeu",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/arthur-chaves-situacao-indefinida-botafogo-hoffenheim/",
-      "publicado_em": "2026-12-31T09:12:00-03:00",
-      "texto_completo": true,
-      "texto": "O zagueiro Arthur Chaves vive situação incerta no Botafogo e foi tema de reportagem da revista alemã “Kicker” nesta quarta-feira (30/12). Ele está emprestado pelo Hoffenheim até dezembro de 2027.\n\nA publicação afirma que a obrigação de compra não terá como ser atingida, já que a meta de jogos levava em conta apenas partidas da Série A – jogos da Série B e do Carioca não entram na equação.\n\nAlém disso, a “Kicker” informa que o Botafogo não pretende exercer a opção de compra, de cerca de € 6 milhões (R$ 36,5 milhões), devido ao processo de reconstrução do clube após o rebaixamento.\n\nA revista, inclusive, não descarta a possibilidade do empréstimo ser terminado de forma antecipada, com o Hoffenheim já explorando opções no mercado europeu para repassar o zagueiro, visto que ele não deve ter espaço no elenco do clube alemão.\n\nArthur Chaves fez apenas cinco jogos com a camisa do Botafogo e ficou um mês afastado das partidas devido a uma contusão no abdômen."
     },
     {
       "id": "1d951c60a97e4842",
