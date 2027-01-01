@@ -1,13 +1,22 @@
 {
-  "atualizado_em": "2027-01-01T11:30:32.358896-03:00",
+  "atualizado_em": "2027-01-01T12:15:39.698442-03:00",
   "contagem_fontes": {
-    "ge": 11,
+    "ge": 10,
     "O Globo": 3,
     "FogãoNET": 16,
     "ESPN": 4,
     "Lance!": 8
   },
   "noticias": [
+    {
+      "id": "99518bf9c86a8e75",
+      "titulo": "Kauan Toledo destaca intensidade de treinos do Botafogo e se motiva com Carioca: ‘Vejo uma excelente oportunidade’",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/kauan-toledo-destaca-intensidade-treinos-botafogo-se-motiva-carioca-vejo-excelente-oportunidade/",
+      "publicado_em": "2027-01-01T12:15:00-03:00",
+      "texto_completo": true,
+      "texto": "Promessa do Botafogo, Kauan Toledo é um dos principais nomes do grupo de jovens que se apresentou primeiramente na preparação para a temporada 2027. O atacante destacou a intensidade dos treinos visando o Campeonato Carioca.\n\n– Voltar antes é importante. Querendo ou não, os outros clubes já estão treinando, é bom que a gente está preparado. Sempre tento chegar aqui o mais cedo possível para aproveitar toda essa estrutura que o Botafogo proporciona para a gente. A intensidade do nosso treino está sendo muito pegada, muito firme, a intensidade está sendo lá em cima, o professor (Rodrigo) Bellão está sempre dando orientação para nós, para que a gente possa chegar no primeiro jogo, contra o Sampaio Corrêa, preparado – pontuou Kauan Toledo, à Botafogo TV.\n\n– É muito importante mostrar o nosso valor para o novo treinador, que a gente possa fazer um excelente começo de ano nessas primeiras partidas, para que ele possa ver o nosso valor – explicou.\n\nO jovem vê o Campeonato Carioca com bons olhos e tem ambição grande no torneio.\n\n– É uma competição muito importante para o Botafogo, nesse início de temporada. Eu vejo uma excelente oportunidade, não só para mim, mas para os outros jovens também. Esperamos que possamos fazer uma excelente competição e buscar o título que o Botafogo espera – encerrou."
+    },
     {
       "id": "0821ee6191ab6039",
       "titulo": "Rodrigo Caetano posta foto da família toda de Botafogo: ‘Começo 2027 com as pessoas mais importantes da minha vida vestindo a mesma camisa’",
@@ -198,15 +207,6 @@
       "texto": "Otimista em selar a contratação, o River Plate formalizou uma proposta de € 10 milhões (R$ 60,2 milhões) ao Botafogo para fechar com Álvaro Montoro. A informação é dos jornalistas Germán García Grova e César Luis Merlo nesta quinta-feira (31/12).\n\nSegundo a emissora “TyC Sports”, a oferta é para adquirir 80% dos direitos econômicos do meia-atacante de 19 anos, que também vem sendo cobiçado por clubes do mercado europeu.\n\nOs valores apresentados pelo River estão abaixo do que o Botafogo estipulou para negociá-lo no pedido prévio à Justiça para vender atletas no recesso judicial. O Glorioso quer, no mínimo, € 16 milhões (R$ 96,4 milhões) para liberar Montoro."
     },
     {
-      "id": "3b192369b7df15d6",
-      "titulo": "Briga séria no vestiário e atrasos em treinos: canal conta bastidores de Montoro no Botafogo",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/briga-seria-vestiario-atrasos-treinos-canal-conta-bastidores-montoro-botafogo/",
-      "publicado_em": "2026-12-31T14:59:00-03:00",
-      "texto_completo": true,
-      "texto": "Álvaro Montoro terminou 2026 em baixa, jogando pouco no Botafogo e titular apenas nas partidas finais do rebaixamento para a Série B. De acordo com Thiago Grachet, do canal “Glorioso Play“, o argentino teve problemas extracampo.\n\n– Eu acho que o Montoro foi o jogador mais displicente, mais indolente, do ano de 2026. Tem muita coisa que a gente não pode falar mesmo que vai expor outros jogadores. O Montoro teve briga séria, dentro do vestiário. Briga de briga, tá? – afirmou Thiago Grachet.\n\n– O Montoro, realmente, teve briga séria no vestiário do Botafogo, teve problema não só… Quando ele chegou, ele é um pouco complicado, né? Ele já tinha brigado com o Davide Ancelotti. Vocês lembram da discussão dele com o Davide, no intervalo de um jogo do ano passado? Já tinha brigado com o Davide. Então, o Montoro já é um pouco complicado. E com o Tite, ele teve problema. Chegou atrasado para caramba, chegou atrasado em vários treinos. Acho que o Montoro ele tem um potencial muito grande. Mas ele se acha muito mais do que ele realmente é. Ele tem certeza que ele é o Messi – acrescentou Grachet.\n\nCobiçado por diversos clubes no mercado, com o River Plate como um dos principais candidatos, Montoro pode ser vendido pelo Botafogo. O preço atual é de no mínimo € 16 milhões."
-    },
-    {
       "id": "4bd93cfe0dfb35d6",
       "titulo": "Tiquinho se despede: \"Não nasci Botafogo, mas prometo ser para sempre\"",
       "fonte": "ge",
@@ -376,15 +376,6 @@
       "publicado_em": "2026-12-30T14:15:41-03:00",
       "texto_completo": true,
       "texto": "A temporada 2027 ainda não começou, mas o Botafogo já sabe que terá o reinício de uma disputa por vaga no elenco. O posto de centroavante titular, assim como a camisa de número 9, está vago após a saída de Tiquinho Soares, comunicada pelo clube ao atacante nesta segunda-feira. O clube também fechou a contratação de Túlio Eduardo, vindo da Chapecoense.\n\nTúlio Eduardo vai chegar ao Botafogo após o clube desembolsar a multa rescisória do contrato junto à Chapecoense, de R$ 8 milhões (conheça mais sobre ele aqui). Ele é descrito como um centroavante de área e de boa impulsão em bolas aéreas. Além disso, é elogiado pela capacidade de pivô, de sair da área para buscar bolas e a habilidade de voltar e recompor defensivamente.\n\nDois dias depois da reunião com Pezzolano, após postergar o debate com Tiquinho, o clube convocou uma conversa para avisar que o centroavante não estava nos planos para 2027. Anteriormente, o clube chegou a desejar a permanência mesmo sem o atacante atingir a meta para extensão automática do vínculo.\n\nCom Tiquinho fora do cenário, o Botafogo conta com dois principais nomes na posição de centroavante no elenco atual: Arthur Cabral, antigo titular que teve ano ruim em 2026, e Danilo Pereira, que chegou a treinar como camisa 10 com o técnico Tite. Kadir e Lucas Emanuel, jovens da base, correm por fora, sem assiduidade nas listas de relacionados do grupo profissional.\n\nArthur Cabral surge como substituto natural, visto que era o dono da vaga antes da chegada de Tiquinho Soares. O atacante, no entanto, tem um salário elevado e pesa na reestruturação financeira do Botafogo para a Série B.\n\nNa última janela, Arthur Cabral foi alvo do Tigres, do México, mas o clube carioca travou a negociação por não ter tempo de buscar uma reposição. Para a próxima janela de transferências, conforme lista enviada pelo Botafogo à Justiça, o clube espera receber ao menos 4,8 milhões de euros (cerca de R$ 28,9 milhões, na cotação atual) em uma eventual negociação.\n\nDanilo Pereira, por sua vez, encerrou sua primeira participação no futebol brasileiro com menos de 15 partidas disputadas e questões ligadas à adaptação. Antes da chegada de Tiquinho Soares, era dele a camisa 9 do Botafogo. Ele marcou um único gol, em vitória sobre o Cienciano na Sul-Americana.\n\nO Botafogo se reapresentou no dia 26 de dezembro com um grupo de atletas, em sua maioria, formado por jovens da base. O grupo principal tem retorno marcado para o dia 3 de janeiro, no próximo domingo, no Espaço Lonier."
-    },
-    {
-      "id": "7412533d41879a4c",
-      "titulo": "River aposta em desejo de Montoro de retornar à Argentina",
-      "fonte": "ge",
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/30/river-plate-aposta-em-desejo-de-montoro-em-retornar-a-argentina-por-acerto-com-botafogo.ghtml",
-      "publicado_em": "2026-12-30T12:11:45.143000-03:00",
-      "texto_completo": true,
-      "texto": "Interessado na contratação de Montoro, o River Plate aposta em um desejo pessoal do meia para tentar chegar a um acerto com o Botafogo: a vontade de Montoro em retornar à Argentina. As informações são do canal TyC Sports.\n\nApesar de o desejo de Montoro ser visto como um ponto importante na negociação, ainda não há acordo financeiro entre River Plate e Botafogo. O meia sinalizou ao clube carioca que não tem interesse em seguir para a disputa da Série B em 2027.\n\nCom a queda para a Série B, o Botafogo busca reduzir o orçamento do futebol para 2027 e está disposto a negociar jogadores.\n\nMontoro é um dos jogadores mais valorizados do elenco alvinegro, apesar do ano oscilante em 2026. Em lista enviada à Justiça com possíveis jogadores negociáveis, o Botafogo avaliou o meia de 19 anos em ao menos 16 milhões de euros (cerca de R$ 96, 3 milhões, na cotação atual).\n\n— Esses jogadores que você mencionou (Montoro e Medina, ambos do Botafogo) estão sendo considerados e estão em nosso radar. Depois, há um processo até que tudo seja finalizado — afirmou Leonardo Ponzio, técnico do River Plate, em entrevista.\n\nMontoro chegou ao Botafogo em junho de 2025, vindo do Vélez Sarsfield. Em agosto deste ano, ele renovou o contrato até o fim de 2030. O argentino de 19 anos tem 70 jogos pelo clube carioca, com sete gols e nove assistências."
     }
   ]
 }
