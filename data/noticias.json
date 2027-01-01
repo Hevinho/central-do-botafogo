@@ -1,11 +1,11 @@
 {
-  "atualizado_em": "2027-01-01T16:15:26.135437-03:00",
+  "atualizado_em": "2027-01-01T16:30:29.094086-03:00",
   "contagem_fontes": {
     "ge": 11,
     "O Globo": 3,
     "FogãoNET": 15,
     "ESPN": 4,
-    "Lance!": 7
+    "Lance!": 6
   },
   "noticias": [
     {
@@ -37,7 +37,7 @@
     },
     {
       "id": "778b42f286b22f12",
-      "titulo": "Botafogo tem negociações avançadas por transferência do atacante Artur ao Bahia",
+      "titulo": "Botafogo tem negociações avançadas para transferir atacante Artur ao Bahia",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/01/botafogo-negocia-a-transferencia-do-atacante-artur-ao-bahia.ghtml",
       "publicado_em": "2027-01-01T15:44:44.578000-03:00",
@@ -145,7 +145,7 @@
     },
     {
       "id": "a87b78444fbbf5a4",
-      "titulo": "Quais são os desejos do Botafogo para 2027?",
+      "titulo": "Quais são os desejos do Botafogo para 2027? Veja lista de pendências para a temporada",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/01/quais-sao-os-desejos-do-botafogo-para-2027-veja-lista-de-pendencias-para-a-temporada.ghtml",
       "publicado_em": "2027-01-01T04:00:00.766000-03:00",
@@ -358,15 +358,6 @@
       "publicado_em": "2026-12-30T16:53:34-03:00",
       "texto_completo": true,
       "texto": "No penúltimo dia do ano, o Botafogo anunciou o seu primeiro reforço para 2027. Livre no mercado após não renovar com o Vasco, o volante Jair foi oficializado pelo Glorioso.\n\nDesde 2023 no rival carioca, Jair assinou contrato válido até dezembro de 2028 com o Botafogo, que nos últimos dias anunciou Paulo Pezzolano como técnico para a próxima temporada.\n\nRevelado pelo Internacional, o volante de 32 anos ganhou destaque com a camisa do Atlético-MG, onde foi campeão do Brasileirão e da Copa do Brasil em 2021.\n\nNo Vasco, Jair teve um bom começo no clube, porém, perdeu espaço no time por conta de lesões sérias, quase que em sequência, no joelho. Em 2026, o atleta disputou apenas 15 partidas.\n\nO Botafogo ainda não informou quando será a data da apresentação do jogador, que é a primeira novidade para o time, que disputará a Série B em 2027."
-    },
-    {
-      "id": "49b796ebca8878f8",
-      "titulo": "Botafogo acerta contratação de reforço para disputa da Série B",
-      "fonte": "Lance!",
-      "url": "https://www.lance.com.br/botafogo/botafogo-acerta-contratacao-de-reforco-para-disputa-da-serie-b.html",
-      "publicado_em": "2026-12-30T16:25:37-03:00",
-      "texto_completo": true,
-      "texto": "Jair assinou contrato válido até dezembro de 2028; clube ainda marcará data oficial de apresentação\n\nO Botafogo anunciou, na tarde desta quarta-feira (30), a contratação do volante Jair para a temporada 2027. Aos 32 anos, o jogador assinou contrato válido até dezembro de 2028.\n\nJair havia recebido sondagens de outros clubes do futebol brasileiro, mas a chegada de Rodrigo Caetano ao clube carioca contribuiu para o avanço das negociações. O dirigente trabalhou com o volante durante sua passagem pelo Atlético-MG. A data da apresentação oficial ainda será divulgada pelo Botafogo.\n\nO volante chega ao Botafogo com a missão de ajudar o clube a retornar à elite do futebol nacional após o rebaixamento nesta temporada. Jair reforçará o elenco comandado por Paulo Pezzolano, anunciado como técnico da equipe antes do Natal.\n\nCarreira de Jair\n\nRevelado pelo Internacional, Jair iniciou a carreira profissional após passar pelas categorias de base do clube gaúcho, onde conquistou a Copa do Brasil Sub-20 e dois títulos do Campeonato Gaúcho. Depois de passagens por equipes como Sport e outros clubes do futebol brasileiro, chegou ao Atlético-MG em 2019, onde viveu o período mais vitorioso da carreira.\n\nPelo clube mineiro, foi peça importante nas conquistas do Campeonato Brasileiro e da Copa do Brasil de 2021, além dos títulos estaduais de 2020, 2021 e 2022 e da Supercopa do Brasil de 2022. Na temporada de 2021, também recebeu a Bola de Prata da ESPN como melhor volante do Brasileirão. Em 2023, transferiu-se para o Vasco, onde permaneceu até 2026, antes de acertar com o Botafogo.\n\nClubes como profissional\n\n- 2011: Pedrabranca (RS)\n\n- 2012–2015: Internacional (RS)\n\n- 2017: Rio Verde (GO) – empréstimo\n\n- 2017: Boa Esporte (MG) – empréstimo\n\n- 2018: Veranópolis (RS) – empréstimo\n\n- 2018: Juventude (RS)\n\n- 2018: Sport (PE)\n\n- 2019–2022: Atlético-MG (MG)\n\n- 2023–2026: Vasco da Gama (RJ)\n\n- 2027: Botafogo (RJ)"
     }
   ]
 }
