@@ -1,13 +1,31 @@
 {
-  "atualizado_em": "2027-01-01T14:45:33.695652-03:00",
+  "atualizado_em": "2027-01-01T15:15:28.873793-03:00",
   "contagem_fontes": {
     "ge": 10,
     "O Globo": 3,
     "FogãoNET": 16,
     "ESPN": 4,
-    "Lance!": 8
+    "Lance!": 7
   },
   "noticias": [
+    {
+      "id": "e730acb2097055c9",
+      "titulo": "Botafogo rechaça sondagem do Vasco pelo goleiro Gabriel Batista",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-rechaca-sondagem-vasco-goleiro-gabriel-batista/",
+      "publicado_em": "2027-01-01T15:16:37-03:00",
+      "texto_completo": true,
+      "texto": "O Vasco fez uma sondagem pelo goleiro Gabriel Batista, mas o Botafogo rechaçou uma possível saída, segundo informou o jornalista Daniel Morais, no X.\n\nA intenção da diretoria vascaína era que Gabriel fosse uma “sombra” para Léo Jardim. De acordo com o jornalista Matheus Medeiros, o Botafogo nem quis abrir negociações.\n\nGabriel Batista foi alvo recente do Athletico-PR, que chegou a sinalizar com € 1,5 milhão (R$ 9,1 milhões) e fez proposta de empréstimo com opção de compra.\n\nO Botafogo conta com o goleiro, que conseguiu se destacar mesmo na sofrível reta final do time no Campeonato Brasileiro. Gabriel Batista tem contrato com o Glorioso até dezembro de 2029."
+    },
+    {
+      "id": "4ff98b0002e7cc78",
+      "titulo": "Após Túlio Eduardo, Botafogo deve buscar centroavante mais experiente para a Série B",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/tulio-eduardo-botafogo-buscar-centroavante-mais-experiente-serie-b/",
+      "publicado_em": "2027-01-01T15:10:00-03:00",
+      "texto_completo": true,
+      "texto": "O Botafogo já anunciou a contratação de Túlio Eduardo, da Chapecoense, e a saída de Tiquinho Soares, mas as mudanças no comando do ataque não devem parar por aí. Segundo o jornalista Daniel Braune, o clube irá ao mercado atrás de um centroavante mais experiente para a disputa da Série B, aumentando o leque de opções para o técnico Paulo Pezzolano.\n\n– O Botafogo ainda vai tentar a contratação de um centroavante. Acho que tem um outro centroavante que o Botafogo vai tentar contratar. Túlio Eduardo é esse atacante que vai tentar buscar o espaço dele, um jogador mais jovem, mas acho, sim, que o Botafogo deve tentar contratar um centroavante experiente – afirmou Braune, prosseguindo:\n\n– É um trunfo na Série B, tem que ter um centroavante mais experiente, aquele cara que está acostumado com esse tipo de competição, do jogo aéreo, que entrega seus gols, que vai receber duas oportunidades e vai matar uma. Esse tipo de cara tem que ter e o Botafogo ainda busca esse cara no mercado.\n\nAs atuais opções no elenco são Arthur Cabral, Danilo Pereira, Kadir e Lucas Emanuel, além do recém-contratado Túlio Eduardo. Os dois primeiros não devem permanecer no clube em 2027: Cabral é tido negociável e está na mira do México, enquanto o clube trabalha para devolver Danilo para o Rangers."
+    },
     {
       "id": "6d73dace144dea9c",
       "titulo": "Novo CEO do futebol do Botafogo, Rodrigo Caetano é pai de jogador do clube; conheça Martin",
@@ -198,24 +216,6 @@
       "texto": "Reforço do Botafogo, o lateral-esquerdo Gastón Benedetti está passando os últimos dias em sua cidade natal, a pequena Larroque, na província de Entre Ríos, a cerca de 45km da fronteira com o Uruguai.\n\nBenedetti viaja neste sábado (1/1) para o Rio de Janeiro para se apresentar ao Botafogo. Em contato com a reportagem do jornal “Acción”, de Larroque, o lateral falou brevemente sobre a mudança.\n\n– Estou motivado – disse Benedetti, sorridente, enquanto fazia compras numa loja da cidade, onde descansa com seus familiares.\n\nBenedetti é um dos jogadores com mais títulos na história do Estudiantes, ao lado de lendas como Juan Ramón Verón, Carlos Bilardo e Carlos Pachamé. Ele fechou com o Botafogo por empréstimo de um ano, com opção de compra – ou obrigação em caso de acesso à Série A."
     },
     {
-      "id": "cc31800fe686c3e2",
-      "titulo": "Palmeiras não supera recorde histórico do Botafogo no prêmio Rei da América",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/palmeiras-nao-supera-recorde-historico-do-botafogo-no-premio-rei-da-america/",
-      "publicado_em": "2026-12-31T16:17:00-03:00",
-      "texto_completo": true,
-      "texto": "Campeão da Libertadores e da Copa do Brasil em 2026, o Palmeiras não conseguiu superar o recorde do Botafogo campeão brasileiro e da Libertadores em 2024 no prêmio Rei da América.\n\nA tradicional premiação realizada pelo jornal uruguaio “El País” divulgou nesta quinta-feira (31/12) a seleção do continente no ano de 2026, e o Palmeiras colocou seis jogadores, atrás dos sete do Botafogo-2024 e do Atlético Nacional-2016.\n\nEm 2024, o Glorioso teve na seleção John, Alexander Barboza, Alex Telles, Marlon Freitas, Thiago Almada, Savarino e Luiz Henrique, eleito o Rei da América, além do técnico Artur Jorge.\n\nA seleção de 2026 ficou assim: Carlos Miguel (Palmeiras); Giay (Palmeiras), Gustavo Gómez (Palmeiras), Herrera (Boca Juniors) e Lautaro Blanco (Boca Juniors); Marlon Freitas (Palmeiras), Paredes (Boca Juniors, eleito o Rei da América) e Arrascaeta (Flamengo); Arias (Palmeiras), Flaco López (Palmeiras) e Merentiel (Boca Juniors) – Técnico: Abel Ferreira (Palmeiras)."
-    },
-    {
-      "id": "e27550c7ed9f780e",
-      "titulo": "Polícia mantém veto a São Januário em clássicos e inclui restrição a Vasco x Botafogo",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/policia-mantem-veto-sao-januario-classicos-inclui-restricao-vasco-x-botafogo/",
-      "publicado_em": "2026-12-31T15:52:53-03:00",
-      "texto_completo": true,
-      "texto": "São Januário pode estar com os dias contados para receber clássico. O estádio, que já não recebia jogos do Vasco contra Flamengo ou Fluminense, também deve ficar sem as partidas contra o Botafogo neste início de 2027. A informação é do site “GE” e do jornalista Thiago Carvalho, da Band.\n\nO Bepe (Batalhão Especializado em Policiamento em Estádios) detectou “elevação do grau de risco” em Vasco x Botafogo. Por ora, o clássico está vetado e só será autorizado mediante “análise mais criteriosa das condições de segurança”.\n\nO motivo é que o laudo de segurança aponta que “atualmente o entorno do Estádio e sobretudo seus acessos não oferecem condições mínimas de segurança para a realização de clássicos regionais, ainda que com emprego massivo da Polícia Militar“.\n\nHá um Vasco x Botafogo previsto para janeiro pelo Campeonato Carioca. O clássico pode ser disputado em outro estado. Uma das possibilidades já ventiladas é que a partida seja disputada no Castelão, em São Luís, no Maranhão."
-    },
-    {
       "id": "4bd93cfe0dfb35d6",
       "titulo": "Tiquinho se despede: \"Não nasci Botafogo, mas prometo ser para sempre\"",
       "fonte": "ge",
@@ -367,15 +367,6 @@
       "publicado_em": "2026-12-30T15:45:53-03:00",
       "texto_completo": true,
       "texto": "Luís Castro, com passagens por Botafogo e Grêmio no Brasil, comemora o aniversário de três anos da temporada em que sagrou como o técnico mais vencedor do mundo.\n\nEm 2023, o comandante português conseguiu incríveis 52 triunfos em 75 jogos oficiais. Aquela foi justamente a temporada em que estava no Botafogo. Foram 25 vitórias no clube carioca, até o momento em que decidiu aceitar uma proposta do Al Nassr e rumou para a Arábia Saudita, onde venceu mais 27 vezes à frente do time de Cristiano Ronaldo.\n\nEste número de 52 vitórias nunca foi superado. Pep Guardiola, por exemplo, teve 47 vitórias no ano em que conquistou a tripleta com o Manchester City. Hansi Flick teve 48 triunfos a frente do Barcelona em 2026. Quem chegou mais perto foi Luis Enrique, que venceu 50 vezes com o PSG no ano passado.\n\nLuís Castro participou do Fala a Fonte, no YouTube da ESPN, relembrou e comparou as suas duas passagens no Brasil, tanto pelo Botafogo quanto pelo Grêmio.\n\n“Há um lado comum aos dois trabalhos: uma construção de dois clubes em dificuldades. “O Botafogo precisava por uma reconstrução de infraestrutura e elenco, e o Grêmio debaixo de uma crise financeira, pretendendo reunir seu elenco com a base. No Botafogo, houve tempo para fazer, tive momentos críticos...no futebol brasileiro, se você tem duas derrotas, é crise. Mas no Botafogo houve o tempo necessário para erguer tudo aquilo que queríamos fazer. Havia um objetivo claro: ser campeão em três temporadas e disputar a final da Libertadores O Artur Jorge conseguiu ser campeão. Eu estive em outro tempo, de reconstrução, ele esteve no de títulos”, disse Luís Castro.\n\n“No Grêmio, eu também acho que as coisas foram conseguidas. O Renato termina a temporada em uma final da Copa (do Brasil), fora do Z-4. Portanto, com objetivos cumpridos. Eu tinha objetivo de rentabilizar meninos da base, conseguimos (Luís Castro citou Gabriel Mec e Viery como jovens que foram vendidos). Ganhar o Gauchão, conseguimos. Na Copa do Brasil estávamos na semifinal, o Renato levou à final. Além de permanecer na Série A, conseguiu ir à Libertadores. Esses são os fatos. Agora, não me preocupo como as pessoas me olham, me preocupo muito mais como me olho. O que me interessa é levar o clube aos objetivos. Nem sempre conseguimos cumprir o que os outros esperam de nós”, completou.\n\nLuís Castro deixou o Grêmio em setembro, depois de uma derrota para o Vasco. Desde então, admite que recebeu algumas propostas, mas não acerto com nenhum clube.\n\n“Na saída do Grêmio, a decisão foi clara: parar para refletir e tomar a melhor decisão. Tem tido situações para decidirmos, mas a decisão tem sido não voltar ao trabalho e fazer somente no próximo ano. É isso o que faremos”, disse."
-    },
-    {
-      "id": "802e3ed4ac80f9cf",
-      "titulo": "Artilheiro do Botafogo Sub-20 projeta Copinha e fala sobre responsabilidade",
-      "fonte": "Lance!",
-      "url": "https://www.lance.com.br/botafogo/artilheiro-do-botafogo-sub-20-projeta-copinha-e-fala-sobre-responsabilidade.html",
-      "publicado_em": "2026-12-30T15:00:37-03:00",
-      "texto_completo": true,
-      "texto": "Atacante de 19 anos foi o goleador do sub-20 alvinegro na última temporada\n\nO Botafogo terá em Arthur Izaque uma das referências ofensivas para a disputa da Copa São Paulo de Futebol Júnior de 2027. Artilheiro da equipe sub-20 na temporada passada, com 12 gols em 48 partidas, o atacante de 19 anos chega ao torneio com a experiência de quem já conhece a competição. Na edição anterior, o jogador balançou as redes três vezes e deu uma assistência na campanha alvinegra, encerrada nas quartas de final.\n\nA participação na última Copinha é vista pelo centroavante como um diferencial para o novo desafio. Sem considerar a experiência uma fonte de pressão, Arthur destacou a responsabilidade de defender o Botafogo e a importância do aprendizado adquirido no torneio.\n\n— É um privilégio disputar a Copinha. Não me sinto pressionado, mas isso não tira a minha responsabilidade. Acredito que ter jogado a última edição facilita pela experiência que adquiri. Isso faz toda a diferença em momentos decisivos do campeonato — afirmou.\n\nO desempenho ao longo de 2026 também abriu espaço para Arthur Izaque no elenco profissional. O atacante participou de seis partidas pela equipe principal, todas pelo Campeonato Carioca, e contribuiu com uma assistência. Na base, além dos 12 gols, registrou um passe para gol em 48 jogos.\n\nAo avaliar a última temporada, o jogador destacou a regularidade coletiva do Botafogo nas disputas por títulos, mas reconheceu que ainda tem margem para evoluir individualmente. O objetivo é transformar o desempenho em mais uma motivação para 2027.\n\n— Foi um bom ano da equipe. Conseguimos chegar às finais e brigar por títulos, e é isso que sempre buscamos dentro do Botafogo. Claro que sempre queremos vencer, mas estar sempre na disputa mostra que o trabalho foi consistente. Individualmente falando, fui feliz em ser o artilheiro do sub-20, mas sei que podia ter feito melhor também. Isso só me motiva ainda mais para 2027 — declarou.\n\nBotafogo estreia na Copinha contra o Capivariano\n\nO Botafogo está no Grupo 13 da Copa São Paulo de Futebol Júnior, com sede em Ribeirão Preto, no interior de São Paulo. A estreia alvinegra será neste domingo (3), às 21h, contra o Capivariano. Comercial-SP e QFC-RN são os outros adversários da chave.\n\nCom a expectativa de disputar a classificação, Arthur Izaque reconheceu o peso da camisa alvinegra e a responsabilidade de representar o clube na competição. O atacante também ressaltou a necessidade de concentração durante os confrontos da primeira fase.\n\n— Sabemos que, com o peso da camisa do Botafogo, temos uma expectativa maior e que vamos ser tratados como favoritos dentro do grupo. Devemos entrar concentrados, aproveitando as oportunidades e dando o nosso melhor em todas as partidas — completou.\n\nTrajetória de Arthur Izaque no Botafogo\n\nNatural de Belo Horizonte, em Minas Gerais, Arthur Izaque iniciou sua trajetória nas categorias de base do América-MG e da Ferroviária. O atacante chegou ao Botafogo em 2025 e conquistou o Campeonato Carioca Sub-20 logo em seu primeiro ano no clube.\n\nDesde então, soma 59 partidas pela categoria, com 13 gols e uma assistência. O jogador também acumula seis apresentações pelo time profissional, consolidando sua participação em diferentes etapas do futebol alvinegro."
     }
   ]
 }
