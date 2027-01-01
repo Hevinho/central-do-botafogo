@@ -1,21 +1,21 @@
 {
-  "atualizado_em": "2027-01-01T18:30:24.879836-03:00",
+  "atualizado_em": "2027-01-01T19:15:27.941266-03:00",
   "contagem_fontes": {
-    "ge": 11,
-    "O Globo": 2,
-    "FogãoNET": 16,
+    "ge": 12,
+    "O Globo": 1,
+    "FogãoNET": 15,
     "ESPN": 3,
     "Lance!": 4
   },
   "noticias": [
     {
-      "id": "2fe6db3e2bc4d5ac",
-      "titulo": "Thiago Alves alega questões familiares e não é mais gerente de futebol do Botafogo",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/thiago-alves-alega-questoes-familiares-nao-gerente-futebol-botafogo/",
-      "publicado_em": "2027-01-01T18:32:04-03:00",
+      "id": "79983dd97f170d7f",
+      "titulo": "Thiago Alves deixa cargo de gerente de futebol do Botafogo",
+      "fonte": "ge",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/01/thiago-alves-deixa-cargo-de-gerente-de-futebol-do-botafogo.ghtml",
+      "publicado_em": "2027-01-01T19:05:52.954000-03:00",
       "texto_completo": true,
-      "texto": "Thiago Alves, conhecido no meio como Thiagão, não é mais gerente de futebol do Botafogo. Ele alegou questões familiares e não seguirá em 2027 no clube, que passa a ter Rodrigo Caetano como CEO do futebol. A informação é de Wellington Arruda em conjunto com o “Canal do Medeiros”.\n\nO profissional chegou ao Glorioso em agosto, trazido pelo presidente do clube social, João Paulo Magalhães Lins, mas não teve sua contratação nem sequer anunciada de forma oficial.\n\nA contratação de Thiago Alves foi muito criticada pela torcida por conta da relação de amizade com João Paulo, com quem trabalhou na época em que ele era gestor do Boavista. O presidente, na ocasião, fez uma forte defesa do profissional, com a frase “chiem o que quiser” que revoltou parte dos torcedores.\n\n– O cara trabalhou 18 anos comigo, é uma pessoa que eu confio extremamente e que a responsabilidade nesse momento, transitória, está conosco e ele é o meu cara de confiança. Então, chiem o que quiser. Ele é extremamente qualificado, extremamente inteligente, extremamente bem relacionado, é um profissional competentíssimo que não voltaria para o Brasil se não fosse num pedido meu, continuaria trabalhando no exterior, que era onde ele estava nos últimos três ou quatro anos. É um cara de ponta – disse João Paulo no dia 3 de setembro, num áudio vazado.\n\nThiago Alves foi um dos nomes trazidos por João Paulo para o futebol alvinegro em 2026, além do auxiliar Marcelo Salles, do preparador físico Ronaldo Torres e do assessor de arbitragem Marcelo de Lima Henrique, cujas presenças para 2027 também não estão garantidas com a nova gestão."
+      "texto": "Thiago foi um dos profissionais com passagem pelo Boavista contratados pelo presidente do Botafogo, João Paulo Magalhães Lins, que é ex-gestor do clube da Região dos Lagos do Rio de Janeiro.\n\n— Nada disso para mim é importante. Importante é que a gente está nesse momento delicado, que o cara trabalhou 18 anos comigo. É uma pessoa que eu confio extremamente e que a responsabilidade, nesse momento, transitória está conosco e ele é o meu cara de confiança. Chiem o que quiser — afirmou João Paulo, em setembro.\n\nO Botafogo passa por momento de mudanças no departamento de futebol, comandado pelo novo CEO Rodrigo Caetano. Thiago Alves era esperado como parte da estrutura para 2027, mas optou por seguir rumos distintos e focar na família.\n\nO grupo principal do Botafogo aproveita os últimos dias de férias antes da reapresentação no Espaço Lonier, neste domingo, 3 de janeiro. Um grupo formado em maioria por jovens da base trabalha no CT desde o dia 26 de dezembro."
     },
     {
       "id": "b241d65ff4399580",
@@ -322,15 +322,6 @@
       "publicado_em": "2026-12-30T19:47:03-03:00",
       "texto_completo": true,
       "texto": "Atacante de 22 anos assinou contrato por quatro temporadas com o Glorioso; clube pagará R$ 8 milhões pela contratação do jogador\n\nO Botafogo confirmou nesta quarta-feira (30) a contratação do atacante Túlio Eduardo, que defendeu a Chapecoense na última temporada. Aos 22 anos, o jogador firmou vínculo por quatro anos com o clube carioca, com duração até dezembro de 2030.\n\nPara concretizar o negócio, o Glorioso vai desembolsar R$ 8 milhões, valor correspondente à multa rescisória do atleta.\n\nTúlio chega ao Botafogo em meio à reformulação do setor ofensivo para 2027. O clube já comunicou que não renovará o contrato de Tiquinho Soares, enquanto Júnior Santos também deixou o elenco. O novo atacante terá a concorrência por uma vaga no setor.\n\nTúlio Eduardo teve ascensão rápida no futebol\n\nNatural de Pernambuco, Túlio Eduardo passou pelas categorias de base do Retrô e do Santa Cruz antes de iniciar sua trajetória profissional. Em 2025, defendeu Santa Cruz, Nação e Baraúnas.\n\nNeste ano, o atacante começou a temporada pelo Bandeirante, de São Paulo, e depois se transferiu para o Decisão, de Pernambuco. Na equipe, disputou a Série D e teve participação em nove gols em nove partidas, desempenho que chamou a atenção da Chapecoense.\n\nContratado pelo clube catarinense em julho, Túlio encerrou a temporada com três gols em 19 jogos. Pela Chape, teve a oportunidade de atuar na Série A do Campeonato Brasileiro.\n\nO atacante é descrito como um centroavante com presença na área, bom jogo aéreo e capacidade de fazer o pivô, além de se movimentar para participar da construção das jogadas.\n\nO Botafogo já iniciou a preparação para 2027 com um grupo formado principalmente por atletas das categorias de base. A reapresentação do elenco principal está prevista para 3 de janeiro."
-    },
-    {
-      "id": "4d6a61a8ddede6a4",
-      "titulo": "Após Jair e Peralta, Botafogo anuncia a contratação de Túlio Eduardo",
-      "fonte": "O Globo",
-      "url": "https://oglobo.globo.com/esportes/futebol/botafogo/noticia/2026/12/30/apos-jair-e-peralta-botafogo-anuncia-a-contratacao-de-tulio-eduardo.ghtml",
-      "publicado_em": "2026-12-30T19:10:56.559000-03:00",
-      "texto_completo": true,
-      "texto": "Atacante de 22 anos defendeu a Chapecoense no Campeonato Brasileiro de 2026\n\nPor O Globo — Rio de Janeiro\n\nAtualizado\n\nO Botafogo tem o seu terceiro reforço para a temporada 2027. Nesta quarta-feira (30/12), momentos após anunciar as contratações do volante Jair, ex-Vasco, e do meia uruguaio Mateo Peralta, que estava no Danubio-URU, o alvinegro oficializou o acerto com o atacante Túlio Eduardo, que disputou o Campeonato Brasileiro de 2026 pela Chapecoense.\n\nTúlio Eduardo, de 22 anos, assinou contrato por quatro temporadas (até o fim de 2030). De acordo com o Botafogo, o jogador \"será apresentado em breve\".\n\nPernambucano, Túlio Eduardo iniciou sua formação no Retrô (PE), pelo sub-17. Teve passagem pela base do Santa Cruz e do Rio Grande (RN), mas fez sua estreia no profissional pelo Íbis (PE). Em 2025, começou a se destacar com passagens pelo Santa Cruz, agora no profissional, Nação (SC) e Baraúnas (RN). No ano seguinte, também atuou por Bandeirante (SP) e Decisão (PE).\n\nTúlio Eduardo chegou à Chapecoense em julho de 2026, após destaque na Série D pelo Decisão, com nove participações em gols em nove partidas. Pelo time de Santa Catarina, foram três bolas na rede em 19 jogos."
     }
   ]
 }
