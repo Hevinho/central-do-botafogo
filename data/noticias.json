@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2027-01-01T01:15:53.147372-03:00",
+  "atualizado_em": "2027-01-01T02:00:24.808587-03:00",
   "contagem_fontes": {
     "ge": 12,
     "O Globo": 3,
@@ -8,6 +8,15 @@
     "Lance!": 7
   },
   "noticias": [
+    {
+      "id": "00295ac603a911ba",
+      "titulo": "Ex-Botafogo, Júnior Santos é anunciado como reforço do Juventude",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/ex-botafogo-junior-santos-anunciado-reforco-juventude/",
+      "publicado_em": "2027-01-01T01:56:33-03:00",
+      "texto_completo": true,
+      "texto": "O atacante Júnior Santos, que não teve seu empréstimo renovado pelo Botafogo, foi anunciado na virada do ano como novo reforço do Juventude, que está de volta à Série A.\n\nO artilheiro da Libertadores-2024 chega também por empréstimo ao clube de Caxias do Sul, até o fim do ano, vindo do Atlético-MG. O Galo continuará pagando 60% dos salários do jogador.\n\nEm troca, o Atlético-MG recebeu dois jogadores da base do Juventude: o zagueiro Ícaro Campos, que já estava emprestado e agora vem em definitivo; e o centroavante Nathan Yuri, por empréstimo com opção de compra.\n\nJúnior Santos encerrou sua terceira passagem pelo Botafogo com apenas dois gols em 30 jogos, sendo 14 como titular. O atacante vai encontrar outro ex-companheiro de clube no Juventude: o volante Edenílson."
+    },
     {
       "id": "9068cf21f139867c",
       "titulo": "Lucas Emanuel projeta 2027: ‘Imagino ano bom, Botafogo vai dar volta por cima. Minha meta é fazer muitos gols e ajudar’",
@@ -196,15 +205,6 @@
       "publicado_em": "2026-12-31T12:01:00-03:00",
       "texto_completo": true,
       "texto": "Júnior Santos se despediu do Botafogo. Após o clube anunciar oficialmente sua saída, o Raio postou uma mensagem em tom de agradecimento e gratidão na manhã desta quinta-feira (31/12), no Instagram.\n\n– Obrigado por tudo, Botafogo. Você vai voltar mais forte que nunca. Vou estar na torcida – escreveu o atacante.\n\nAutor de um dos gols do título da Libertadores em 2024, o Jacaré encerrou sua terceira passagem pelo Botafogo sem repetir o sucesso de outrora. Emprestado pelo Atlético-MG, ele não conseguiu se firmar e participou da campanha do rebaixamento para a Série B.\n\nO destino de Júnior Santos em 2027 deve ser o Juventude, clube gaúcho que também contratou o volante Edenílson."
-    },
-    {
-      "id": "1d614012ed8dd6af",
-      "titulo": "Outrora especulado no Botafogo, lateral do São Paulo é anunciado pelo Vila Nova",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/especulado-botafogo-mailton-anunciado-vila-nova/",
-      "publicado_em": "2026-12-31T11:20:00-03:00",
-      "texto_completo": true,
-      "texto": "Apontado como um dos alvos do Botafogo para a Série B, o lateral-direito Maílton foi anunciado nesta quinta-feira (31/12) como reforço do Vila Nova, que volta à primeira divisão depois de 42 anos, em 2027.\n\nMaílton chega ao Vila por empréstimo de um ano junto ao São Paulo. Ele se destacou pelo Fortaleza em 2026, também emprestado, com 13 gols e nove assistências em 57 jogos na temporada.\n\nNa posição, o elenco do Botafogo conta com Vitinho, Mateo Ponte (ambos com possibilidade de sair) e Kadu, que está sendo adquirido junto ao Remo e pode ter mais espaço em 2027."
     },
     {
       "id": "1d951c60a97e4842",
