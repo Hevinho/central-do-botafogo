@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2027-01-01T15:15:28.873793-03:00",
+  "atualizado_em": "2027-01-01T15:30:25.376168-03:00",
   "contagem_fontes": {
     "ge": 10,
     "O Globo": 3,
@@ -8,6 +8,15 @@
     "Lance!": 7
   },
   "noticias": [
+    {
+      "id": "49b447a4b42307ce",
+      "titulo": "Bahia formaliza proposta ao Botafogo pelo atacante Artur",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/bahia-formaliza-proposta-botafogo-artur/",
+      "publicado_em": "2027-01-01T15:24:16-03:00",
+      "texto_completo": true,
+      "texto": "De volta ao Botafogo após atuar por empréstimo no São Paulo, o atacante Artur está na mira do Bahia, que já formalizou uma proposta. A informação é do jornalista André Hernan.\n\nO Grupo City, que controla o futebol do Bahia, tem bom trânsito com os representantes de Artur, o que pode ser um diferencial nas negociações. Os valores da proposta não forem revelados.\n\nArtur não ficou no São Paulo porque o clube não tinha condições de pagar o valor da opção de compra: € 6 milhões (cerca de R$ 36 milhões) por 60% dos direitos econômicos.\n\nO atacante também está sendo alvo de clubes do Oriente Médio e da MLS, dos Estados Unidos. Artur fez cinco gols e deu cinco assistências em 35 pelo São Paulo em 2026."
+    },
     {
       "id": "e730acb2097055c9",
       "titulo": "Botafogo rechaça sondagem do Vasco pelo goleiro Gabriel Batista",
@@ -205,15 +214,6 @@
       "publicado_em": "2026-12-31T18:33:46-03:00",
       "texto_completo": true,
       "texto": "Tem mais jogador saindo do Botafogo. Segundo o jornalista Matheus Mandy, o volante Cristian Medina assinou na última quarta-feira (30/12) a rescisão contratual e não é mais jogador do clube.\n\nMedina chegou com bastante expectativa, mas decepcionou em sua passagem pelo Botafogo, com dois gols marcados e uma assistência em 39 jogos (35 como titular).\n\nApesar de ter contrato até 2029, o volante tinha direito de rescindir o vínculo em caso de rebaixamento. Além disso, o Botafogo também não quis pagar US$ 6 milhões para adquirir 50% de seus direitos econômicos.\n\nCristian Medina tem negociações em andamento com o Inter Miami, da MLS, e foi alvo de diversas sondagens, entre elas do River Plate, de um clube da segunda divisão da Inglaterra e do Al-Gharafa, do Catar."
-    },
-    {
-      "id": "17c87f9998a6598d",
-      "titulo": "Gastón Benedetti curte últimos dias de férias na Argentina antes de se juntar ao Botafogo: ‘Estou motivado’",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/gaston-benedetti-curte-ultimos-dias-ferias-argentina-juntar-botafogo-motivado/",
-      "publicado_em": "2026-12-31T17:35:00-03:00",
-      "texto_completo": true,
-      "texto": "Reforço do Botafogo, o lateral-esquerdo Gastón Benedetti está passando os últimos dias em sua cidade natal, a pequena Larroque, na província de Entre Ríos, a cerca de 45km da fronteira com o Uruguai.\n\nBenedetti viaja neste sábado (1/1) para o Rio de Janeiro para se apresentar ao Botafogo. Em contato com a reportagem do jornal “Acción”, de Larroque, o lateral falou brevemente sobre a mudança.\n\n– Estou motivado – disse Benedetti, sorridente, enquanto fazia compras numa loja da cidade, onde descansa com seus familiares.\n\nBenedetti é um dos jogadores com mais títulos na história do Estudiantes, ao lado de lendas como Juan Ramón Verón, Carlos Bilardo e Carlos Pachamé. Ele fechou com o Botafogo por empréstimo de um ano, com opção de compra – ou obrigação em caso de acesso à Série A."
     },
     {
       "id": "4bd93cfe0dfb35d6",
