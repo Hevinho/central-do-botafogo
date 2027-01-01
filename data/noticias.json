@@ -1,11 +1,11 @@
 {
-  "atualizado_em": "2026-12-31T22:30:27.478942-03:00",
+  "atualizado_em": "2026-12-31T22:45:28.145561-03:00",
   "contagem_fontes": {
     "ge": 12,
     "O Globo": 3,
     "FogãoNET": 15,
     "ESPN": 3,
-    "Lance!": 6
+    "Lance!": 7
   },
   "noticias": [
     {
@@ -18,8 +18,17 @@
       "texto": "Apenas 17 anos, estreia com gol e multa rescisória de R$ 755 milhões. Escolhido pelo “GE” como a provável “Joia 2027” do Botafogo, Lucas Emanuel tem expectativas altas para a próxima temporada e não se assusta com a responsabilidade.\n\n– É uma sensação inexplicável ser uma joia de um clube tão grande quanto o Botafogo. É um sonho também, né? Desde pequeno eu trabalho para isso – afirmou Lucas Emanuel, ao site “GE”.\n\n– Não pesa. É um privilégio ser a joia do Botafogo. É desfrutar e dar o meu máximo, melhorar todos os dias para conquistar tudo de melhor. O trabalho sempre ajuda. Desde a base a gente trabalha para caramba para chegar aqui. Tudo é fruto de muito trabalho e dedicação – contou.\n\nCom faro de gol, Lucas Emanuel planeja ajudar o Botafogo na reconstrução, após a queda para a Série B.\n\n– Imagino um ano bom, que o Botafogo vai dar a volta por cima, que vai voltar de onde não deveria ter saído. É um clube que merece viver as melhores coisas dentro do futebol. Minha meta é fazer muitos gols e ajudar o Botafogo da melhor forma possível. É seguir o que estou fazendo, que creio que vai dar tudo certo novamente – completou."
     },
     {
+      "id": "928b6566a4d3df5d",
+      "titulo": "Botafogo anuncia contratação de Benedetti, lateral do Estudiantes, por empréstimo",
+      "fonte": "Lance!",
+      "url": "https://www.lance.com.br/botafogo/botafogo-anuncia-contratacao-de-benedetti-lateral-do-estudiantes-por-emprestimo.html",
+      "publicado_em": "2026-12-31T21:50:06-03:00",
+      "texto_completo": true,
+      "texto": "Argentino de 25 anos chega ao Glorioso com vínculo de uma temporada e opção de compra\n\nO Botafogo anunciou nesta quinta-feira (31) a contratação do lateral-esquerdo Gastón Benedetti, de 25 anos, que pertence ao Estudiantes, da Argentina. O defensor chega ao Glorioso por empréstimo de uma temporada, com possibilidade de compra ao término do vínculo, e será reforço da equipe para 2027.\n\nRevelado pelo próprio Estudiantes, Benedetti construiu sua trajetória profissional no futebol argentino. O lateral chegou ao clube ainda aos 11 anos e passou pelas categorias de base antes de alcançar a equipe principal. Aos 21, também teve uma experiência por empréstimo no Guillermo Brown, da Argentina.\n\nPassagem com títulos no Estudiantes\n\nA primeira temporada de destaque no time profissional foi em 2023. Naquele ano, disputou 42 partidas, participou diretamente de seis gols e conquistou a Copa Argentina. O desempenho também rendeu uma convocação para a Seleção Argentina Sub-23, pela qual participou de amistosos.\n\nNos anos seguintes, Benedetti ampliou a lista de conquistas pelo Estudiantes. Em 2024 e 2025, foi bicampeão do Campeonato Argentino e do Trofeo de Campeones.\n\nNa última temporada, o lateral voltou a levantar uma taça com a equipe argentina, desta vez na Supercopa Argentina. Também participou da campanha que terminou com o vice-campeonato da Libertadores. Ao longo do ano, entrou em campo 38 vezes e distribuiu quatro assistências.\n\nNo total, Benedetti soma aproximadamente 150 partidas pelo Estudiantes. Agora, o argentino terá sua primeira experiência no futebol brasileiro ao defender o Botafogo a partir de 2027. O clube ainda divulgará os detalhes da coletiva de apresentação do jogador."
+    },
+    {
       "id": "4e0c18605d735239",
-      "titulo": "Botafogo anuncia a contratação do lateral-esquerdo Benedetti, ex-Estudiantes",
+      "titulo": "Bota anuncia a contratação do lateral-esquerdo Benedetti",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/31/botafogo-anuncia-a-contratacao-do-lateral-esquerdo-benedetti-ex-estudiantes.ghtml",
       "publicado_em": "2026-12-31T21:03:57.389000-03:00",
@@ -55,7 +64,7 @@
     },
     {
       "id": "d3cfe41daaab0a1b",
-      "titulo": "Botafogo anuncia contratação do atacante Ademir",
+      "titulo": "Botafogo anuncia contratação de Ademir, ex-atacante do Bahia",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/31/botafogo-anuncia-contratacao-de-ademir-ex-atacante-do-bahia.ghtml",
       "publicado_em": "2026-12-31T20:34:26.054000-03:00",
