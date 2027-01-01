@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2027-01-01T20:15:50.490861-03:00",
+  "atualizado_em": "2027-01-01T20:30:23.047230-03:00",
   "contagem_fontes": {
     "ge": 11,
     "O Globo": 1,
@@ -8,6 +8,15 @@
     "Lance!": 3
   },
   "noticias": [
+    {
+      "id": "8d61c93a0dc8eee2",
+      "titulo": "Segovinha se despede do Botafogo para jogar no México: ‘Momentos que ficarão para sempre na minha memória’",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/segovinha-despede-botafogo-jogar-mexico/",
+      "publicado_em": "2027-01-01T20:22:00-03:00",
+      "texto_completo": true,
+      "texto": "O meia-atacante Matías Segovia se despediu do Botafogo em suas redes sociais, após seu contrato com o clube ter se encerrado na última quinta-feira (31/12). O paraguaio está a caminho do León, do México, para a temporada 2027.\n\n“Hoje me despeço do Botafogo com o coração cheio de gratidão e orgulho por ter vestido essa camisa tão especial. Encerro um ciclo de muitos aprendizados, desafios e momentos que ficarão para sempre na minha memória“, escreveu Segovinha, agradecendo em especial aos torcedores:\n\n“Meu agradecimento especial vai para a torcida botafoguense. Uma torcida apaixonada, que vive intensamente o futebol e que me fez entender a grandeza de ser Botafogo. Obrigado por cada mensagem de carinho, por cada incentivo e por toda a energia que vinha das arquibancadas. Foi um privilégio sentir de perto essa paixão e jogar por vocês“.\n\nSegovinha estava emprestado ao América-MG, que acabou rebaixado para a Série C, e marcou sete gols em 39 jogos no Coelho, com três assistências, em 2026. O jogador também atuou por RWDM Brussels e Al Ain durante seu vínculo com o Botafogo."
+    },
     {
       "id": "bd5ae545b252fb97",
       "titulo": "Ronaldo Torres e Marcelo Salles não terão contratos renovados e deixam o Botafogo",
@@ -169,15 +178,6 @@
       "publicado_em": "2027-01-01T09:40:35.275000-03:00",
       "texto_completo": true,
       "texto": "O Botafogo anunciou nesta sexta-feira a contratação de Rodrigo Caetano para ser o CEO do futebol do clube a partir de 2027. O ex-coordenador executivo das seleções masculinas do Brasil, que não teve o contrato renovado pela CBF, vai ser o nome forte para chefiar a reestruturação do departamento alvinegro após a queda para a Série B. Sua apresentação oficial será no próximo dia 11.\n\nLogo após o anúncio, Rodrigo Caetano e o Botafogo publicaram um vídeo nas redes sociais com a primeira mensagem do CEO para a torcida. O dirigente pregou união e manifestou o objetivo de buscar o acesso para a Série A do Campeonato Brasileiro em 2028 com o clube estruturado:\n\n— Olá, torcida alvinegra. Passando aqui para desejar um feliz ano novo a toda a família Botafogo. Acima de tudo agradecer as mensagens de carinho, de boas-vindas recebidas até o presente momento. E principalmente assumir um compromisso com todos vocês de muita dedicação, trabalho e empenho ao longo de toda essa jornada de 2027. Para que juntos, com união de todos, conquistemos o acesso para a Série A do ano de 2028. Eu tenho absoluta certeza que isso só será possível com a ajuda e o apoio de todos vocês. Mas que voltemos em 2028 para a Série A com o clube totalmente estruturado, de forma sólida e responsável. Vamos, vamos, Botafogo!\n\nRodrigo Caetano iniciou o trabalho nos bastidores do Botafogo antes mesmo de ser anunciado oficialmente. O dirigente já participava ativamente de reuniões sobre o planejamento para 2027, com envolvimento em movimentações no mercado. Nos últimos dois dias, o clube anunciou cinco reforços (o lateral-esquerdo Benedetti, o meia Peralta, o volante Jair e os atacantes Túlio Eduardo e Ademir), além do técnico uruguaio Paulo Pezzolano.\n\nQuem tocou as negociações foi Gabriel de Alba, empresário mexicano que é o novo investidor da SAF alvinegra. Nos últimos dias, Rodrigo Caetano pediu mais informações sobre o clube carioca. Na sexta, o dirigente e Gabriel de Alba se reuniram mais uma vez de forma virtual.\n\nHoras depois, Rodrigo Caetano fez nova reunião com o Atlético-MG, outro clube interessado, mas não chegou a um acordo e encerrou as conversas. O acerto com o Botafogo veio na sequência. O nome do dirigente sempre agradou internamente, mas o vínculo com a CBF afastou Rodrigo do Botafogo anteriormente. Com a saída da entidade, ele voltou à pauta alvinegra."
-    },
-    {
-      "id": "6a69f8164a081805",
-      "titulo": "Meia do Botafogo, Ziyech é especulado em clubes do Cazaquistão, mas valores assustam",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-ziyech-alvo-clube-cazaquistao-valores-assustam/",
-      "publicado_em": "2027-01-01T09:35:00-03:00",
-      "texto_completo": true,
-      "texto": "O futuro de Hakim Ziyech segue sendo alvo de especulações ao redor do planeta. Após Rússia, Marrocos e Belarus, o meia do Botafogo agora está sendo oferecido a clubes do Cazaquistão, segundo o portal cazaque “AS News“.\n\nUm dos clubes que recebeu o nome de Ziyech foi o Okzhetpes, quarto colocado na última Premier League do Cazaquistão. No entanto, a pedida salarial foi considerada alta demais e as conversas não avançaram.\n\nA reportagem citou também a mesma situação acontecendo com o ML Vitebsk, de Belarus, quando Ziyech teria pedido um salário na casa dos US$ 150 mil (cerca de R$ 860 mil).\n\nZiyech tem contrato com o Botafogo até dezembro de 2028, mas sua permanência para a Série B é considerada improvável. O marroquino fez apenas nove jogos com a camisa alvinegra, sem gols ou assistências."
     },
     {
       "id": "d64db46295ca6402",
