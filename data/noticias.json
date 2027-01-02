@@ -1,11 +1,11 @@
 {
-  "atualizado_em": "2027-01-02T15:45:23.842286-03:00",
+  "atualizado_em": "2027-01-02T16:00:40.818348-03:00",
   "contagem_fontes": {
-    "ge": 11,
+    "ge": 12,
     "O Globo": 1,
-    "FogãoNET": 15,
+    "FogãoNET": 16,
     "ESPN": 4,
-    "Lance!": 1
+    "Lance!": 0
   },
   "noticias": [
     {
@@ -28,7 +28,7 @@
     },
     {
       "id": "e9433d9ca2c2f67a",
-      "titulo": "Experiência com acessos e reestruturação: o currículo de Rodrigo Caetano antes do Botafogo",
+      "titulo": "Experiência com acessos e reestruturação: o currículo de Rodrigo Caetano",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/02/experiencia-com-acessos-e-reestruturacao-o-curriculo-de-rodrigo-caetano-antes-do-botafogo.ghtml",
       "publicado_em": "2027-01-02T14:00:00.936000-03:00",
@@ -153,8 +153,17 @@
       "texto": "Revelado o nome do jogador que o Cruzeiro quer incluir na negociação na qual contratou Vitinho, do Botafogo. De acordo com o site “Central da Toca“, o lateral-direito Kauã Moraes irá para o Glorioso na temporada 2027.\n\nKauã Moraes tem 20 anos de idade e é considerado uma promessa no Cruzeiro, que o contratou junto ao Athletico-PR em 2025 por mais de R$ 10 milhões. Ele foi revelado na base do Palmeiras.\n\nO Botafogo já confirmou na manhã deste sábado (2/1) a venda de Vitinho, mas ainda não a chegada de Kauã Moraes."
     },
     {
+      "id": "d8fc1cc597f2076a",
+      "titulo": "BOTAFOGO OFICIALIZA VENDA DE VITINHO AO CRUZEIRO",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-oficializa-venda-de-vitinho-ao-cruzeiro/",
+      "publicado_em": "2027-01-02T11:15:49-03:00",
+      "texto_completo": true,
+      "texto": "Vitinho não é mais jogador do Botafogo. O Alvinegro informou na manhã deste sábado que vendeu o lateral-direito para o Cruzeiro e que manteve 20% dos direitos econômicos.\n\nDe acordo com a imprensa, a venda de Vitinho é cerca de € 3 milhões, mais a chegada do jovem Kauan Moraes.\n\nLeia o comunicado do Botafogo abaixo.\n\n“O Botafogo informa que concluiu neste sábado (2/1) a transferência em definitivo do lateral-direito Vitinho para o Cruzeiro Esporte Clube. Como parte da negociação, o Botafogo manterá 20% dos direitos econômicos do atleta.\n\nContratado em 2024, Vitinho teve participação importante em uma das temporadas mais vitoriosas da história recente do Botafogo, integrando o elenco campeão da CONMEBOL Libertadores e do Campeonato Brasileiro. Em 2025, suas atuações pelo Glorioso também o levaram à Seleção Brasileira, com convocações para partidas das Eliminatórias Sul-Americanas e amistosos preparatórios para a Copa do Mundo de 2026. O lateral chegou a integrar a pré-lista de convocados para a competição.\n\nO Botafogo agradece a contribuição de Vitinho para as conquistas históricas e reconhece sua dedicação e profissionalismo durante sua trajetória com a #GloriosaCamisa. O Clube deseja ao atleta muito sucesso na sequência de sua carreira e em seus novos desafios profissionais. #BFR”"
+    },
+    {
       "id": "bf3077541ccc7f69",
-      "titulo": "Botafogo anuncia venda de Vitinho para o Cruzeiro",
+      "titulo": "Botafogo vende lateral Vitinho ao Cruzeiro; veja valores",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/02/botafogo-acerta-venda-de-vitinho-para-o-cruzeiro.ghtml",
       "publicado_em": "2027-01-02T11:00:48.281000-03:00",
@@ -172,7 +181,7 @@
     },
     {
       "id": "45110eabd274176b",
-      "titulo": "Botafogo anuncia rescisão de contrato em comum acordo com Medina",
+      "titulo": "Botafogo anuncia rescisão de contrato com Medina",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/02/botafogo-anuncia-rescisao-de-contrato-amigavel-com-medina.ghtml",
       "publicado_em": "2027-01-02T10:39:18.539000-03:00",
@@ -252,6 +261,15 @@
       "texto": "Rodrigo Caetano é, oficialmente, o novo CEO de futebol do Botafogo. O anúncio oficial aconteceu na manhã deste dia 1° de janeiro de 2027. O vínculo do ex-coordenador executivo geral das Seleções Masculinas com a CBF tinha duração até o dia 31 de dezembro de 2026, que se encerrou na última quinta-feira.\n\nA ESPN antecipou nos últimos dias como o cartola estava participando ativamente da organização e planejamento do Botafogo para a temporada 2027, principalmente com relação ao mercado de transferências da equipe, que disputará a Série B do Campeonato Brasileiro após o rebaixamento.\n\nNas últimas horas de 2026, o Botafogo oficializou as contratações do defensor Gaston Benedetti, ex-Estudiantes, e do atacante Ademir. Nos últimos dias, o Glorioso havia oficializado ainda a chegada do meio-campista Jair, que estava no Vasco.\n\nEm meio à preparação para este ano, o Botafogo trabalha para a estreia no Campeonato Carioca, que deverá acontecer entre os dias 13 e 14 de janeiro, contra o Sampaio Corrêa."
     },
     {
+      "id": "e58dbdd5f65f23f3",
+      "titulo": "Botafogo anuncia contratação de Rodrigo Caetano para comandar o futebol do clube a partir de 2027",
+      "fonte": "ge",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/01/botafogo-anuncia-a-contratacao-do-diretor-rodrigo-caetano.ghtml",
+      "publicado_em": "2027-01-01T09:40:35.275000-03:00",
+      "texto_completo": true,
+      "texto": "O Botafogo anunciou nesta sexta-feira a contratação de Rodrigo Caetano para ser o CEO do futebol do clube a partir de 2027. O ex-coordenador executivo das seleções masculinas do Brasil, que não teve o contrato renovado pela CBF, vai ser o nome forte para chefiar a reestruturação do departamento alvinegro após a queda para a Série B. Sua apresentação oficial será no próximo dia 11.\n\nLogo após o anúncio, Rodrigo Caetano e o Botafogo publicaram um vídeo nas redes sociais com a primeira mensagem do CEO para a torcida. O dirigente pregou união e manifestou o objetivo de buscar o acesso para a Série A do Campeonato Brasileiro em 2028 com o clube estruturado:\n\n— Olá, torcida alvinegra. Passando aqui para desejar um feliz ano novo a toda a família Botafogo. Acima de tudo agradecer as mensagens de carinho, de boas-vindas recebidas até o presente momento. E principalmente assumir um compromisso com todos vocês de muita dedicação, trabalho e empenho ao longo de toda essa jornada de 2027. Para que juntos, com união de todos, conquistemos o acesso para a Série A do ano de 2028. Eu tenho absoluta certeza que isso só será possível com a ajuda e o apoio de todos vocês. Mas que voltemos em 2028 para a Série A com o clube totalmente estruturado, de forma sólida e responsável. Vamos, vamos, Botafogo!\n\nRodrigo Caetano iniciou o trabalho nos bastidores do Botafogo antes mesmo de ser anunciado oficialmente. O dirigente já participava ativamente de reuniões sobre o planejamento para 2027, com envolvimento em movimentações no mercado. Nos últimos dois dias, o clube anunciou cinco reforços (o lateral-esquerdo Benedetti, o meia Peralta, o volante Jair e os atacantes Túlio Eduardo e Ademir), além do técnico uruguaio Paulo Pezzolano.\n\nQuem tocou as negociações foi Gabriel de Alba, empresário mexicano que é o novo investidor da SAF alvinegra. Nos últimos dias, Rodrigo Caetano pediu mais informações sobre o clube carioca. Na sexta, o dirigente e Gabriel de Alba se reuniram mais uma vez de forma virtual.\n\nHoras depois, Rodrigo Caetano fez nova reunião com o Atlético-MG, outro clube interessado, mas não chegou a um acordo e encerrou as conversas. O acerto com o Botafogo veio na sequência. O nome do dirigente sempre agradou internamente, mas o vínculo com a CBF afastou Rodrigo do Botafogo anteriormente. Com a saída da entidade, ele voltou à pauta alvinegra."
+    },
+    {
       "id": "d64db46295ca6402",
       "titulo": "Botafogo em 2027: quando time volta e os primeiros jogos da temporada",
       "fonte": "ESPN",
@@ -262,7 +280,7 @@
     },
     {
       "id": "a87b78444fbbf5a4",
-      "titulo": "Quais são os desejos do Botafogo para 2027? Veja lista de pendências para a temporada",
+      "titulo": "Quais são os desejos do Botafogo para 2027? Veja lista de pendências",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/01/quais-sao-os-desejos-do-botafogo-para-2027-veja-lista-de-pendencias-para-a-temporada.ghtml",
       "publicado_em": "2027-01-01T04:00:00.766000-03:00",
@@ -270,17 +288,8 @@
       "texto": "Um novo ano começa e, com ele, a torcida do Botafogo renova seus desejos. As expectativas terão de ser mais baixas devido à participação na Série B pela quarta vez, mas ainda há diversos pedidos possíveis para os alvinegros. O ge mostra alguns dos desejos do Botafogo para 2027 abaixo.\n\nO retorno à Série A\n\nO primeiro desejo é também o mais óbvio: voltar à primeira divisão do Campeonato Brasileiro. Após uma queda livre na reta final de 2026, o Botafogo terá que disputar a Série B pela quarta vez na história - uma realidade que força principalmente readequações financeiras.\n\nNa segunda divisão nacional, o clube será comandado por Paulo Pezzolano, elogiado internamente pelo trabalho no acesso do Cruzeiro. Ao planejar a campanha, o Botafogo precisará considerar ainda a logística pelo Brasil, visto que o clube só jogará no Rio de Janeiro como mandante.\n\nNas experiências prévias na Série B, o Botafogo acumulou dois títulos (2015 e 2021) e um vice-campeonato (2003).\n\nUm ataque menos instável\n\nSomar pontos e vencer jogos passa, inevitavelmente, pelo ato de marcar gols. E esse foi um dos maiores problemas dentre os atacantes do Botafogo na temporada 2026. Não à toa, o ano terminou com Danilo, um volante, como artilheiro.\n\nArthur Cabral, antes a principal referência do Botafogo na área, passou o segundo semestre inteiro sem balançar as redes, vivendo o maior jejum da carreira. Tiquinho Soares chegou em agosto e assumiu a titularidade, mas fez apenas dois gols e não teve o contrato renovado.\n\nComo parte da reformulação do elenco, o Botafogo contratou o centroavante Túlio Eduardo, vindo da Chapecoense. O atacante teve ascensão meteórica e passou por três clubes em 2026, um deles na Série D.\n\nTítulo inédito?\n\nA cada ano, a torcida do Botafogo renova o pedido por um grande título que ainda falta: a Copa do Brasil. O clube tem como melhor campanha um vice em 1999 para o Juventude.\n\nComo caiu para a Série B, o Botafogo não vai iniciar a disputa na quinta fase, como os demais clubes da elite do Brasileirão. A trajetória alvinegra vai começar na segunda fase, aumentando o caminho que deverá ser percorrido em busca da taça.\n\nUm título do torneio também pode servir como porta de entrada para a Libertadores, principal torneio da América do Sul. No entanto, caso vença a Copa do Brasil, o Botafogo terá que conseguir o acesso para poder disputar a Libertadores, já que clubes na segunda divisão não podem jogar pelo regulamento da Conmebol.\n\nRecuperação judicial e transferência à GDA\n\nO Botafogo protocolou pedido de recuperação judicial em maio de 2026 e caminha para convocar a Assembleia Geral de Credores, em que o plano poderá ser aprovado. O aval ao processo recuperacional da SAF, por sua vez, vai permitir que haja a transferência das ações da SAF ao empresário Gabriel de Alba, dono da GDA Luma.\n\nO mexicano passou de credor a investidor da SAF Botafogo e, ainda que não seja dono das ações até o momento, é quem dá as cartas nos bastidores e define os rumos do futebol alvinegro. A venda será feita por um valor simbólico, visto que Gabriel de Alba já fez investimentos ao longo dos últimos meses.\n\nProjeção de novos talentos\n\nO Botafogo ainda não tem a tradição, como outros rivais do futebol brasileiro, de ser um clube formador de talentos na base. Considerando que a venda de atletas é uma das principais fontes de receitas da SAF, a projeção e consolidação de novos atletas na Série B pode servir ainda como um meio de aliviar as finanças.\n\nPara 2027, o ge escolheu Lucas Emanuel como o principal nome a ficar de olho. O jovem de 17 anos, que está com o grupo principal para a disputa do Campeonato Carioca, estreou profissionalmente em 2026 e marcou seu primeiro gol no time \"de cima\" contra o Santos, pelo Brasileirão.\n\nO grupo profissional do Botafogo vai se reapresentar no próximo domingo, 3 de janeiro. Um grupo formado em sua maioria por atletas da base trabalha no Espaço Lonier desde o dia 26 de dezembro."
     },
     {
-      "id": "928b6566a4d3df5d",
-      "titulo": "Botafogo anuncia contratação de Benedetti, lateral do Estudiantes, por empréstimo",
-      "fonte": "Lance!",
-      "url": "https://www.lance.com.br/botafogo/botafogo-anuncia-contratacao-de-benedetti-lateral-do-estudiantes-por-emprestimo.html",
-      "publicado_em": "2026-12-31T21:50:06-03:00",
-      "texto_completo": true,
-      "texto": "Argentino de 25 anos chega ao Glorioso com vínculo de uma temporada e opção de compra\n\nO Botafogo anunciou nesta quinta-feira (31) a contratação do lateral-esquerdo Gastón Benedetti, de 25 anos, que pertence ao Estudiantes, da Argentina. O defensor chega ao Glorioso por empréstimo de uma temporada, com possibilidade de compra ao término do vínculo, e será reforço da equipe para 2027.\n\nRevelado pelo próprio Estudiantes, Benedetti construiu sua trajetória profissional no futebol argentino. O lateral chegou ao clube ainda aos 11 anos e passou pelas categorias de base antes de alcançar a equipe principal. Aos 21, também teve uma experiência por empréstimo no Guillermo Brown, da Argentina.\n\nPassagem com títulos no Estudiantes\n\nA primeira temporada de destaque no time profissional foi em 2023. Naquele ano, disputou 42 partidas, participou diretamente de seis gols e conquistou a Copa Argentina. O desempenho também rendeu uma convocação para a Seleção Argentina Sub-23, pela qual participou de amistosos.\n\nNos anos seguintes, Benedetti ampliou a lista de conquistas pelo Estudiantes. Em 2024 e 2025, foi bicampeão do Campeonato Argentino e do Trofeo de Campeones.\n\nNa última temporada, o lateral voltou a levantar uma taça com a equipe argentina, desta vez na Supercopa Argentina. Também participou da campanha que terminou com o vice-campeonato da Libertadores. Ao longo do ano, entrou em campo 38 vezes e distribuiu quatro assistências.\n\nNo total, Benedetti soma aproximadamente 150 partidas pelo Estudiantes. Agora, o argentino terá sua primeira experiência no futebol brasileiro ao defender o Botafogo a partir de 2027. O clube ainda divulgará os detalhes da coletiva de apresentação do jogador."
-    },
-    {
       "id": "4e0c18605d735239",
-      "titulo": "Bota anuncia a contratação do lateral-esquerdo Benedetti",
+      "titulo": "Botafogo anuncia a contratação do lateral-esquerdo Benedetti, ex-Estudiantes",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/31/botafogo-anuncia-a-contratacao-do-lateral-esquerdo-benedetti-ex-estudiantes.ghtml",
       "publicado_em": "2026-12-31T21:03:57.389000-03:00",
