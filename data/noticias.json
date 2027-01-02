@@ -1,13 +1,22 @@
 {
-  "atualizado_em": "2027-01-02T01:00:25.918591-03:00",
+  "atualizado_em": "2027-01-02T02:00:25.565405-03:00",
   "contagem_fontes": {
     "ge": 10,
-    "O Globo": 0,
+    "O Globo": 1,
     "FogãoNET": 15,
     "ESPN": 3,
     "Lance!": 3
   },
   "noticias": [
+    {
+      "id": "7fa7e98138a4985d",
+      "titulo": "Lembra dele? Xodó em 2023, Segovinha se despede do Botafogo após anos de 'andarilho': 'Gratidão e orgulho'",
+      "fonte": "O Globo",
+      "url": "https://oglobo.globo.com/esportes/futebol/botafogo/noticia/2027/01/02/lembra-dele-xodo-em-2023-segovinha-se-despede-do-botafogo-apos-anos-de-andarilho-gratidao-e-orgulho.ghtml",
+      "publicado_em": "2027-01-02T01:15:09.686000-03:00",
+      "texto_completo": true,
+      "texto": "Atacante paraguaio teve vínculo com o alvinegro encerrado e está a caminho do León, do México\n\nAtualizado\n\nO atacante paraguaio Matías Segovia, o Segovinha, não é mais jogador do Botafogo. Em seu perfil no Instagram, o jogador de 23 anos se despediu do clube após o encerramento de seu contrato, que não foi renovado pelo clube. Ele passou a temporada emprestado ao América-MG e está acertado com o León, do México.\n\n\"Hoje me despeço do Botafogo com o coração cheio de gratidão e orgulho por ter vestido essa camisa tão especial. Encerro um ciclo de muitos aprendizados, desafios e momentos que ficarão para sempre na minha memória. Meu agradecimento especial vai para a torcida botafoguense. Uma torcida apaixonada, que vive intensamente o futebol e que me fez entender a grandeza de ser Botafogo. Obrigado por cada mensagem de carinho, por cada incentivo e por toda a energia que vinha das arquibancadas. Foi um privilégio sentir de perto essa paixão e jogar por vocês. Agradeço também aos meus companheiros, à comissão técnica e a todos os funcionários do clube que fizeram parte dessa caminhada. Sigo para um novo desafio, com fé em Deus e levando comigo um carinho enorme por esse clube e, principalmente, por essa torcida tão especial. Os ciclos se encerram, mas o carinho, o respeito e as lembranças permanecem. Obrigado por tudo, Família Botafoguense! Vocês terão sempre um lugar especial no meu coração. 🖤🤍⭐\", escreveu o jogador.\n\nContratado junto ao Guaraní-PAR, em negociação de pouco mais de R$ 7 milhões, Segovinha foi um xodó da torcida alvinegra na temporada 2023. A facilidade de driblar do jogador rendeu até música especial nas arquibancadas. Mas o bom momento pelo clube foi curto, e ele deixou o o Botafogo no início da temporada seguinte, sem fazer parte do time campeão brasileiro e da Libertadores.\n\nDesde então, o paraguaio trilhou uma carreira de \"andarilho da bola\" e atuou em três continentes diferentes. Desde aquele 2024, foi emprestado quatro vezes: uma a Al-Ain-EAU e América-MG e duas ao Molenbeek, da Bélgica, que integrava a rede de clubes do antigo dono da SAF alvinegra, John Textor.\n\nO melhor momento foi mesmo no futebol brasileiro, na temporada 2026. Com a camisa do Coelho, Segovinha somou 7 gols e 3 assistências em 39 jogos. Foi um dos poucos destaques do clube mineiro, penúltimo colocado na Série B e rebaixado à terceira divisão do Brasileirão."
+    },
     {
       "id": "d7e5acdf48c2d484",
       "titulo": "Allan se despede: ‘Carrego comigo a realização de um sonho. Obrigado por tudo, Botafogo’",
