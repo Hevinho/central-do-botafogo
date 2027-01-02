@@ -1,13 +1,31 @@
 {
-  "atualizado_em": "2027-01-02T16:00:40.818348-03:00",
+  "atualizado_em": "2027-01-02T16:15:22.594111-03:00",
   "contagem_fontes": {
-    "ge": 12,
+    "ge": 13,
     "O Globo": 1,
-    "FogãoNET": 16,
+    "FogãoNET": 17,
     "ESPN": 4,
     "Lance!": 0
   },
   "noticias": [
+    {
+      "id": "ee787ca1e46230fa",
+      "titulo": "Reforço, Gastón Benedetti chega ao Rio de Janeiro para se juntar ao Botafogo",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/reforco-gaston-benedetti-chega-ao-rio-de-janeiro-para-se-juntar-ao-botafogo/",
+      "publicado_em": "2027-01-02T16:12:15-03:00",
+      "texto_completo": true,
+      "texto": "Um dos reforços para 2027, Gastón Benedetti já está no Rio de Janeiro. O lateral-esquerdo argentino, que já foi anunciado, vai fazer exames e assinar contrato neste sábado, informa o jornalista César Luis Merlo.\n\nBenedetti chega por empréstimo de um ano por US$ 150 mil (R$ 850 mil). Há opção de compra junto ao Estudiantes de US$ 1,8 milhão (R$ 10,2 milhões) até novembro. Em caso de acesso à Série A, a opção vira obrigação de compra, por US$ 1,5 milhão (R$ 8,5 milhões).\n\nO jogador estará com o elenco do Botafogo na reapresentação, marcada para este domingo, no CT Lonier."
+    },
+    {
+      "id": "57523c32313b8c32",
+      "titulo": "Botafogo demite Joel Carli e outros integrantes do departamento de futebol",
+      "fonte": "ge",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/02/botafogo-demite-joel-carli-e-outros-integrantes-do-departamento-de-futebol.ghtml",
+      "publicado_em": "2027-01-02T15:59:53.725000-03:00",
+      "texto_completo": true,
+      "texto": "Em meio à preparação para a temporada de 2027, o Botafogo realiza uma série de demissões no departamento de futebol neste sábado. Entre as pessoas que deixam o clube, está o ex-coordenador de futebol Joel Carli.\n\nCarli deixa o cargo após três anos. Ele se tornou coordenador no fim de 2023 depois de encerrar a carreira como jogador. Desde então, ele fez parte da comissão que conquistou os títulos do Brasileirão e Libertadores em 2024, mas também viveu de perto o rebaixamento em 2026.\n\nAlém dele, deixam o clube Marcos Cézar, do Núcleo de Saúde e Performance, o preparador de goleiros Marcelo Grimaldi, e outros cortes podem ocorrer ao longo deste sábado.\n\n+"
+    },
     {
       "id": "79dbbf4d0726d2d2",
       "titulo": "Vitinho agradece ao Botafogo em despedida: ‘Me acolheu, acreditou em mim e me fez crescer como jogador e pessoa’",
@@ -15,7 +33,7 @@
       "url": "https://www.fogaonet.com/noticias-do-botafogo/vitinho-agradece-botafogo-despedida-me-acolheu-acreditou-me-fez-crescer-jogador-pessoa/",
       "publicado_em": "2027-01-02T15:29:20-03:00",
       "texto_completo": true,
-      "texto": "Vitinho se despediu do Botafogo. Negociado com o Cruzeiro, o lateral-direito postou um vídeo com palavras de gratidão ao clube no Instagram e valorizou o período no clube alvinegro, de 2024 a 2026.\n\n– Hoje chegou o dia de minha despedida do Botafogo, um clube muito especial na minha vida. Foi o Botafogo que me abriu as portas e me apresentou para o futebol brasileiro. O Botafogo me permitiu chegar à seleção brasileira. Sempre serei grato por tudo o que proporcionou em mim e a minha família. Vivemos momentos maravilhosos, com títulos e vitórias que nunca serão esquecidas. Sempre será tempo de Botafogo. Obrigado, torcida alvinegra – disse Vitinho.\n\nO lateral ainda deixou mais elogios na legenda da postagem.\n\n– O Botafogo me acolheu, acreditou em mim e me fez crescer como jogador e como pessoa. Foram momentos inesquecíveis vestindo essa camisa. Só tenho a agradecer a essa torcida por todo carinho e apoio nesses dois anos e meio. Obrigado por tanto, Fogão! 🔥👏 – escreveu."
+      "texto": "Vitinho se despediu do Botafogo. Negociado com o Cruzeiro neste sábado (2/1), o lateral-direito postou um vídeo com palavras de gratidão ao clube no Instagram e valorizou o período no clube alvinegro, de 2024 a 2026.\n\n– Hoje chegou o dia de minha despedida do Botafogo, um clube muito especial na minha vida. Foi o Botafogo que me abriu as portas e me apresentou para o futebol brasileiro. O Botafogo me permitiu chegar à seleção brasileira. Sempre serei grato por tudo o que proporcionou em mim e a minha família. Vivemos momentos maravilhosos, com títulos e vitórias que nunca serão esquecidas. Sempre será tempo de Botafogo. Obrigado, torcida alvinegra – disse Vitinho.\n\nO lateral ainda deixou mais elogios na legenda da postagem.\n\n– O Botafogo me acolheu, acreditou em mim e me fez crescer como jogador e como pessoa. Foram momentos inesquecíveis vestindo essa camisa. Só tenho a agradecer a essa torcida por todo carinho e apoio nesses dois anos e meio. Obrigado por tanto, Fogão! 🔥👏 – escreveu."
     },
     {
       "id": "b66211dfdf4863bc",
