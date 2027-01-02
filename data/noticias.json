@@ -1,13 +1,22 @@
 {
-  "atualizado_em": "2027-01-02T10:30:25.207648-03:00",
+  "atualizado_em": "2027-01-02T10:45:22.356115-03:00",
   "contagem_fontes": {
-    "ge": 10,
+    "ge": 11,
     "O Globo": 1,
     "FogãoNET": 15,
     "ESPN": 3,
     "Lance!": 1
   },
   "noticias": [
+    {
+      "id": "45110eabd274176b",
+      "titulo": "Botafogo anuncia rescisão de contrato amigável com Medina",
+      "fonte": "ge",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/02/botafogo-anuncia-rescisao-de-contrato-amigavel-com-medina.ghtml",
+      "publicado_em": "2027-01-02T10:39:18.539000-03:00",
+      "texto_completo": true,
+      "texto": "Em atualização\n\nO Botafogo anunciou que chegou a um acordo para a rescisão de contrato amigável com o meia Cristian Medina. O argentino tinha vínculo com o clube até o final de 2029 e aceitou as condições para o rompimento.\n\nCom a queda para a Série B, o Botafogo busca reduzir o orçamento do futebol para 2027. A saída de Medina é vista como uma forma de reduzir a folha salarial da equipe. Ao fim da temporada, o clube decidiu não comprar os 50% dos direitos econômicos do jogador, que também não demonstrou interesse em permanecer."
+    },
     {
       "id": "b2bffd03aa91165e",
       "titulo": "Com contrato até o fim de 2027, Marcelo de Lima Henrique deve seguir no Botafogo",
