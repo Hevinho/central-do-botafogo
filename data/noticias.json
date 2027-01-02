@@ -1,16 +1,25 @@
 {
-  "atualizado_em": "2027-01-02T12:30:24.557041-03:00",
+  "atualizado_em": "2027-01-02T12:45:39.035859-03:00",
   "contagem_fontes": {
-    "ge": 12,
+    "ge": 11,
     "O Globo": 1,
-    "FogãoNET": 14,
+    "FogãoNET": 15,
     "ESPN": 3,
     "Lance!": 1
   },
   "noticias": [
     {
+      "id": "dde399b9dd0f3990",
+      "titulo": "Ziyech, do Botafogo, é oferecido a clube da Ligue 1 francesa na abertura da janela",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/ziyech-botafogo-oferecido-lens/",
+      "publicado_em": "2027-01-02T12:47:00-03:00",
+      "texto_completo": true,
+      "texto": "Com futuro incerto no Botafogo, Ziyech foi oferecido por seus empresários ao Lens, da França, segundo informou o “Daily Mercato“.\n\nO movimento acontece na abertura da janela do inverno europeu. O Lens analisa a situação e pode abrir conversas, em meio à possibilidade da saída de Florian Thauvin para o Besiktas, publicou o site francês.\n\nZiyech já foi especulado em diversos outros clubes nos últimos dias, como no Okzhetpes, do Cazaquistão, ML Vitebsk, de Belarus, e Renaissance de Berkane, do Marrocos, além do mercado russo.\n\nO astro da seleção marroquina fez apenas nove jogos (cinco como titular) pelo Botafogo. Ele não marcou gol ou deu assistência, e tem contrato válido até dezembro de 2028."
+    },
+    {
       "id": "12bb8449698f1e55",
-      "titulo": "Dois clubes mexicanos tem conversas avançadas por Arthur Cabral, do Botafogo; há sondagens da Europa",
+      "titulo": "Dois clubes mexicanos têm conversas avançadas por Arthur Cabral, do Botafogo; há sondagens da Europa",
       "fonte": "FogãoNET",
       "url": "https://www.fogaonet.com/noticias-do-botafogo/dois-clubes-mexicanos-conversas-avancadas-arthur-cabral-botafogo-ha-sondagens-europa/",
       "publicado_em": "2027-01-02T12:18:09-03:00",
@@ -23,8 +32,8 @@
       "fonte": "FogãoNET",
       "url": "https://www.fogaonet.com/noticias-do-botafogo/vila-nova-recusa-proposta-do-botafogo-por-volante-dudu/",
       "publicado_em": "2027-01-02T12:13:45-03:00",
-      "texto_completo": false,
-      "texto": null
+      "texto_completo": true,
+      "texto": "O Vila Nova recusou uma proposta oficial do Botafogo pelo volante Dudu, de 25 anos. A informação é do jornalista Venê Casagrande neste sábado (2/1).\n\nA oferta alvinegra por 70% dos direitos econômicos foi feita na última quinta-feira e foi recusada pelo clube goiano, que está de volta à Série A do Campeonato Brasileiro em 2027.\n\nSegundo a apuração, motivo é que os valores apresentados pelo Glorioso não animaram a diretoria do Vila Nova."
     },
     {
       "id": "1e0d57f042b98b44",
@@ -277,15 +286,6 @@
       "publicado_em": "2026-12-31T13:54:29.524000-03:00",
       "texto_completo": true,
       "texto": "Rwan Cruz não é mais jogador do Botafogo. Contratado em fevereiro de 2025, o atacante teve a rescisão do contrato com o clube carioca - que iria até o fim de 2028 - publicada no Boletim Informativo Diário (BID) da CBF. A rescisão é parte do processo da ida em definitivo do atacante para o Ludogorets, da Bulgária.\n\nO atacante passou o ano de 2026 emprestado ao clube búlgaro e, agora, será jogador do Ludogorets em definitivo. O movimento também favorece o Botafogo no processo de recuperação judicial - o Ludogorets era credor do Botafogo pela contratação de Rwan, mas as partes chegaram a um acordo em setembro.\n\nAntes de ser emprestado ao clube búlgaro no início de 2026, Rwan Cruz já havia sido cedido pelo Botafogo por empréstimo ao Real Salt Lake, dos Estados Unidos.\n\nO Botafogo fechou a contratação de Rwan Cruz em fevereiro de 2025 por cerca de 8 milhões de euros, aproximadamente R$ 48,3 milhões na cotação da época. A inadimplência do Botafogo na contratação junto ao próprio Ludogorets acarretou um dos seis transfer bans a que o clube carioca foi submetido em 2026.\n\nAs altas cifras não se converteram em alto aproveitamento no Botafogo. Em 14 jogos disputados, Rwan Cruz marcou apenas dois gols: um contra o Capital, na Copa do Brasil, e outro contra o Estudiantes, pela Libertadores. Ainda em agosto de 2025, ele foi emprestado ao Real Salt Lake.\n\nDesta forma, Rwan Cruz não irá retornar ao Botafogo, que conta os dias para iniciar os trabalhos do grupo profissional em 2027. O elenco tem reapresentação prevista para o dia 3 de janeiro no Espaço Lonier; desde o dia 26 de dezembro, um grupo composto em maioria por jovens da base já trabalha no CT."
-    },
-    {
-      "id": "c4d289e858732687",
-      "titulo": "Com Bruno Samudio e nomes do sub-17, Botafogo divulga inscritos na Copinha 2027; veja lista",
-      "fonte": "ge",
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/31/com-bruno-samudio-botafogo-divulga-lista-de-inscritos-na-copinha-2027-veja-nomes.ghtml",
-      "publicado_em": "2026-12-31T12:37:39.238000-03:00",
-      "texto_completo": true,
-      "texto": "O Botafogo divulgou, nesta quarta-feira, a lista de jogadores inscritos para a disputa da Copa São Paulo de Futebol Júnior em 2027, tradicional torneio sub-20. A relação para a Copinha conta com diversos nomes do sub-17 alvinegro, como o goleiro Bruno Samudio, o lateral Gustavo Xisto e o meia Victor Hugo. Lucas Emanuel, joia escolhida pelo ge para a próxima temporada, está com o grupo profissional para a disputa do Campeonato Carioca.\n\nO Botafogo está no grupo 13 da Copinha, ao lado de Capivariano, Comercial-SP e QFC. O clube carioca vai ficar sediado em Ribeirão Preto, disputando jogos da primeira fase no estádio Palma Travassos.\n\nO clube carioca busca o título inédito na Copinha. A melhor campanha do Botafogo na história do torneio aconteceu em 1971, quando foi vice-campeão diante do rival Fluminense, nos pênaltis.\n\nNa última edição do torneio, no início de 2026, o Botafogo parou nas quartas de final da Copa São Paulo. Antes da eliminação para o São Paulo, o grupo sub-20 se dividiu entre jogos do torneio de base e as primeiras rodadas do Carioca profissional.\n\nVeja a lista completa:\n\n- Goleiros: João Ramos (2008), Matheus Lima (2007), Bruno Samudio (2010);\n\n- Zagueiros: Marcelo Mauricio (2008), Pedro Paulo (2008), Riquelme (2007), Herick (2008) e Luigi Moura (2008);\n\n- Laterais: Rogério (2008), Gustavo Xisto (2009), Luiz Alberto (2009);\n\n- Meio-campistas: Victor Hugo (2009), Miguel Caldas (2008), Arthur Novaes (2008), Pedro Pit (2009), Caio Valle (2007), Victor Michell (2009), Wallace Davi (2007);\n\n- Atacantes: Arthur Izaque (2007), Martin Caetano (2008), Felipe Januário (2007), Iago Reis (2007), Vitinho (2007), Ivan Molina (2008), Juninho (2008), William (2008), Felipe Biro (2009), Cauã Machado (2010), Gustavo Santiago (2009), Bernardo Germano (2010)."
     }
   ]
 }
