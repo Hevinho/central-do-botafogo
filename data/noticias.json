@@ -1,30 +1,30 @@
 {
-  "atualizado_em": "2027-01-02T11:15:24.539840-03:00",
+  "atualizado_em": "2027-01-02T11:30:19.485865-03:00",
   "contagem_fontes": {
     "ge": 12,
     "O Globo": 1,
-    "FogãoNET": 13,
+    "FogãoNET": 12,
     "ESPN": 3,
     "Lance!": 1
   },
   "noticias": [
     {
+      "id": "5f6de6779af6895a",
+      "titulo": "Canal: Botafogo vai receber € 3 milhões por venda de Vitinho ao Cruzeiro e terá economia de R$ 40 milhões do restante do contrato",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/canal-botafogo-vai-receber-3-milhoes-venda-vitinho-cruzeiro-economia-r-40-milhoes/",
+      "publicado_em": "2027-01-02T11:12:36-03:00",
+      "texto_completo": true,
+      "texto": "O Botafogo colocou na ponta do lápis os valores por Vitinho. De acordo com informação do jornalista Thiago Franklin, do “Canal do TF”, o clube vai receber € 3 milhões pela venda de 80% dos direitos econômicos do lateral-direito ao Cruzeiro, além de ter um jogador em troca na negociação.\n\nAinda segundo TF, o Botafogo estima economizar cerca de R$ 40 milhões do restante do contrato de Vitinho, que seria até agosto de 2029. O valor considera salários, encargos e demais custos.\n\nA negociação foi considerada positiva por todas as partidas, que enxergam que o lateral, campeão brasileiro e da Libertadores em 2024, sai pela porta da frente."
+    },
+    {
       "id": "bf3077541ccc7f69",
-      "titulo": "Botafogo acerta venda de Vitinho para o Cruzeiro",
+      "titulo": "Cruzeiro anuncia a contratação de Vitinho, do Botafogo",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/02/botafogo-acerta-venda-de-vitinho-para-o-cruzeiro.ghtml",
       "publicado_em": "2027-01-02T11:00:48.281000-03:00",
       "texto_completo": true,
-      "texto": "O Botafogo acertou a venda do lateral-direito Vitinho para o Cruzeiro. O clube mineiro vai pagar 2,7 milhões de euros (R$ 16,2 milhões na cotação atual) e ceder o jovem Kauã Moraes na troca. Os cariocas ainda mantêm 20% dos direitos econômicos do lateral.\n\nRevalado pelo clube mineiro, o defensor volta para a equipe celeste onde vai reencontrar Artur Jorge. O técnico português o comandou na chegada ao Glorioso, em 2024. Juntos conquistaram a Libertadores e o Brasileirão de 2024.\n\nVitinho chegou ao Botafogo no início de 2024, ao custo de 10 milhões de euros (cerca de R$ 61,6 milhões, na cotação da época), entre valores fixos e variáveis. O clube carioca desejava recuperar uma quantia perto do valor pago. Porém, havia o entendimento que a queda para a Série B desvalorizou o elenco.\n\nOutro ponto a favor da venda de Vitinho era a necessidade de aliviar a folha salarial. O Botafogo projeta uma redução de até metade dos gastos mensais na temporada de 2026. O lateral tinha um salário alto.\n\nVitinho tinha contrato com o Botafogo até agosto de 2029. Desde que chegou ao clube, foram 126 jogos disputados, com dez assistências e três gols."
-    },
-    {
-      "id": "a45ff58413219a85",
-      "titulo": "Cruzeiro encaminha contratação de Vitinho, do Botafogo, por € 2,7 milhões mais um jogador",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/cruzeiro-encaminha-contratacao-de-vitinho-do-botafogo-por-e-27-milhoes/",
-      "publicado_em": "2027-01-02T10:59:38-03:00",
-      "texto_completo": true,
-      "texto": "Vitinho está próximo de sair do Botafogo. Segundo a ESPN, neste sábado (2/1), o Cruzeiro encaminhou a contratação do lateral por € 2,7 milhões (cerca de R$ 16,2 milhões) por 80% dos direitos econômicos. Além disso, será cedido um jogador ao Glorioso.\n\nAinda de acordo com a emissora, o Atlético-MG era outro interessado, mas o Cruzeiro venceu a concorrência para fechar com o lateral-direito até 2030. O jogador que será cedido ao Botafogo ainda não foi divulgado.\n\nO Botafogo manterá 20% dos direitos econômicos de Vitinho, que tem 27 anos e um salário considerado alto para os padrões atuais do clube.\n\nO clube precificou o jogador em no mínimo € 5,6 milhões, valor aprovado pela Justiça para negociação até 4 de janeiro. Por conta da recuperação judicial, a venda por outro preço terá que ser autorizada por um juiz."
+      "texto": "O Botafogo acertou a venda do lateral-direito Vitinho para o Cruzeiro. O clube mineiro vai pagar 2,7 milhões de euros (R$ 16,2 milhões na cotação atual) e ceder o jovem Kauã Moraes na troca. Os cariocas ainda mantêm 20% dos direitos econômicos do lateral.\n\nO jogador foi procurado por representantes do Sevilla durante a negociação, mas a diretoria cruzeirense venceu a concorrência com os espanhóis. O anúncio do negócio foi feito pelos clubes dez minutos após a publicação do ge.\n\n— O Botafogo agradece a contribuição de Vitinho para as conquistas históricas e reconhece sua dedicação e profissionalismo durante sua trajetória com a #GloriosaCamisa. O Clube deseja ao atleta muito sucesso na sequência de sua carreira e em seus novos desafios profissionais — agradeceu o clube em nota oficial.\n\nRevelado pelo clube mineiro, o defensor volta para a equipe celeste onde vai reencontrar Artur Jorge. O técnico português o comandou na chegada ao Glorioso, em 2024. Juntos conquistaram a Libertadores e o Brasileirão de 2024.\n\nVitinho chegou ao Botafogo no início de 2024, ao custo de 10 milhões de euros (cerca de R$ 61,6 milhões, na cotação da época), entre valores fixos e variáveis. O clube carioca desejava recuperar uma quantia perto do valor pago. Porém, havia o entendimento que a queda para a Série B desvalorizou o elenco.\n\nOutro ponto a favor da venda de Vitinho era a necessidade de aliviar a folha salarial. O Botafogo projeta uma redução de até metade dos gastos mensais na temporada de 2026. O lateral tinha um salário alto.\n\nVitinho tinha contrato com o Botafogo até agosto de 2029. Desde que chegou ao clube, foram 126 jogos disputados, com dez assistências e três gols."
     },
     {
       "id": "45110eabd274176b",
@@ -169,15 +169,6 @@
       "publicado_em": "2027-01-01T17:38:00-03:00",
       "texto_completo": true,
       "texto": "Um dos cinco reforços anunciados pelo Botafogo para 2027, Mateo Peralta terá oportunidade já nas rodadas inciais do Campeonato Carioca, quando o clube terá um elenco de garotos. A informação é do jornalista Thiago Franklin, no canal “Arena Alvinegra”.\n\nO jovem meia-atacante uruguaio vem participando da pré-temporada do grupo que está sendo dirigido por Rodrigo Bellão. Ele chegou ao Rio de Janeiro no dia de Natal e já está inserido no dia a dia do clube no CT Lonier.\n\nPeralta assinou contrato com o Botafogo até o fim de 2030, após se destacar pelo Danubio. O Glorioso estreia no Carioca no dia 13, contra o Sampaio Corrêa, no Estádio Nilton Santos. O elenco principal, com Paulo Pezzolano, só deve estrear na terceira rodada, diante do Vasco, dia 20."
-    },
-    {
-      "id": "01cab8b614ae7f2f",
-      "titulo": "Botafogo lamenta morte de Arthur Sales, atacante brasileiro do Mamelodi Sundowns",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-lamenta-morte-arthur-sales-mamelodi-sundowns/",
-      "publicado_em": "2027-01-01T17:11:40-03:00",
-      "texto_completo": true,
-      "texto": "O Botafogo se uniu a diversos outros clubes e entidades e lamentou a morte do atacante Arthur Sales, do Mamelodi Sundowns, após sofrer um traumatismo craniano devido a um choque durante um treinamento da equipe.\n\nRevelado nas categorias de base do Vasco, Arthur Sales estava internado devido ao choque de cabeça desde o dia 19 de dezembro, passou por cirurgias e não resistiu, falecendo nesta sexta-feira (1/1).\n\n“O Botafogo lamenta profundamente o falecimento do atleta Arthur Sales, do Mamelodi Sundowns. O Clube manifesta sua solidariedade e deseja força aos familiares e amigos de Arthur neste momento de dor“, publicou o clube alvinegro.\n\nArthur Sales tinha 24 anos e deixa esposa e a filha Maitê, de três anos. O atleta tinha sido vice-campeão da Copa Intercontinental há poucos dias, quando o Mamelodi eliminou o Palmeiras na semifinal e perdeu para o PSG na decisão."
     },
     {
       "id": "0857cd0c513e87d9",
