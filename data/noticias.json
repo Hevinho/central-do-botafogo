@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2027-01-02T10:45:22.356115-03:00",
+  "atualizado_em": "2027-01-02T11:00:25.996689-03:00",
   "contagem_fontes": {
     "ge": 11,
     "O Globo": 1,
@@ -9,13 +9,22 @@
   },
   "noticias": [
     {
+      "id": "a45ff58413219a85",
+      "titulo": "Cruzeiro encaminha contratação de Vitinho, do Botafogo, por € 2,7 milhões mais um jogador",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/cruzeiro-encaminha-contratacao-de-vitinho-do-botafogo-por-e-27-milhoes/",
+      "publicado_em": "2027-01-02T10:59:38-03:00",
+      "texto_completo": false,
+      "texto": null
+    },
+    {
       "id": "45110eabd274176b",
-      "titulo": "Botafogo anuncia rescisão de contrato amigável com Medina",
+      "titulo": "Botafogo anuncia rescisão de contrato em comum acordo com Medina",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/02/botafogo-anuncia-rescisao-de-contrato-amigavel-com-medina.ghtml",
       "publicado_em": "2027-01-02T10:39:18.539000-03:00",
       "texto_completo": true,
-      "texto": "Em atualização\n\nO Botafogo anunciou que chegou a um acordo para a rescisão de contrato amigável com o meia Cristian Medina. O argentino tinha vínculo com o clube até o final de 2029 e aceitou as condições para o rompimento.\n\nCom a queda para a Série B, o Botafogo busca reduzir o orçamento do futebol para 2027. A saída de Medina é vista como uma forma de reduzir a folha salarial da equipe. Ao fim da temporada, o clube decidiu não comprar os 50% dos direitos econômicos do jogador, que também não demonstrou interesse em permanecer."
+      "texto": "O Botafogo anunciou que chegou a um acordo para a rescisão de contrato amigável com o meia Cristian Medina. O argentino tinha vínculo com o clube até o final de 2029 e aceitou as condições para o rompimento.\n\nCom a queda para a Série B, o Botafogo busca reduzir o orçamento do futebol para 2027. A saída de Medina é vista como uma forma de reduzir a folha salarial da equipe. Ao fim da temporada, o clube decidiu não comprar os 50% dos direitos econômicos do jogador, que também não demonstrou interesse em permanecer.\n\n— O acordo foi construído a partir da compreensão do atleta em relação ao atual contexto do Clube, possibilitando a antecipação do encerramento de seu contrato, inicialmente vigente até 2029. O Botafogo deseja sucesso a Cristian Medina na continuidade de sua carreira profissional — escreveu o clube em nota oficial.\n\nO meia argentino chegou ao Botafogo em fevereiro de 2026 após uma longa negociação. A contratação foi sem custos, já que os direitos são controlados por um grupo de empresários americanos, e o acordo previa uma opção de compra de 50% dos direitos econômicos por US$ 6 milhões (R$ 34,3 milhões na cotação atual)."
     },
     {
       "id": "b2bffd03aa91165e",
@@ -25,15 +34,6 @@
       "publicado_em": "2027-01-02T10:31:00-03:00",
       "texto_completo": true,
       "texto": "Thiago Alves, Ronaldo Torres e Marcelo Salles saíram do Botafogo, mas Marcelo de Lima Henrique não. Segundo o “Canal do TF”, o ex-árbitro tem contrato com o clube até dezembro de 2027 e a tendência é que ele permaneça.\n\nMarcelo foi contratado em novembro para o cargo de assessor de arbitragem, com a função de orientar jogadores e comissão técnica sobre as regras, o jeito de apitar de cada juiz e também de fazer o relacionamento com a equipe de arbitragem nos jogos.\n\nA contratação do ex-árbitro pelo clube na gestão do presidente do social, João Paulo Magalhães Lins, foi bastante criticada por torcedores e conselheiros, e até um abaixo-assinado foi feito pedindo sua demissão, com quase 1.900 assinaturas."
-    },
-    {
-      "id": "f48a1b6d96f3ddc1",
-      "titulo": "BOTAFOGO FORMALIZA RESCISÃO EM COMUM ACORDO COM CRISTIAN MEDINA",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-formaliza-rescisao-comum-acordo-cristian-medina/",
-      "publicado_em": "2027-01-02T10:23:23-03:00",
-      "texto_completo": true,
-      "texto": "Cristian Medina não é mais jogador do Botafogo. A rescisão em comum acordo ocorreu neste sábado, informou o clube, em comunicado nas redes sociais.\n\nO contrato inicialmente era até 2029, mas o Botafogo contou que houve compreensão do atleta pelo encerramento antecipado, considerado o contexto do clube.\n\nLeia a nota abaixo.\n\n“O Botafogo informa que formalizou, neste sábado (2), em comum acordo com o atleta Cristian Medina, a rescisão contratual entre as partes.\n\nO acordo foi construído a partir da compreensão do atleta em relação ao atual contexto do Clube, possibilitando a antecipação do encerramento de seu contrato, inicialmente vigente até 2029.\n\nO Botafogo deseja sucesso a Cristian Medina na continuidade de sua carreira profissional.”"
     },
     {
       "id": "74be7b85d8888ff7",
