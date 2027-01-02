@@ -1,13 +1,22 @@
 {
-  "atualizado_em": "2027-01-02T04:00:28.959719-03:00",
+  "atualizado_em": "2027-01-02T04:15:32.717634-03:00",
   "contagem_fontes": {
-    "ge": 9,
+    "ge": 10,
     "O Globo": 1,
     "FogãoNET": 15,
     "ESPN": 3,
     "Lance!": 3
   },
   "noticias": [
+    {
+      "id": "14a60c375a161034",
+      "titulo": "Sem concessões: entenda como rigidez norteia negociações com elenco do Botafogo para 2027",
+      "fonte": "ge",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/02/sem-concessoes-entenda-como-rigidez-norteia-negociacoes-com-elenco-do-botafogo-para-2027.ghtml",
+      "publicado_em": "2027-01-02T04:00:00.659000-03:00",
+      "texto_completo": true,
+      "texto": "O Botafogo segue se movimentando nos primeiros dias de 2027 para arrumar a casa de olho na Série B do Brasileirão. Internamente, comandado pelo novo CEO do futebol Rodrigo Caetano, o clube reforçou a rigidez na hora de negociar saídas ou permanências de atletas do elenco atual. A postura é de não fazer quaisquer concessões.\n\nA nova filosofia alvinegra é simples: quem não se enquadrar no cenário e teto financeiro propostos não terá meios de continuar no clube carioca.\n\nO Botafogo entende que é necessário aplicar a filosofia a todos os atletas, o que acarreta renegociações de vencimentos e prováveis saídas de jogadores fora da realidade.\n\nUm dos casos em negociação é o capitão Alex Telles, um dos mais bem pagos do elenco. Uma eventual permanência seria atrelado a uma redução salarial. Levando uma possível saída em consideração, o clube foi ao mercado e contratou Benedetti, vindo do Estudiantes.\n\nNesta sexta-feira, o ex-CBF Rodrigo Caetano foi anunciado como novo CEO do futebol do Botafogo. O diretor já trabalhava nos bastidores antes da oficialização do vínculo. É ele quem traça as diretrizes para a temporada 2027.\n\nO grupo profissional do Botafogo, que ainda não está fechado, irá se reapresentar neste domingo, 3 de janeiro. Uma parte do elenco, formada em sua maioria por jovens na base, já trabalha no Espaço Lonier desde o dia 26 de dezembro de 2026."
+    },
     {
       "id": "7fa7e98138a4985d",
       "titulo": "Lembra dele? Xodó em 2023, Segovinha se despede do Botafogo após anos de 'andarilho': 'Gratidão e orgulho'",
