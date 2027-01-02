@@ -1,13 +1,22 @@
 {
-  "atualizado_em": "2027-01-02T12:45:39.035859-03:00",
+  "atualizado_em": "2027-01-02T13:00:26.145412-03:00",
   "contagem_fontes": {
     "ge": 11,
     "O Globo": 1,
-    "FogãoNET": 15,
+    "FogãoNET": 13,
     "ESPN": 3,
-    "Lance!": 1
+    "Lance!": 2
   },
   "noticias": [
+    {
+      "id": "350162a6bf8d5476",
+      "titulo": "Rodrigo Caetano promete ao elenco do Botafogo melhorar gramado sintético do Nilton Santos",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/rodrigo-caetano-promete-elenco-botafogo-melhorar-gramado-sintetico-nilton-santos/",
+      "publicado_em": "2027-01-02T12:57:40-03:00",
+      "texto_completo": true,
+      "texto": "Tapetinho em 2023 e 2024, o Estádio Nilton Santos teve uma piora na qualidade do gramado sintético, sobretudo a partir de 2026. Contudo, em 2027 o campo pode melhorar novamente. É o que promete o CEO do futebol Rodrigo Caetano ao elenco do Botafogo, informa o jornalista Venê Casagrande.\n\nO gramado sintético do Botafogo recebeu críticas no ano passado, com piora considerável, o que prejudicava o nível dos jogos.\n\nFoi um pedido dos próprios atletas alvinegros a melhora no campo para a temporada 2027."
+    },
     {
       "id": "dde399b9dd0f3990",
       "titulo": "Ziyech, do Botafogo, é oferecido a clube da Ligue 1 francesa na abertura da janela",
@@ -15,7 +24,7 @@
       "url": "https://www.fogaonet.com/noticias-do-botafogo/ziyech-botafogo-oferecido-lens/",
       "publicado_em": "2027-01-02T12:47:00-03:00",
       "texto_completo": true,
-      "texto": "Com futuro incerto no Botafogo, Ziyech foi oferecido por seus empresários ao Lens, da França, segundo informou o “Daily Mercato“.\n\nO movimento acontece na abertura da janela do inverno europeu. O Lens analisa a situação e pode abrir conversas, em meio à possibilidade da saída de Florian Thauvin para o Besiktas, publicou o site francês.\n\nZiyech já foi especulado em diversos outros clubes nos últimos dias, como no Okzhetpes, do Cazaquistão, ML Vitebsk, de Belarus, e Renaissance de Berkane, do Marrocos, além do mercado russo.\n\nO astro da seleção marroquina fez apenas nove jogos (cinco como titular) pelo Botafogo. Ele não marcou gol ou deu assistência, e tem contrato válido até dezembro de 2028."
+      "texto": "Com futuro incerto no Botafogo, Ziyech foi oferecido por seus empresários ao Lens, da França, segundo informou o “Daily Mercato“.\n\nO movimento acontece na abertura da janela do inverno europeu da temporada 2026/2027. O Lens analisa a situação e pode abrir conversas, em meio à possibilidade da saída de Florian Thauvin para o Besiktas, publicou o site francês.\n\nZiyech já foi especulado em diversos outros clubes nos últimos dias, como no Okzhetpes, do Cazaquistão, ML Vitebsk, de Belarus, e Renaissance de Berkane, do Marrocos, além do mercado russo.\n\nO astro da seleção marroquina fez apenas nove jogos (cinco como titular) pelo Botafogo. Ele não marcou gol ou deu assistência, e tem contrato válido até dezembro de 2028."
     },
     {
       "id": "12bb8449698f1e55",
@@ -54,40 +63,22 @@
       "texto": "Envolvido na negociação na qual Vitinho foi para o Cruzeiro, Kauã Moraes será cedido em definitivo ao Botafogo. O clube mineiro ainda vai manter um percentual dos direitos econômicos, informa reportagem do “GE” na manhã deste sábado (2/1).\n\nO lateral-direito de 20 anos foi revelado pelo Palmeiras, passou pelo Athletico-PR e foi comprado pelo Cruzeiro por cerca de R$ 10 milhões.\n\nNa negociação, o Botafogo vendeu Vitinho ao Cruzeiro por cerca de € 3 milhões (80% dos direitos econômicos) e recebeu Kauã Moraes."
     },
     {
-      "id": "0796dc908e149168",
-      "titulo": "Cruzeiro anuncia Vitinho, do Botafogo, como reforço; contrato é até junho de 2030",
+      "id": "5f6de6779af6895a",
+      "titulo": "Canal: Botafogo vai receber € 3 milhões por venda de Vitinho ao Cruzeiro e terá economia de R$ 40 milhões do restante do contrato",
       "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/cruzeiro-anuncia-vitinho-botafogo-reforco-contrato-ate-junho-2030/",
-      "publicado_em": "2027-01-02T11:36:27-03:00",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/canal-botafogo-vai-receber-3-milhoes-venda-vitinho-cruzeiro-economia-r-40-milhoes/",
+      "publicado_em": "2027-01-02T11:12:36-03:00",
       "texto_completo": true,
-      "texto": "Vitinho é oficialmente jogador do Cruzeiro. O lateral-direito, ex-Botafogo, foi anunciado pelo clube mineiro na manhã deste sábado (2/1), com contrato até 2030.\n\n– Bem-vindo, Vitinho! 🦊🤝 O #CriaDaToca está de volta ao Cabuloso! Com contrato definitivo válido até o fim de junho de 2030, Vitinho é o novo reforço do Cruzeiro! Vamos, Vitinho! – escreveu o clube, no Instagram."
-    },
-    {
-      "id": "284709c8d45b8352",
-      "titulo": "Kauã Moraes é o jogador que Cruzeiro pretende incluir em negociação por Vitinho, do Botafogo",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/kaua-moraes-jogador-cruzeiro-pretende-incluir-negociacao-vitinho-botafogo/",
-      "publicado_em": "2027-01-02T11:20:30-03:00",
-      "texto_completo": true,
-      "texto": "Revelado o nome do jogador que o Cruzeiro quer incluir na negociação na qual contratou Vitinho, do Botafogo. De acordo com o site “Central da Toca“, o lateral-direito Kauã Moraes irá para o Glorioso na temporada 2027.\n\nKauã Moraes tem 20 anos de idade e é considerado uma promessa no Cruzeiro, que o contratou junto ao Athletico-PR em 2025 por mais de R$ 10 milhões. Ele foi revelado na base do Palmeiras.\n\nO Botafogo já confirmou na manhã deste sábado (2/1) a venda de Vitinho, mas ainda não a chegada de Kauã Moraes."
+      "texto": "O Botafogo colocou na ponta do lápis os valores por Vitinho. De acordo com informação do jornalista Thiago Franklin, do “Canal do TF”, neste sábado (2/1), o clube vai receber € 3 milhões pela venda de 80% dos direitos econômicos do lateral-direito ao Cruzeiro, além de ter um jogador em troca na negociação.\n\nAinda segundo TF, o Botafogo estima economizar cerca de R$ 40 milhões do restante do contrato de Vitinho, que seria até agosto de 2029. O valor considera salários, encargos e demais custos.\n\nA negociação foi considerada positiva por todas as partidas, que enxergam que o lateral, campeão brasileiro e da Libertadores em 2024, sai pela porta da frente."
     },
     {
       "id": "bf3077541ccc7f69",
-      "titulo": "Botafogo anuncia venda de Vitinho para o Cruzeiro",
+      "titulo": "Cruzeiro anuncia a contratação de Vitinho, do Botafogo",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/02/botafogo-acerta-venda-de-vitinho-para-o-cruzeiro.ghtml",
       "publicado_em": "2027-01-02T11:00:48.281000-03:00",
       "texto_completo": true,
-      "texto": "O Botafogo acertou a venda do lateral-direito Vitinho para o Cruzeiro. O clube mineiro vai pagar 2,7 milhões de euros (R$ 16,2 milhões na cotação atual) e ceder o jovem Kauã Moraes em definitivo na troca. Os cariocas ainda mantêm 20% dos direitos econômicos do lateral, assim como o clube celeste continuará com uma parte dos direitos de Moraes.\n\nO jogador foi procurado por representantes do Sevilla durante a negociação, mas a diretoria cruzeirense venceu a concorrência com os espanhóis. O anúncio do negócio foi feito pelos clubes dez minutos após a publicação do ge.\n\n— O Botafogo agradece a contribuição de Vitinho para as conquistas históricas e reconhece sua dedicação e profissionalismo durante sua trajetória com a #GloriosaCamisa. O Clube deseja ao atleta muito sucesso na sequência de sua carreira e em seus novos desafios profissionais — agradeceu o clube em nota oficial.\n\nRevelado pelo clube mineiro, o defensor volta para a equipe celeste onde vai reencontrar Artur Jorge. O técnico português o comandou na chegada ao Glorioso, em 2024. Juntos conquistaram a Libertadores e o Brasileirão de 2024.\n\nVitinho chegou ao Botafogo no início de 2024, ao custo de 10 milhões de euros (cerca de R$ 61,6 milhões, na cotação da época), entre valores fixos e variáveis. O clube carioca desejava recuperar uma quantia perto do valor pago. Porém, havia o entendimento que a queda para a Série B desvalorizou o elenco.\n\nOutro ponto a favor da venda de Vitinho era a necessidade de aliviar a folha salarial. O Botafogo projeta uma redução de até metade dos gastos mensais na temporada de 2026. O lateral tinha um salário alto.\n\nVitinho tinha contrato com o Botafogo até agosto de 2029. Desde que chegou ao clube, foram 126 jogos disputados, com dez assistências e três gols."
-    },
-    {
-      "id": "a45ff58413219a85",
-      "titulo": "Cruzeiro encaminha contratação de Vitinho, do Botafogo, por € 2,7 milhões mais um jogador",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/cruzeiro-encaminha-contratacao-de-vitinho-do-botafogo-por-e-27-milhoes/",
-      "publicado_em": "2027-01-02T10:59:38-03:00",
-      "texto_completo": true,
-      "texto": "Vitinho está próximo de sair do Botafogo. Segundo a ESPN, neste sábado (2/1), o Cruzeiro encaminhou a contratação do lateral por € 2,7 milhões (cerca de R$ 16,2 milhões) por 80% dos direitos econômicos. Além disso, será cedido um jogador ao Glorioso.\n\nAinda de acordo com a emissora, o Atlético-MG era outro interessado, mas o Cruzeiro venceu a concorrência para fechar com o lateral-direito até 2030. O jogador que será cedido ao Botafogo ainda não foi divulgado.\n\nO Botafogo manterá 20% dos direitos econômicos de Vitinho, que tem 27 anos e um salário considerado alto para os padrões atuais do clube.\n\nO clube precificou o jogador em no mínimo € 5,6 milhões, valor aprovado pela Justiça para negociação até 4 de janeiro. Por conta da recuperação judicial, a venda por outro preço terá que ser autorizada por um juiz."
+      "texto": "O Botafogo acertou a venda do lateral-direito Vitinho para o Cruzeiro. O clube mineiro vai pagar 2,7 milhões de euros (R$ 16,2 milhões na cotação atual) e ceder o jovem Kauã Moraes em definitivo na troca. Os cariocas ainda mantêm 20% dos direitos econômicos do lateral, assim como o clube celeste continuará com 50% dos direitos de Moraes.\n\nO jogador foi procurado por representantes do Sevilla durante a negociação, mas a diretoria cruzeirense venceu a concorrência com os espanhóis. O anúncio do negócio foi feito pelos clubes dez minutos após a publicação do ge.\n\n— O Botafogo agradece a contribuição de Vitinho para as conquistas históricas e reconhece sua dedicação e profissionalismo durante sua trajetória com a #GloriosaCamisa. O Clube deseja ao atleta muito sucesso na sequência de sua carreira e em seus novos desafios profissionais — agradeceu o clube em nota oficial.\n\nRevelado pelo clube mineiro, o defensor volta para a equipe celeste onde vai reencontrar Artur Jorge. O técnico português o comandou na chegada ao Glorioso, em 2024. Juntos conquistaram a Libertadores e o Brasileirão de 2024.\n\nVitinho chegou ao Botafogo no início de 2024, ao custo de 10 milhões de euros (cerca de R$ 61,6 milhões, na cotação da época), entre valores fixos e variáveis. O clube carioca desejava recuperar uma quantia perto do valor pago. Porém, havia o entendimento que a queda para a Série B desvalorizou o elenco.\n\nOutro ponto a favor da venda de Vitinho era a necessidade de aliviar a folha salarial. O Botafogo projeta uma redução de até metade dos gastos mensais na temporada de 2026. O lateral tinha um salário alto.\n\nVitinho tinha contrato com o Botafogo até agosto de 2029. Desde que chegou ao clube, foram 126 jogos disputados, com dez assistências e três gols."
     },
     {
       "id": "45110eabd274176b",
@@ -136,7 +127,7 @@
     },
     {
       "id": "14a60c375a161034",
-      "titulo": "Sem concessões: entenda como rigidez norteia negociações com elenco do Botafogo para 2027",
+      "titulo": "Entenda como rigidez norteia negociações com elenco do Botafogo para 2027",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/02/sem-concessoes-entenda-como-rigidez-norteia-negociacoes-com-elenco-do-botafogo-para-2027.ghtml",
       "publicado_em": "2027-01-02T04:00:00.659000-03:00",
@@ -178,15 +169,6 @@
       "publicado_em": "2027-01-01T21:08:24-03:00",
       "texto_completo": true,
       "texto": "Nesta sexta-feira (1/1), o Botafogo divulgou a lista dos atletas que integram a delegação que viaja para Ribeirão Preto (SP), sede das Joias do Bairro na edição de 2027 da Copa São Paulo de Futebol Júnior.\n\nO Glorioso estreia na Copinha neste domingo (3), às 21h, diante do Capivariano, no Estádio Palma Travassos, com transmissão da CazéTV.\n\nAtletas relacionados:\n\nArthur Izaque (07) – atacante\n\nCauã Machado (10) – atacante\n\nFelipe Biro (09) – atacante\n\nGustavo Xisto (09) – lateral-esquerdo\n\nGustavo Santiago (09) – meio-campista\n\nHerick (09) – zagueiro\n\nIago Reis (07) – atacante\n\nIvan Molina (08) – atacante\n\nJoão Ramos (08) – goleiro\n\nLuiz Alberto (09) – lateral-direito\n\nLuigi Moura (10) – zagueiro\n\nMarcelo Maurício (08) – zagueiro\n\nMartín Caetano (08) – atacante\n\nMatheus Lima (07) – goleiro\n\nMiguel Caldas (08) – meio-campista\n\nPedro Pit (09) – meio-campista\n\nPedro Paulo (08) – zagueiro\n\nRogério (08) – lateral-direito\n\nVictor Hugo (09) – meio-campista\n\nVictor Michell (09) – meio-campista\n\nVitinho (07) – atacante\n\nWilliam (08) – atacante\n\nTabela de jogos da fase de grupos:\n\n3/1 – 21h | Botafogo x Capivariano-SP | CazéTV\n\n6/1 – 19h | QFC x Botafogo | CazéTV\n\n9/1 – 9h30 | Comercial x Botafogo | Record\n\nVeja a lista final dos atletas inscritos na Copa São Paulo de Futebol Júnior:\n\nArthur Izaque (07) – atacante\n\nBernardo Germano (10) – atacante\n\nBruno (10) – goleiro\n\nCaio Valle (07) – meio-campista\n\nCauã Machado (10) – atacante\n\nFelipe Biro (09) – atacante\n\nFelipe Januário (07) – atacante\n\nGustavo Santiago (09) – meio-campista\n\nGustavo Xisto (09) – lateral-esquerdo\n\nHerick (09) – zagueiro\n\nIago Reis (07) – atacante\n\nIvan Molina (08) – atacante\n\nJoão Ramos (08) – goleiro\n\nJuninho (08) – atacante\n\nLuigi Moura (10) – zagueiro\n\nLuiz Alberto (09) – lateral-direito\n\nMarcelo Maurício (08) – zagueiro\n\nMarquinhos (07) – meio-campista\n\nMartín Caetano (08) – atacante\n\nMatheus Lima (07) – goleiro\n\nMiguel Caldas (08) – meio-campista\n\nPedro Paulo (08) – zagueiro\n\nPedro Pit (09) – meio-campista\n\nRiquelme (07) – zagueiro\n\nRogério (08) – lateral-direito\n\nVictor Hugo (09) – meio-campista\n\nVictor Michell (09) – meio-campista\n\nVitinho (07) – atacante\n\nWallace Davi (07) – meio-campista\n\nWilliam (08) – atacante\n\nOs jogadores não relacionados seguem treinando junto à equipe principal que se prepara para a estreia no Campeonato Carioca. Os atletas permanecem à disposição para a disputa da Copinha. (Nota da Redação FN: são eles Bernardo Germano, Bruninho Samudio, Caio Valle, Felipe Januário, Juninho, Marquinhos, Riquelme e Wallace Davi)\n\nAtletas da categoria sub-20 lesionados:\n\nArthur Novaes (08) – meio-campista\n\nDavi Nery (08) – atacante\n\nKauã Cruz (08) – zagueiro\n\nLuís Matias (08) – meio-campista\n\nMatheus Henrique (08) – atacante"
-    },
-    {
-      "id": "8d61c93a0dc8eee2",
-      "titulo": "Segovinha se despede do Botafogo para jogar no México: ‘Momentos que ficarão para sempre na minha memória’",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/segovinha-despede-botafogo-jogar-mexico/",
-      "publicado_em": "2027-01-01T20:22:00-03:00",
-      "texto_completo": true,
-      "texto": "O meia-atacante Matías Segovia se despediu do Botafogo em suas redes sociais, após seu contrato com o clube ter se encerrado na última quinta-feira (31/12). O paraguaio está a caminho do León, do México, para a temporada 2027.\n\n“Hoje me despeço do Botafogo com o coração cheio de gratidão e orgulho por ter vestido essa camisa tão especial. Encerro um ciclo de muitos aprendizados, desafios e momentos que ficarão para sempre na minha memória“, escreveu Segovinha, agradecendo em especial aos torcedores:\n\n“Meu agradecimento especial vai para a torcida botafoguense. Uma torcida apaixonada, que vive intensamente o futebol e que me fez entender a grandeza de ser Botafogo. Obrigado por cada mensagem de carinho, por cada incentivo e por toda a energia que vinha das arquibancadas. Foi um privilégio sentir de perto essa paixão e jogar por vocês“.\n\nSegovinha estava emprestado ao América-MG, que acabou rebaixado para a Série C, e marcou sete gols em 39 jogos no Coelho, com três assistências, em 2026. O jogador também atuou por RWDM Brussels e Al Ain durante seu vínculo com o Botafogo."
     },
     {
       "id": "79983dd97f170d7f",
@@ -286,6 +268,15 @@
       "publicado_em": "2026-12-31T13:54:29.524000-03:00",
       "texto_completo": true,
       "texto": "Rwan Cruz não é mais jogador do Botafogo. Contratado em fevereiro de 2025, o atacante teve a rescisão do contrato com o clube carioca - que iria até o fim de 2028 - publicada no Boletim Informativo Diário (BID) da CBF. A rescisão é parte do processo da ida em definitivo do atacante para o Ludogorets, da Bulgária.\n\nO atacante passou o ano de 2026 emprestado ao clube búlgaro e, agora, será jogador do Ludogorets em definitivo. O movimento também favorece o Botafogo no processo de recuperação judicial - o Ludogorets era credor do Botafogo pela contratação de Rwan, mas as partes chegaram a um acordo em setembro.\n\nAntes de ser emprestado ao clube búlgaro no início de 2026, Rwan Cruz já havia sido cedido pelo Botafogo por empréstimo ao Real Salt Lake, dos Estados Unidos.\n\nO Botafogo fechou a contratação de Rwan Cruz em fevereiro de 2025 por cerca de 8 milhões de euros, aproximadamente R$ 48,3 milhões na cotação da época. A inadimplência do Botafogo na contratação junto ao próprio Ludogorets acarretou um dos seis transfer bans a que o clube carioca foi submetido em 2026.\n\nAs altas cifras não se converteram em alto aproveitamento no Botafogo. Em 14 jogos disputados, Rwan Cruz marcou apenas dois gols: um contra o Capital, na Copa do Brasil, e outro contra o Estudiantes, pela Libertadores. Ainda em agosto de 2025, ele foi emprestado ao Real Salt Lake.\n\nDesta forma, Rwan Cruz não irá retornar ao Botafogo, que conta os dias para iniciar os trabalhos do grupo profissional em 2027. O elenco tem reapresentação prevista para o dia 3 de janeiro no Espaço Lonier; desde o dia 26 de dezembro, um grupo composto em maioria por jovens da base já trabalha no CT."
+    },
+    {
+      "id": "5367fc73e26838d7",
+      "titulo": "Com Bruninho Samúdio, Botafogo anuncia lista para a Copinha 2027",
+      "fonte": "Lance!",
+      "url": "https://www.lance.com.br/botafogo/com-bruninho-samudio-botafogo-anuncia-lista-para-a-copinha-2027.html",
+      "publicado_em": "2026-12-31T13:08:30-03:00",
+      "texto_completo": true,
+      "texto": "Glorioso relaciona 30 jogadores para a competição de base e estreia contra o Capivariano no dia 3 de janeiro\n\nO Botafogo anunciou a lista de 30 jogadores inscritos para a disputa da Copa São Paulo de Futebol Júnior de 2027. O Glorioso está no Grupo 13, com sede em Ribeirão Preto, no interior de São Paulo. A estreia da equipe carioca será no dia 3 de janeiro, às 21h, contra o Capivariano-SP, no Estádio Palma Travassos.\n\nAlém do adversário paulista, o Botafogo terá pela frente os outros integrantes da chave na primeira fase em busca de uma vaga no mata-mata.\n\nA relação divulgada pelo clube conta com três goleiros, cinco zagueiros, três laterais, sete meio-campistas e 12 atacantes. A lista reúne jogadores de diferentes setores das categorias de base alvinegras para a disputa do principal torneio de base do futebol brasileiro.\n\nVeja a lista do Botafogo para a Copinha 2027\n\nGoleiros\n\n- João Ramos\n\n- Matheus Lima\n\n- Bruno\n\nZagueiros\n\n- Marcelo Mauricio\n\n- Pedro Paulo\n\n- Riquelme\n\n- Herick\n\n- Luigi Moura\n\nLaterais\n\n- Rogério\n\n- Gustavo Xisto\n\n- Luiz Alberto\n\nMeio-campistas\n\n- Victor Hugo\n\n- Miguel Caldas\n\n- Arthur Novaes\n\n- Pedro Pit\n\n- Caio Valle\n\n- Victor Michell\n\n- Wallace Davi\n\nAtacantes\n\n- Arthur Izaque\n\n- Martin Caetano\n\n- Felipe Januário\n\n- Iago Reis\n\n- Vitinho\n\n- Ivan Molina\n\n- Juninho\n\n- William\n\n- Felipe Biro\n\n- Cauã Machado\n\n- Gustavo Santiago\n\n- Bernardo Germano"
     }
   ]
 }
