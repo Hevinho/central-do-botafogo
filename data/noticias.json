@@ -1,13 +1,40 @@
 {
-  "atualizado_em": "2027-01-02T16:15:22.594111-03:00",
+  "atualizado_em": "2027-01-02T16:30:29.587351-03:00",
   "contagem_fontes": {
     "ge": 13,
     "O Globo": 1,
-    "FogãoNET": 17,
+    "FogãoNET": 18,
     "ESPN": 4,
     "Lance!": 0
   },
   "noticias": [
+    {
+      "id": "671022705480f6e0",
+      "titulo": "Palmeiras deve ter reunião com Rodrigo Caetano por Danilo, do Botafogo, na próxima semana",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/palmeiras-deve-ter-reuniao-rodrigo-caetano-danilo-botafogo-proxima-semana/",
+      "publicado_em": "2027-01-02T16:27:00-03:00",
+      "texto_completo": true,
+      "texto": "Em uma novela que se arrasta desde o primeiro semestre de 2026, o caso Danilo vai chegar ao novo CEO do futebol do Botafogo, Rodrigo Caetano. De acordo com informação do jornalista Leandro Andrade, o clube paulista deve ter uma reunião com o dirigente na próxima semana.\n\nAinda segundo ele, há contato entre as partes desde os últimos dias de 2026. A reunião poderá dar novos rumos à negociação.\n\nO Botafogo pede no mínimo € 25 milhões por Danilo, enquanto o Palmeiras oferece apenas € 15 milhões mais o meia-atacante Rômulo."
+    },
+    {
+      "id": "1c6df8c8947c92ec",
+      "titulo": "Botafogo faz proposta por atacante Sorriso, do Famalicão; há concorrência do São Paulo",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-faz-proposta-atacante-sorriso-famalicao-ha-concorrencia-sao-paulo/",
+      "publicado_em": "2027-01-02T16:25:41-03:00",
+      "texto_completo": true,
+      "texto": "Sorriso, atacante do Famalicão, é alvo do Botafogo. Já há proposta oficial pelo jogador. Outro interessado é São Paulo. A informação é do jornalista Venê Casagrande.\n\nO jogador tem 25 anos e atua pelos lados do campo. Ele foi comprado junto ao Red Bull Bragantino em 2025 por € 1,5 milhão.\n\nBotafogo e São Paulo são os principais interessados, fizeram proposta oficial e têm conversas em andamento pelo atacante."
+    },
+    {
+      "id": "76e53342a91635b9",
+      "titulo": "Botafogo demite Joel Carli; gerente do Núcleo de Saúde e Performance e preparador de goleiros são desligados",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-demite-joel-carli-coordenador-nucleo-saude-performance-preparador-goleiros-estao-fora/",
+      "publicado_em": "2027-01-02T16:21:17-03:00",
+      "texto_completo": true,
+      "texto": "Joel Carli não é mais coordenador de futebol do Botafogo. Ele foi demitido neste sábado. Outros que saem são Marcos Cezar e Marcelo Grimaldi. A informação é do site “GE”.\n\nCarli tem forte identificação com o clube, se aposentou em junho de 2023 e fez a transição para seguir no departamento de futebol. Marcos Cezar era gerente do Núcleo de Saúde e Performance, enquanto Marcelo Grimaldi era preparador de goleiros da comissão permanente.\n\nHá a possibilidade de haver ainda mais desligamentos no departamento de futebol do Botafogo."
+    },
     {
       "id": "ee787ca1e46230fa",
       "titulo": "Reforço, Gastón Benedetti chega ao Rio de Janeiro para se juntar ao Botafogo",
@@ -24,7 +51,7 @@
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/02/botafogo-demite-joel-carli-e-outros-integrantes-do-departamento-de-futebol.ghtml",
       "publicado_em": "2027-01-02T15:59:53.725000-03:00",
       "texto_completo": true,
-      "texto": "Em meio à preparação para a temporada de 2027, o Botafogo realiza uma série de demissões no departamento de futebol neste sábado. Entre as pessoas que deixam o clube, está o ex-coordenador de futebol Joel Carli.\n\nCarli deixa o cargo após três anos. Ele se tornou coordenador no fim de 2023 depois de encerrar a carreira como jogador. Desde então, ele fez parte da comissão que conquistou os títulos do Brasileirão e Libertadores em 2024, mas também viveu de perto o rebaixamento em 2026.\n\nAlém dele, deixam o clube Marcos Cézar, do Núcleo de Saúde e Performance, o preparador de goleiros Marcelo Grimaldi, e outros cortes podem ocorrer ao longo deste sábado.\n\n+"
+      "texto": "Em meio à preparação para a temporada de 2027, o Botafogo realiza uma série de demissões no departamento de futebol neste sábado. Entre as pessoas que deixam o clube, está o ex-coordenador de futebol Joel Carli.\n\nCarli deixa o cargo após três anos. Ele se tornou coordenador no fim de 2023 depois de encerrar a carreira como jogador. Desde então, ele fez parte da comissão que conquistou os títulos do Brasileirão e Libertadores em 2024, mas também viveu de perto o rebaixamento em 2026.\n\nAlém dele, deixam o clube Marcos Cézar, do Núcleo de Saúde e Performance, o preparador de goleiros Marcelo Grimaldi.\n\nO auxiliar técnico Marcelo Salles, o Fera, e o preparador físico Ronaldo Torres também não permanecem. Os dois chegaram ao Botafogo em agosto, junto de Tite, seus contratos se encerraram em 31 de dezembro, e o clube optou por não renovar."
     },
     {
       "id": "79dbbf4d0726d2d2",
@@ -189,15 +216,6 @@
       "texto": "O Botafogo acertou a venda do lateral-direito Vitinho para o Cruzeiro. O clube mineiro vai pagar 3 milhões de euros (R$ 18,1 milhões na cotação atual) e ceder o jovem Kauã Moraes em definitivo ao Alvinegro. O clube carioca ainda mantêm 20% dos direitos econômicos do lateral, assim como o clube celeste continuará com 50% dos direitos do atleta de 20 anos.\n\nO jogador foi procurado por representantes do Sevilla durante a negociação, mas a diretoria cruzeirense venceu a concorrência. O anúncio do negócio foi feito pelos clubes dez minutos após a publicação do ge.\n\n— O Botafogo agradece a contribuição de Vitinho para as conquistas históricas e reconhece sua dedicação e profissionalismo durante sua trajetória com a #GloriosaCamisa. O Clube deseja ao atleta muito sucesso na sequência de sua carreira e em seus novos desafios profissionais — agradeceu o clube em nota oficial.\n\nRevelado pelo clube mineiro, o defensor volta para a equipe celeste onde vai reencontrar Artur Jorge. O técnico português o comandou na chegada ao Glorioso, em 2024. Juntos conquistaram a Libertadores e o Brasileirão de 2024.\n\nVitinho chegou ao Botafogo , no início de 2024, ao custo de 10 milhões de euros (cerca de R$ 61,6 milhões, na cotação da época). O clube carioca desejava recuperar uma quantia perto do valor pago. Porém, havia o entendimento que a queda para a Série B desvalorizou o elenco.\n\nOutro ponto a favor da venda de Vitinho era a necessidade de aliviar a folha salarial. O Botafogo projeta uma redução de até metade dos gastos mensais na temporada de 2026. O lateral tinha um salário alto.\n\nVitinho tinha contrato com o Botafogo até agosto de 2029. Desde que chegou ao clube, foram 126 jogos disputados, com dez assistências e três gols.\n\nKauã Moraes fez boa parte da formação na base com a camisa do Palmeiras, chegando ao Athletico-PR para o sub-20, em 2024. As primeiras oportunidades foram na Série B de 2025, com Odair Hellmann.\n\nNaquele mesmo ano, o Cruzeiro demonstrou interesse pelo jogador e pagou a multa rescisória antes dele renovar contrato com o Athletico. Na ocasião, a ampliação aumentaria o valor da multa por conta da valorização salarial. A situação gerou atrito entre as diretorias.\n\nKauã recebeu oportunidades sob comando de Leonardo Jardim, Tite e Artur Jorge, mas perdeu espaço no segundo semestre da temporada passada, ficando atrás de William e Fagner na disputa por posição no Cruzeiro. O garoto também chegou a atuar na lateral esquerda e deixa a Toca da Raposa com 26 jogos, dois gols e uma assistência."
     },
     {
-      "id": "a45ff58413219a85",
-      "titulo": "Cruzeiro encaminha contratação de Vitinho, do Botafogo, por € 2,7 milhões mais um jogador",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/cruzeiro-encaminha-contratacao-de-vitinho-do-botafogo-por-e-27-milhoes/",
-      "publicado_em": "2027-01-02T10:59:38-03:00",
-      "texto_completo": true,
-      "texto": "Vitinho está próximo de sair do Botafogo. Segundo a ESPN, neste sábado (2/1), o Cruzeiro encaminhou a contratação do lateral por € 2,7 milhões (cerca de R$ 16,2 milhões) por 80% dos direitos econômicos. Além disso, será cedido um jogador ao Glorioso.\n\nAinda de acordo com a emissora, o Atlético-MG era outro interessado, mas o Cruzeiro venceu a concorrência para fechar com o lateral-direito até 2030. O jogador que será cedido ao Botafogo ainda não foi divulgado.\n\nO Botafogo manterá 20% dos direitos econômicos de Vitinho, que tem 27 anos e um salário considerado alto para os padrões atuais do clube.\n\nO clube precificou o jogador em no mínimo € 5,6 milhões, valor aprovado pela Justiça para negociação até 4 de janeiro. Por conta da recuperação judicial, a venda por outro preço terá que ser autorizada por um juiz."
-    },
-    {
       "id": "45110eabd274176b",
       "titulo": "Botafogo anuncia rescisão de contrato com Medina",
       "fonte": "ge",
@@ -205,15 +223,6 @@
       "publicado_em": "2027-01-02T10:39:18.539000-03:00",
       "texto_completo": true,
       "texto": "O Botafogo anunciou que chegou a um acordo para a rescisão de contrato amigável com o meia Cristian Medina. O argentino tinha vínculo com o clube até o final de 2029 e aceitou as condições para o rompimento.\n\nCom a queda para a Série B, o Botafogo busca reduzir o orçamento do futebol para 2027. A saída de Medina é vista como uma forma de reduzir a folha salarial da equipe. Ao fim da temporada, o clube decidiu não comprar os 50% dos direitos econômicos do jogador, que também não demonstrou interesse em permanecer.\n\n— O acordo foi construído a partir da compreensão do atleta em relação ao atual contexto do Clube, possibilitando a antecipação do encerramento de seu contrato, inicialmente vigente até 2029. O Botafogo deseja sucesso a Cristian Medina na continuidade de sua carreira profissional — escreveu o clube em nota oficial.\n\nO meia argentino chegou ao Botafogo em fevereiro de 2026 após uma longa negociação. A contratação foi sem custos, já que os direitos são controlados por um grupo de empresários americanos, e o acordo previa uma opção de compra de 50% dos direitos econômicos por US$ 6 milhões (R$ 34,3 milhões na cotação atual).\n\nMedina disputou 39 jogos pelo Botafogo, entre Série A, Copa do Brasil e Sul-Americana - foi titular em 34 deles. Marcou dois gols e deu uma assistência."
-    },
-    {
-      "id": "b2bffd03aa91165e",
-      "titulo": "Com contrato até o fim de 2027, Marcelo de Lima Henrique deve seguir no Botafogo",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/contrato-fim-2027-marcelo-de-lima-henrique-deve-seguir-botafogo/",
-      "publicado_em": "2027-01-02T10:31:00-03:00",
-      "texto_completo": true,
-      "texto": "Thiago Alves, Ronaldo Torres e Marcelo Salles saíram do Botafogo, mas Marcelo de Lima Henrique não. Segundo o “Canal do TF”, o ex-árbitro tem contrato com o clube até dezembro de 2027 e a tendência é que ele permaneça.\n\nMarcelo foi contratado em novembro para o cargo de assessor de arbitragem, com a função de orientar jogadores e comissão técnica sobre as regras, o jeito de apitar de cada juiz e também de fazer o relacionamento com a equipe de arbitragem nos jogos.\n\nA contratação do ex-árbitro pelo clube na gestão do presidente do social, João Paulo Magalhães Lins, foi bastante criticada por torcedores e conselheiros, e até um abaixo-assinado foi feito pedindo sua demissão, com quase 1.900 assinaturas."
     },
     {
       "id": "14a60c375a161034",
