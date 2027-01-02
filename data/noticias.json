@@ -1,13 +1,22 @@
 {
-  "atualizado_em": "2027-01-01T20:30:23.047230-03:00",
+  "atualizado_em": "2027-01-01T21:15:26.864627-03:00",
   "contagem_fontes": {
     "ge": 11,
     "O Globo": 1,
-    "FogãoNET": 14,
+    "FogãoNET": 15,
     "ESPN": 3,
     "Lance!": 3
   },
   "noticias": [
+    {
+      "id": "16d0ebd0ddd17961",
+      "titulo": "Botafogo divulga lista de 22 jogadores relacionados para a Copa São Paulo; outra parte fica no Rio para o Carioca",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-divulga-lista-22-jogadores-relacionados-copa-sao-paulo/",
+      "publicado_em": "2027-01-01T21:08:24-03:00",
+      "texto_completo": true,
+      "texto": "Nesta sexta-feira (1º), o Botafogo divulgou a lista dos atletas que integram a delegação que viaja para Ribeirão Preto-SP, sede das Joias do Bairro na Copinha 27.\n\nO Glorioso estreia neste domingo (3), às 21h, diante do Capivariano-SP, no Estádio Palma Travassos, com transmissão da Cazé TV.\n\nAtletas relacionados:\n\nArthur Izaque (07) – Atacante\n\nCauã Machado (10) – Atacante\n\nFelipe Biro (09) – Atacante\n\nGustavo Xisto (09) – Lateral-esquerdo\n\nGustavo Santiago (09) – Meio-campista\n\nHerick (09) – Zagueiro\n\nIago Reis (07) – Atacante\n\nIvan Molina (08) – Atacante\n\nJoão Ramos (08) – Goleiro\n\nLuiz Alberto (09) – Lateral-direito\n\nLuigi Moura (10) – Zagueiro\n\nMarcelo Maurício (08) – Zagueiro\n\nMartín Caetano (08) – Atacante\n\nMatheus Lima (07) – Goleiro\n\nMiguel Caldas (08) – Meio-campista\n\nPedro Pit (09) – Meio-campista\n\nPedro Paulo (08) – Zagueiro\n\nRogério (08) – Lateral-direito\n\nVictor Hugo (09) – Meio-campista\n\nVictor Michell (09) – Meio-campista\n\nVitinho (07) – Atacante\n\nWilliam (08) – Atacante\n\nTabela de jogos da fase de grupos:\n\n3/1 – 21h | Botafogo x Capivariano-SP | Cazé TV\n\n6/1 – 19h | QFC x Botafogo | Cazé TV\n\n9/1 – 9h30 | Comercial x Botafogo | Record\n\nConfira a lista final dos atletas inscritos na Copa São Paulo de Futebol Júnior:\n\nArthur Izaque (07) – Atacante\n\nBernardo Germano (10) – Atacante\n\nBruno (10) – Goleiro\n\nCaio Valle (07) – Meio-campista\n\nCauã Machado (10) – Atacante\n\nFelipe Biro (09) – Atacante\n\nFelipe Januário (07) – Atacante\n\nGustavo Santiago (09) – Meio-campista\n\nGustavo Xisto (09) – Lateral-esquerdo\n\nHerick (09) – Zagueiro\n\nIago Reis (07) – Atacante\n\nIvan Molina (08) – Atacante\n\nJoão Ramos (08) – Goleiro\n\nJuninho (08) – Atacante\n\nLuigi Moura (10) – Zagueiro\n\nLuiz Alberto (09) – Lateral-direito\n\nMarcelo Maurício (08) – Zagueiro\n\nMarquinhos (07) – Meio-campista\n\nMartín Caetano (08) – Atacante\n\nMatheus Lima (07) – Goleiro\n\nMiguel Caldas (08) – Meio-campista\n\nPedro Paulo (08) – Zagueiro\n\nPedro Pit (09) – Meio-campista\n\nRiquelme (07) – Zagueiro\n\nRogério (08) – Lateral-direito\n\nVictor Hugo (09) – Meio-campista\n\nVictor Michell (09) – Meio-campista\n\nVitinho (07) – Atacante\n\nWallace Davi (07) – Meio-campista\n\nWilliam (08) – Atacante\n\nOs jogadores não relacionados seguem treinando junto à equipe principal que se prepara para a estreia no Campeonato Carioca. Os atletas permanecem à disposição para a disputa da Copinha. (Nota da Redação FN: são eles Bernardo Germano, Bruninho Samudio, Caio Valle, Felipe Januário, Juninho, Marquinhos, Riquelme e Wallace Davi)\n\nAtletas da categoria Sub-20 lesionados:\n\nArthur Novaes (08) – Meio-campista\n\nDavi Nery (08) – Atacante\n\nKauã Cruz (08) – Zagueiro\n\nLuís Matias (08) – Meio-campista\n\nMatheus Henrique (08) – Atacante"
+    },
     {
       "id": "8d61c93a0dc8eee2",
       "titulo": "Segovinha se despede do Botafogo para jogar no México: ‘Momentos que ficarão para sempre na minha memória’",
