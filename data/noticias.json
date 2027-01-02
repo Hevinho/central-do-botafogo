@@ -1,30 +1,66 @@
 {
-  "atualizado_em": "2027-01-02T11:45:28.139922-03:00",
+  "atualizado_em": "2027-01-02T12:00:40.987668-03:00",
   "contagem_fontes": {
     "ge": 12,
     "O Globo": 1,
-    "FogãoNET": 11,
+    "FogãoNET": 14,
     "ESPN": 3,
     "Lance!": 1
   },
   "noticias": [
     {
-      "id": "5f6de6779af6895a",
-      "titulo": "Canal: Botafogo vai receber € 3 milhões por venda de Vitinho ao Cruzeiro e terá economia de R$ 40 milhões do restante do contrato",
+      "id": "1e0d57f042b98b44",
+      "titulo": "Botafogo deve fechar venda de Artur ao Bahia nos próximos dias",
       "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/canal-botafogo-vai-receber-3-milhoes-venda-vitinho-cruzeiro-economia-r-40-milhoes/",
-      "publicado_em": "2027-01-02T11:12:36-03:00",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-deve-fechar-venda-artur-bahia-proximos-dias/",
+      "publicado_em": "2027-01-02T12:00:28-03:00",
       "texto_completo": true,
-      "texto": "O Botafogo colocou na ponta do lápis os valores por Vitinho. De acordo com informação do jornalista Thiago Franklin, do “Canal do TF”, o clube vai receber € 3 milhões pela venda de 80% dos direitos econômicos do lateral-direito ao Cruzeiro, além de ter um jogador em troca na negociação.\n\nAinda segundo TF, o Botafogo estima economizar cerca de R$ 40 milhões do restante do contrato de Vitinho, que seria até agosto de 2029. O valor considera salários, encargos e demais custos.\n\nA negociação foi considerada positiva por todas as partidas, que enxergam que o lateral, campeão brasileiro e da Libertadores em 2024, sai pela porta da frente."
+      "texto": "Mais um jogador perto de sair do Botafogo. Artur deve ser vendido para o Bahia nos próximos dias. A informação é de Thiago Grachet e Matheus Medeiros, na manhã deste sábado.\n\nDe acordo com eles, a negociação está avançada, com discussão dos termos e otimismo entre as partes.\n\nArtur jogou em 2026 emprestado ao São Paulo, que não exerceu o direito de compra no valor de € 6 milhões (cerca de R$ 36 milhões) por 60% dos direitos econômicos."
+    },
+    {
+      "id": "958e8b939b1d1848",
+      "titulo": "Kauã Moraes será cedido em definitivo ao Botafogo; Cruzeiro manterá percentual",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/kaua-moraes-sera-cedido-definitivo-botafogo-cruzeiro-mantera-percentual/",
+      "publicado_em": "2027-01-02T11:47:40-03:00",
+      "texto_completo": true,
+      "texto": "Envolvido na negociação na qual Vitinho foi para o Cruzeiro, Kauã Moraes será cedido em definitivo ao Botafogo. O clube mineiro ainda vai manter um percentual dos direitos econômicos, informa reportagem do “GE” na manhã deste sábado (2/1).\n\nO lateral-direito de 20 anos foi revelado pelo Palmeiras, passou pelo Athletico-PR e foi comprado pelo Cruzeiro por cerca de R$ 10 milhões.\n\nNa negociação, o Botafogo vendeu Vitinho ao Cruzeiro por cerca de € 3 milhões (80% dos direitos econômicos) e recebeu Kauã Moraes."
+    },
+    {
+      "id": "0796dc908e149168",
+      "titulo": "Cruzeiro anuncia Vitinho, do Botafogo, como reforço; contrato é até junho de 2030",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/cruzeiro-anuncia-vitinho-botafogo-reforco-contrato-ate-junho-2030/",
+      "publicado_em": "2027-01-02T11:36:27-03:00",
+      "texto_completo": true,
+      "texto": "Vitinho é oficialmente jogador do Cruzeiro. O lateral-direito, ex-Botafogo, foi anunciado pelo clube mineiro na manhã deste sábado (2/1), com contrato até 2030.\n\n– Bem-vindo, Vitinho! 🦊🤝 O #CriaDaToca está de volta ao Cabuloso! Com contrato definitivo válido até o fim de junho de 2030, Vitinho é o novo reforço do Cruzeiro! Vamos, Vitinho! – escreveu o clube, no Instagram."
+    },
+    {
+      "id": "284709c8d45b8352",
+      "titulo": "Kauã Moraes é o jogador que Cruzeiro pretende incluir em negociação por Vitinho, do Botafogo",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/kaua-moraes-jogador-cruzeiro-pretende-incluir-negociacao-vitinho-botafogo/",
+      "publicado_em": "2027-01-02T11:20:30-03:00",
+      "texto_completo": true,
+      "texto": "Revelado o nome do jogador que o Cruzeiro quer incluir na negociação na qual contratou Vitinho, do Botafogo. De acordo com o site “Central da Toca“, o lateral-direito Kauã Moraes irá para o Glorioso na temporada 2027.\n\nKauã Moraes tem 20 anos de idade e é considerado uma promessa no Cruzeiro, que o contratou junto ao Athletico-PR em 2025 por mais de R$ 10 milhões. Ele foi revelado na base do Palmeiras.\n\nO Botafogo já confirmou na manhã deste sábado (2/1) a venda de Vitinho, mas ainda não a chegada de Kauã Moraes."
     },
     {
       "id": "bf3077541ccc7f69",
-      "titulo": "Cruzeiro anuncia a contratação de Vitinho, do Botafogo",
+      "titulo": "Botafogo anuncia venda de Vitinho para o Cruzeiro",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/02/botafogo-acerta-venda-de-vitinho-para-o-cruzeiro.ghtml",
       "publicado_em": "2027-01-02T11:00:48.281000-03:00",
       "texto_completo": true,
       "texto": "O Botafogo acertou a venda do lateral-direito Vitinho para o Cruzeiro. O clube mineiro vai pagar 2,7 milhões de euros (R$ 16,2 milhões na cotação atual) e ceder o jovem Kauã Moraes em definitivo na troca. Os cariocas ainda mantêm 20% dos direitos econômicos do lateral, assim como o clube celeste continuará com uma parte dos direitos de Moraes.\n\nO jogador foi procurado por representantes do Sevilla durante a negociação, mas a diretoria cruzeirense venceu a concorrência com os espanhóis. O anúncio do negócio foi feito pelos clubes dez minutos após a publicação do ge.\n\n— O Botafogo agradece a contribuição de Vitinho para as conquistas históricas e reconhece sua dedicação e profissionalismo durante sua trajetória com a #GloriosaCamisa. O Clube deseja ao atleta muito sucesso na sequência de sua carreira e em seus novos desafios profissionais — agradeceu o clube em nota oficial.\n\nRevelado pelo clube mineiro, o defensor volta para a equipe celeste onde vai reencontrar Artur Jorge. O técnico português o comandou na chegada ao Glorioso, em 2024. Juntos conquistaram a Libertadores e o Brasileirão de 2024.\n\nVitinho chegou ao Botafogo no início de 2024, ao custo de 10 milhões de euros (cerca de R$ 61,6 milhões, na cotação da época), entre valores fixos e variáveis. O clube carioca desejava recuperar uma quantia perto do valor pago. Porém, havia o entendimento que a queda para a Série B desvalorizou o elenco.\n\nOutro ponto a favor da venda de Vitinho era a necessidade de aliviar a folha salarial. O Botafogo projeta uma redução de até metade dos gastos mensais na temporada de 2026. O lateral tinha um salário alto.\n\nVitinho tinha contrato com o Botafogo até agosto de 2029. Desde que chegou ao clube, foram 126 jogos disputados, com dez assistências e três gols."
+    },
+    {
+      "id": "a45ff58413219a85",
+      "titulo": "Cruzeiro encaminha contratação de Vitinho, do Botafogo, por € 2,7 milhões mais um jogador",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/cruzeiro-encaminha-contratacao-de-vitinho-do-botafogo-por-e-27-milhoes/",
+      "publicado_em": "2027-01-02T10:59:38-03:00",
+      "texto_completo": true,
+      "texto": "Vitinho está próximo de sair do Botafogo. Segundo a ESPN, neste sábado (2/1), o Cruzeiro encaminhou a contratação do lateral por € 2,7 milhões (cerca de R$ 16,2 milhões) por 80% dos direitos econômicos. Além disso, será cedido um jogador ao Glorioso.\n\nAinda de acordo com a emissora, o Atlético-MG era outro interessado, mas o Cruzeiro venceu a concorrência para fechar com o lateral-direito até 2030. O jogador que será cedido ao Botafogo ainda não foi divulgado.\n\nO Botafogo manterá 20% dos direitos econômicos de Vitinho, que tem 27 anos e um salário considerado alto para os padrões atuais do clube.\n\nO clube precificou o jogador em no mínimo € 5,6 milhões, valor aprovado pela Justiça para negociação até 4 de janeiro. Por conta da recuperação judicial, a venda por outro preço terá que ser autorizada por um juiz."
     },
     {
       "id": "45110eabd274176b",
@@ -73,7 +109,7 @@
     },
     {
       "id": "14a60c375a161034",
-      "titulo": "Entenda como rigidez norteia negociações com elenco do Botafogo para 2027",
+      "titulo": "Sem concessões: entenda como rigidez norteia negociações com elenco do Botafogo para 2027",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/02/sem-concessoes-entenda-como-rigidez-norteia-negociacoes-com-elenco-do-botafogo-para-2027.ghtml",
       "publicado_em": "2027-01-02T04:00:00.659000-03:00",
@@ -151,15 +187,6 @@
       "publicado_em": "2027-01-01T19:05:52.954000-03:00",
       "texto_completo": true,
       "texto": "Thiago foi um dos profissionais com passagem pelo Boavista contratados pelo presidente do Botafogo, João Paulo Magalhães Lins, que é ex-gestor do clube da Região dos Lagos do Rio de Janeiro.\n\n— Nada disso para mim é importante. Importante é que a gente está nesse momento delicado, que o cara trabalhou 18 anos comigo. É uma pessoa que eu confio extremamente e que a responsabilidade, nesse momento, transitória está conosco e ele é o meu cara de confiança. Chiem o que quiser — afirmou João Paulo, em setembro.\n\nO Botafogo passa por momento de mudanças no departamento de futebol, comandado pelo novo CEO Rodrigo Caetano. Thiago Alves era esperado como parte da estrutura para 2027, mas optou por seguir rumos distintos e focar na família.\n\nO grupo principal do Botafogo aproveita os últimos dias de férias antes da reapresentação no Espaço Lonier, neste domingo, 3 de janeiro. Um grupo formado em maioria por jovens da base trabalha no CT desde o dia 26 de dezembro."
-    },
-    {
-      "id": "b241d65ff4399580",
-      "titulo": "Rizek: ‘Ouso dizer que, se Gabriel de Alba tivesse assumido rédea antes, Botafogo não teria se desintegrado’",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/rizek-gabriel-de-alba-tivesse-assumido-redea-antes-botafogo-nao-teria-desintegrado/",
-      "publicado_em": "2027-01-01T18:23:00-03:00",
-      "texto_completo": true,
-      "texto": "O Botafogo viveu uma virada do ano agitada, com o anúncio de cinco contratações e a chegada de Rodrigo Caetano como novo CEO do futebol. Apresentador do programa “Seleção SporTV”, André Rizek exaltou mais uma vez os movimentos do clube alvinegro.\n\nNa avaliação do jornalista, o clube começa bem com Gabriel de Alba, após o clube social ter tido a incumbência de tocar o futebol no segundo semestre de 2026, acarretando num vergonhoso rebaixamento. Rizek fez até um exercício de imaginação.\n\n– A maneira como a instituição desintegrou ao longo do segundo turno, foi virando pó, e tão rapidamente o dono do Botafogo assume as rédeas nesse ano e está fazendo a máquina andar… Ouso dizer que se ele tivesse assumido a rédea antes, talvez o Botafogo não tivesse desintegrado da maneira como foi se desintegrando ao longo do ano – disse Rizek.\n\nO comentarista Ledio Carmona, que compunha a mesa do programa, se disse surpreso com a postura do clube no mercado, elogiando as movimentações do Botafogo para a temporada 2027.\n\n– Estou aqui surpreso com o Botafogo, positivamente surpreso. Porque está andando, cabeça erguida, investidor participando, treinador, contratou um baita executivo, que é o Rodrigo Caetano, está contratando e contratando bem. Pode dar errado? Pode, mas está contratando bem, está agindo – destacou Ledio."
     },
     {
       "id": "0857cd0c513e87d9",
@@ -253,7 +280,7 @@
     },
     {
       "id": "c4d289e858732687",
-      "titulo": "Com Bruno Samudio, Botafogo divulga lista de inscritos na Copinha 2027",
+      "titulo": "Com Bruno Samudio e nomes do sub-17, Botafogo divulga inscritos na Copinha 2027; veja lista",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/31/com-bruno-samudio-botafogo-divulga-lista-de-inscritos-na-copinha-2027-veja-nomes.ghtml",
       "publicado_em": "2026-12-31T12:37:39.238000-03:00",
