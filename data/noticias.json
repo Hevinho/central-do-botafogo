@@ -1,21 +1,30 @@
 {
-  "atualizado_em": "2027-01-02T11:00:25.996689-03:00",
+  "atualizado_em": "2027-01-02T11:15:24.539840-03:00",
   "contagem_fontes": {
-    "ge": 11,
+    "ge": 12,
     "O Globo": 1,
-    "FogãoNET": 15,
+    "FogãoNET": 13,
     "ESPN": 3,
     "Lance!": 1
   },
   "noticias": [
+    {
+      "id": "bf3077541ccc7f69",
+      "titulo": "Botafogo acerta venda de Vitinho para o Cruzeiro",
+      "fonte": "ge",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/02/botafogo-acerta-venda-de-vitinho-para-o-cruzeiro.ghtml",
+      "publicado_em": "2027-01-02T11:00:48.281000-03:00",
+      "texto_completo": true,
+      "texto": "O Botafogo acertou a venda do lateral-direito Vitinho para o Cruzeiro. O clube mineiro vai pagar 2,7 milhões de euros (R$ 16,2 milhões na cotação atual) e ceder o jovem Kauã Moraes na troca. Os cariocas ainda mantêm 20% dos direitos econômicos do lateral.\n\nRevalado pelo clube mineiro, o defensor volta para a equipe celeste onde vai reencontrar Artur Jorge. O técnico português o comandou na chegada ao Glorioso, em 2024. Juntos conquistaram a Libertadores e o Brasileirão de 2024.\n\nVitinho chegou ao Botafogo no início de 2024, ao custo de 10 milhões de euros (cerca de R$ 61,6 milhões, na cotação da época), entre valores fixos e variáveis. O clube carioca desejava recuperar uma quantia perto do valor pago. Porém, havia o entendimento que a queda para a Série B desvalorizou o elenco.\n\nOutro ponto a favor da venda de Vitinho era a necessidade de aliviar a folha salarial. O Botafogo projeta uma redução de até metade dos gastos mensais na temporada de 2026. O lateral tinha um salário alto.\n\nVitinho tinha contrato com o Botafogo até agosto de 2029. Desde que chegou ao clube, foram 126 jogos disputados, com dez assistências e três gols."
+    },
     {
       "id": "a45ff58413219a85",
       "titulo": "Cruzeiro encaminha contratação de Vitinho, do Botafogo, por € 2,7 milhões mais um jogador",
       "fonte": "FogãoNET",
       "url": "https://www.fogaonet.com/noticias-do-botafogo/cruzeiro-encaminha-contratacao-de-vitinho-do-botafogo-por-e-27-milhoes/",
       "publicado_em": "2027-01-02T10:59:38-03:00",
-      "texto_completo": false,
-      "texto": null
+      "texto_completo": true,
+      "texto": "Vitinho está próximo de sair do Botafogo. Segundo a ESPN, neste sábado (2/1), o Cruzeiro encaminhou a contratação do lateral por € 2,7 milhões (cerca de R$ 16,2 milhões) por 80% dos direitos econômicos. Além disso, será cedido um jogador ao Glorioso.\n\nAinda de acordo com a emissora, o Atlético-MG era outro interessado, mas o Cruzeiro venceu a concorrência para fechar com o lateral-direito até 2030. O jogador que será cedido ao Botafogo ainda não foi divulgado.\n\nO Botafogo manterá 20% dos direitos econômicos de Vitinho, que tem 27 anos e um salário considerado alto para os padrões atuais do clube.\n\nO clube precificou o jogador em no mínimo € 5,6 milhões, valor aprovado pela Justiça para negociação até 4 de janeiro. Por conta da recuperação judicial, a venda por outro preço terá que ser autorizada por um juiz."
     },
     {
       "id": "45110eabd274176b",
@@ -64,7 +73,7 @@
     },
     {
       "id": "14a60c375a161034",
-      "titulo": "Entenda como rigidez norteia negociações com elenco do Botafogo para 2027",
+      "titulo": "Sem concessões: entenda como rigidez norteia negociações com elenco do Botafogo para 2027",
       "fonte": "ge",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/02/sem-concessoes-entenda-como-rigidez-norteia-negociacoes-com-elenco-do-botafogo-para-2027.ghtml",
       "publicado_em": "2027-01-02T04:00:00.659000-03:00",
@@ -178,24 +187,6 @@
       "publicado_em": "2027-01-01T16:50:17-03:00",
       "texto_completo": true,
       "texto": "Artur Victor, atacante do Botafogo que esteve emprestado ao São Paulo, é alvo do Bahia. De acordo com apuração da ESPN, o Tricolor de Aço fez uma oferta de compra ao clube carioca e negocia a contratação do jogador, que já vestiu a camisa da equipe, em 2019.\n\nOs dois clubes conversam neste momento com o empresário do atleta, que tem bom trânsito com a diretoria do Grupo City, que é responsável pela gestão de futebol da SAF do Bahia, o que pode ajudar a facilitar o negócio a sair do papel.\n\nArtur negociou nas últimas semanas uma permanência no São Paulo. No entanto, o Tricolor do Morumbi, em processo profundo de reformulação e em meio a uma grave crise econômica, não teve condições de seguir com a aquisição do jogador.\n\nNa última temporada, entre Botafogo e São Paulo, Artur realizou 47 partidas, com sete gols marcados e cinco assistências concedidas."
-    },
-    {
-      "id": "4cac0e02b6f5b366",
-      "titulo": "Cristhian Loor rescinde contrato que iria até 2028 e não é mais jogador do Botafogo",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/cristhian-loor-rescinde-contrato-2028-nao-mais-jogador-botafogo/",
-      "publicado_em": "2027-01-01T16:07:00-03:00",
-      "texto_completo": true,
-      "texto": "Cristhian Loor foi embora. O goleiro equatoriano de 20 anos não é mais jogador do Botafogo. Ele rescindiu o contrato com o clube na última semana. A informação é do jornalista Matheus Mandy, no X.\n\nO vínculo de Cristhian Loor com o Botafogo era até 2028, mas o término foi antecipado.\n\nO jovem goleiro era considerado uma promessa e teve convocações para a seleção do Equador. No entanto, não se firmou nem no sub-20 do Botafogo e não teve chances no profissional."
-    },
-    {
-      "id": "d22a2319acd0c82e",
-      "titulo": "Além do Bahia, Botafogo tem proposta do Corinthians por Artur",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/alem-bahia-botafogo-proposta-corinthians-artur/",
-      "publicado_em": "2027-01-01T15:53:36-03:00",
-      "texto_completo": true,
-      "texto": "Além da oferta formalizada do Bahia, o Corinthians também fez uma proposta pelo atacante Artur, que está de volta ao Botafogo após ser emprestado para o São Paulo, informa o “GE” nesta sexta-feira (1/1).\n\nOs valores das propostas não fora divulgados, mas o Botafogo busca uma venda, já que Artur não se encaixa na atual realidade financeira do clube devido ao alto salário.\n\nDe acordo com o “GE”, o Bahia é quem tem negociações avançadas pelo jogador, superando a concorrência do Corinthians.\n\nArtur não ficou no São Paulo porque o clube tricolor não tinha condições de pagar o valor da opção de compra: € 6 milhões (cerca de R$ 36 milhões) por 60% dos direitos econômicos.\n\nCom a camisa do Botafogo, Artur marcou dez gols e deu cinco assistências em 60 partidas."
     },
     {
       "id": "778b42f286b22f12",
