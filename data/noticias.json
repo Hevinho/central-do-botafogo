@@ -1,13 +1,22 @@
 {
-  "atualizado_em": "2027-01-02T13:45:31.712555-03:00",
+  "atualizado_em": "2027-01-02T14:00:25.662453-03:00",
   "contagem_fontes": {
-    "ge": 12,
+    "ge": 11,
     "O Globo": 1,
     "FogãoNET": 15,
     "ESPN": 3,
     "Lance!": 1
   },
   "noticias": [
+    {
+      "id": "9f6f277802ca3fb0",
+      "titulo": "LIVE | Botafogo vende Vitinho e recebe Kauã Moraes; clube espera propostas por Arthur Cabral",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/live-botafogo-vende-vitinho-recebe-kaua-moraes-clube-espera-propostas-arthur-cabral/",
+      "publicado_em": "2027-01-02T14:00:00-03:00",
+      "texto_completo": true,
+      "texto": "O Botafogo oficializou a venda de Vitinho ao Cruzeiro. A negociação envolve aproximadamente € 2,7 milhões (R$ 16,2 milhões) por 80% dos direitos econômicos do lateral, além da chegada de Kauã Moraes ao Glorioso. O Alvinegro permanecerá com os 20% restantes de Vitinho em uma eventual transferência futura.\n\nEnquanto isso, Arthur Cabral pode estar de saída. Segundo o jornalista Wellington Arruda, dois clubes mexicanos avançaram nas conversas com o Botafogo pelo centroavante, e um deles é o Tigres. Também existem sondagens do futebol europeu. A diretoria aguarda propostas oficiais para definir o futuro do atacante.\n\nAssista à live acima, inscreva-se no nosso canal no YouTube e siga nossas redes sociais para ficar por dentro das últimas notícias do Botafogo! 📺🔥\n\n🔥 Seja membro do clube FogãoNET+ e tenha acesso a benefícios exclusivos: https://www.youtube.com/channel/UCAnO0MtqT3-78X6g15OKVVw/join"
+    },
     {
       "id": "f13fd6953fc5622b",
       "titulo": "Botafogo vai ter 50% dos direitos econômicos de Kauã Moraes; falta fechar detalhes",
@@ -24,7 +33,7 @@
       "url": "https://ge.globo.com/ba/futebol/noticia/2027/01/02/bahia-acerta-compra-do-atacante-artur-junto-ao-botafogo.ghtml",
       "publicado_em": "2027-01-02T13:36:05.655000-03:00",
       "texto_completo": true,
-      "texto": "O Bahia acertou a compra do atacante Artur, que pertence ao Botafogo. O atacante de 28 anos estava emprestado ao São Paulo e retorna ao Tricolor baiano depois de uma temporada de destaque em 2019. Artur deve desembarcar em Salvador ainda neste sábado para assinar contrato até 2030. A operação de compra custou cinco milhões de euros ao Bahia (cerca de R$ 30,1 milhões).\n\nAntes de assinar em definitivo, Artur vai passar por exames em Salvador. A venda do atacante foi intermediada pelo empresário Paulo Pitombeira e pelo recém-chegado diretor de futebol do Botafogo, Rodrigo Caetano.\n\nArtur chegou ao Botafogo em janeiro de 2025, vindo do Zenit, da Rússia. O clube carioca fechou acordo em 10 milhões de euros (R$ 61,9 milhões, à época) e posteriormente sofreu um transfer ban pela dívida junto aos russos na transação. No Botafogo, foram 60 jogos disputados, com dez gols e cinco assistências.\n\nJá na temporada passada, Ele chegou à equipe do Morumbis em março e logo virou titular, se transformando no grande nome do ataque do São Paulo no segundo semestre de 2026. Foram 35 jogos, cinco gols e cinco assistências pelo agora ex-clube.\n\nSegunda passagem pelo Bahia\n\nArtur é um velho conhecido da torcida do Bahia. Contratado em 2019 pelo Tricolor baiano depois de passagem discreta pelo Palmeiras, ele brilhou com a camisa azul, vermelha e branca ao longo da temporada, com dez gols e nove assistências em 55 partidas. No ano seguinte, ele foi comprado pelo Red Bull Bragantino."
+      "texto": "O Bahia acertou a compra do atacante Artur, que pertence ao Botafogo. O atacante de 28 anos estava emprestado ao São Paulo e retorna ao Tricolor baiano depois de uma temporada de destaque em 2019. Artur deve desembarcar em Salvador ainda neste sábado para assinar contrato até 2030. A operação de compra custou cinco milhões de euros ao Bahia (cerca de R$ 30,1 milhões).\n\nAntes de assinar em definitivo, Artur vai passar por exames em Salvador. A venda do atacante foi intermediada pelo empresário Paulo Pitombeira e pelo recém-chegado diretor de futebol do Botafogo, Rodrigo Caetano.\n\nArtur chegou ao Botafogo em janeiro de 2025, vindo do Zenit, da Rússia. O clube carioca fechou acordo em 10 milhões de euros (R$ 61,9 milhões, à época) e posteriormente sofreu um transfer ban pela dívida junto aos russos na transação. No Botafogo, foram 60 jogos disputados, com dez gols e cinco assistências.\n\nJá na temporada passada, ele chegou à equipe do Morumbis em março e logo virou titular, se transformando no grande nome do ataque do São Paulo no segundo semestre de 2026. Foram 35 jogos, cinco gols e cinco assistências.\n\nSegunda passagem pelo Bahia\n\nArtur é um velho conhecido da torcida do Bahia. Contratado em 2019 pelo Tricolor baiano depois de passagem discreta pelo Palmeiras, ele brilhou com a camisa azul, vermelha e branca ao longo da temporada, com dez gols e nove assistências em 55 partidas. No ano seguinte, ele foi comprado pelo Red Bull Bragantino."
     },
     {
       "id": "13e706e595caed37",
@@ -42,7 +51,7 @@
       "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-vende-artur-ao-bahia-por-e-5-milhoes-diz-jornalista/",
       "publicado_em": "2027-01-02T13:19:15-03:00",
       "texto_completo": true,
-      "texto": "Artur, do Botafogo, está vendido ao Bahia. O valor da operação será de € 5 milhões, informa o jornalista André Hernan, na tarde deste sábado.\n\nFacilitou a negociação o fato de o empresário de Artur ter boa relação com o Grupo City. Pelo lado do Botafogo, Rodrigo Caetano comandou a operação.\n\nArtur estava emprestado ao São Paulo em 2026, mas o clube paulista não conseguiu exercer a opção de compra."
+      "texto": "Artur, do Botafogo, está vendido ao Bahia. O valor da negociação será de € 5 milhões, informa o jornalista André Hernan, na tarde deste sábado (2/1).\n\nAs tratativas foram facilitadas por conta de o empresário de Artur ter boa relação com o Grupo City. Pelo lado do Botafogo, Rodrigo Caetano comandou a operação.\n\nArtur estava emprestado ao São Paulo em 2026, mas o clube paulista não conseguiu exercer a opção de compra."
     },
     {
       "id": "350162a6bf8d5476",
@@ -171,15 +180,6 @@
       "texto": "Anunciado como reforço do Botafogo para a Série B, o atacante Ademir esteve perto de fechar com o Coritiba, mas o orçamento do clube paranaense impediu o acerto. A informação é do jornalista Rogerio Scarione, da “Jovem Pan News”.\n\nMantido na Série A para 2027, o Coxa vai reduzir a folha salarial de R$ 8 milhões para R$ 6 milhões e não teve espaço para sacramentar o acerto com o atacante, que abriu mão de um ano mais de contrato com o Bahia para ir para o Glorioso.\n\nAlém de Ademir, outro jogador anunciado pelo Botafogo que esteve perto de reforçar o Coritiba foi o lateral-esquerdo Gastón Benedetti, vice-campeão da Libertadores como titular do Estudiantes e que também tinha negociações com o Peñarol."
     },
     {
-      "id": "137707cf3703a279",
-      "titulo": "Por forte calor, FPF muda horário de jogo do Botafogo na Copinha, mas volta atrás a pedido da TV",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/calor-fpf-muda-horario-jogo-botafogo-copinha-volta-atras-tv/",
-      "publicado_em": "2027-01-02T06:30:00-03:00",
-      "texto_completo": true,
-      "texto": "A Federação Paulista de Futebol alterou o horário de 44 jogos da Copa São Paulo de Juniores de 2027 devido ao forte calor. A entidade seguiu um parecer do Comitê Médico, alertando para as altas temperaturas no período.\n\nEntre os jogos que sofreram alteração estava a última partida do Botafogo na primeira fase, contra o Comercial, em Ribeirão Preto, no dia 9, que seria às 10h e passou para 9h30.\n\nPorém, a FPF publicou uma nova alteração, voltando o jogo para 10h a pedido da Record, emissora que vai transmitir a partida e é uma das detentoras dos direitos.\n\nO Botafogo estreia na Copa São Paulo neste domingo (3/1) contra o Capivariano, às 21h, com transmissão da CazéTV. Na segunda rodada, o Glorioso pega o QFC (RN), na quarta (6/1), às 19h, também com CazéTV."
-    },
-    {
       "id": "14a60c375a161034",
       "titulo": "Sem concessões: entenda como rigidez norteia negociações com elenco do Botafogo para 2027",
       "fonte": "ge",
@@ -286,15 +286,6 @@
       "publicado_em": "2026-12-31T14:25:52.182000-03:00",
       "texto_completo": true,
       "texto": "Tiquinho Soares utilizou as redes sociais para se despedir da torcida do Botafogo nesta quinta-feira. O atacante não terá o contrato renovado com o clube carioca e, a partir desta sexta-feira, estará livre no mercado. Outros quatro atletas em reta final de contrato também não irão permanecer no Botafogo.\n\n— Não nasci Botafogo, mas prometo ser para sempre Botafogo. Obrigado por tudo, Glorioso. Aos torcedores, os meus sinceros agradecimentos, vocês foram f*da. Para sempre em meu coração. Botafogo, até sempre — postou o ex-camisa 9.\n\nTiquinho retornou ao Botafogo em agosto deste ano e tinha contrato válido até 31 de dezembro. Havia uma cláusula de renovação automática no contrato atrelado a um número de gols marcados na temporada, mas ele não atingiu a meta.\n\nAinda assim, o jogador demonstrou interesse em permanecer no clube para a disputa a Série B de 2027. O clube adiou a decisão até a última segunda-feira, quando comunicou a opção de não continuar com o atacante.\n\nEm sua segunda passagem pelo Botafogo, Tiquinho disputou 12 partidas e fez dois gols. Ele chegou ao clube em um momento conturbado, de desconfiança sobre o setor ofensivo, assumiu a titularidade com Tite e teve atuações consistentes, apesar do rebaixamento.\n\nOutro atleta a se despedir do Botafogo foi Júnior Santos. O atacante estava emprestado pelo Atlético-MG, mas o Botafogo não vai exercer a opção de compra pelos valores elevados, de US$ 8 milhões (cerca de R$ 45,7 milhões, na cotação atual). Foram 30 jogos disputados, a maioria saindo do banco, e apenas dois gols marcados\n\n— Obrigado por tudo, Botafogo. Você vai voltar mais forte do que nunca. Vou estar na torcida — postou Júnior Santos.\n\nO Botafogo se reapresentou no dia 26 de dezembro com um grupo de atletas, em sua maioria, formado por jovens da base. O grupo principal tem retorno marcado para o dia 3 de janeiro, no próximo domingo, no Espaço Lonier."
-    },
-    {
-      "id": "b050d8052fb46b0d",
-      "titulo": "Rwan Cruz rescinde contrato com Botafogo e segue em definitivo para o Ludogorets",
-      "fonte": "ge",
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/31/rwan-cruz-rescinde-contrato-com-botafogo-e-segue-em-definitivo-para-o-ludogorets.ghtml",
-      "publicado_em": "2026-12-31T13:54:29.524000-03:00",
-      "texto_completo": true,
-      "texto": "Rwan Cruz não é mais jogador do Botafogo. Contratado em fevereiro de 2025, o atacante teve a rescisão do contrato com o clube carioca - que iria até o fim de 2028 - publicada no Boletim Informativo Diário (BID) da CBF. A rescisão é parte do processo da ida em definitivo do atacante para o Ludogorets, da Bulgária.\n\nO atacante passou o ano de 2026 emprestado ao clube búlgaro e, agora, será jogador do Ludogorets em definitivo. O movimento também favorece o Botafogo no processo de recuperação judicial - o Ludogorets era credor do Botafogo pela contratação de Rwan, mas as partes chegaram a um acordo em setembro.\n\nAntes de ser emprestado ao clube búlgaro no início de 2026, Rwan Cruz já havia sido cedido pelo Botafogo por empréstimo ao Real Salt Lake, dos Estados Unidos.\n\nO Botafogo fechou a contratação de Rwan Cruz em fevereiro de 2025 por cerca de 8 milhões de euros, aproximadamente R$ 48,3 milhões na cotação da época. A inadimplência do Botafogo na contratação junto ao próprio Ludogorets acarretou um dos seis transfer bans a que o clube carioca foi submetido em 2026.\n\nAs altas cifras não se converteram em alto aproveitamento no Botafogo. Em 14 jogos disputados, Rwan Cruz marcou apenas dois gols: um contra o Capital, na Copa do Brasil, e outro contra o Estudiantes, pela Libertadores. Ainda em agosto de 2025, ele foi emprestado ao Real Salt Lake.\n\nDesta forma, Rwan Cruz não irá retornar ao Botafogo, que conta os dias para iniciar os trabalhos do grupo profissional em 2027. O elenco tem reapresentação prevista para o dia 3 de janeiro no Espaço Lonier; desde o dia 26 de dezembro, um grupo composto em maioria por jovens da base já trabalha no CT."
     }
   ]
 }
