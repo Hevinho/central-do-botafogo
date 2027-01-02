@@ -1,13 +1,22 @@
 {
-  "atualizado_em": "2027-01-01T21:15:26.864627-03:00",
+  "atualizado_em": "2027-01-01T21:45:25.634538-03:00",
   "contagem_fontes": {
-    "ge": 11,
+    "ge": 10,
     "O Globo": 1,
     "FogãoNET": 15,
     "ESPN": 3,
     "Lance!": 3
   },
   "noticias": [
+    {
+      "id": "6ef27a41c2c27499",
+      "titulo": "Contratações do Botafogo: quem chega, quem sai e atualizações sobre o mercado para 2027",
+      "fonte": "ESPN",
+      "url": "https://www.espn.com.br/futebol/botafogo/artigo/_/id/17667036/botafogo-quem-chega-quem-sai-atualizacoes-sobre-mercado-para-2027",
+      "publicado_em": "2027-01-01T21:45:20-03:00",
+      "texto_completo": true,
+      "texto": "O Botafogo vai passar por uma profunda reformulação após o rebaixamento para a Série B do Brasileirão. As mudanças acontecerão dentro e fora das quatro linhas.\n\nAs principais trocas até aqui aconteceram fora de campo. Para o lugar de Tite, demitido após o rebaixamento no Brasileirão, a diretoria contratou Paulo Pezzolano, ex-Cruzeiro e Internacional.\n\nJá Rodrigo Caetano é quem deve ser o escolhido para conduzir a reformulação no departamento de futebol. O dirigente está no mercado depois de deixar a Seleção Brasileira.\n\nDentro de campo, as mudanças também serão muitas. A SAF do Botafogo, inclusive, pediu a autorização para negociar 23 jogadores. O volante Danilo Santos, com sondagens de Palmeiras e Santos, é o principal nome da lista, que tem também Montoro, Vitinho e Arthur Cabral.\n\nQuem chega:\n\nPAULO PEZZOLANO (treinador): ex-Cruzeiro e Internacional foi anunciado como novo treinador do Botafogo na última quarta-feira (23)\n\nMATEO PERALTA (meio-campista): jovem promessa do Danubio, do Uruguai, já assinou pré-contrato\n\nJAIR (meio-campista): volante não chegou a acordo de renovação com o Vasco e chega sem custos ao Botafogo, com contrato de dois anos\n\nADEMIR (atacante): atacante foi anunciado no último dia do ano, vindo do Bahia\n\nRODRIGO CAETANO (CEO): anunciado como novo CEO do Botafogo no primeiro dia de 2027\n\nQuem pode chegar:\n\nAté o momento não existem especulações sobre outros possíveis nomes que podem chegar ao clube\n\nQuem sai:\n\nEDENILSON (volante) - Assinou com o Juventude\n\nTITE (treinador): foi demitido depois da última rodada do Campeonato Brasileiro, quando o Botafogo perdeu para o Santos e teve o rebaixamento decretado para a Série B\n\nTIQUINHO SOARES (atacante): não teve o seu contrato renovado pelo Botafogo\n\nQuem pode sair:\n\nDANILO SANTOS (volante): com aval de Abel Ferreira, o jogador é um dos principais alvos do Palmeiras para a próxima temporada, mas Besiktas e Dinamo Moscou também estão interessados\n\nMONTORO (meia)\n\nVITINHO (lateral-direito)\n\nARTHUR CABRAL (atacante)\n\nARTUR (atacante): após retornar de empréstimo do São Paulo, atacante negocia retorno ao Bahia"
+    },
     {
       "id": "16d0ebd0ddd17961",
       "titulo": "Botafogo divulga lista de 22 jogadores relacionados para a Copa São Paulo; outra parte fica no Rio para o Carioca",
@@ -225,15 +234,6 @@
       "texto": "O Botafogo anunciou a contratação do lateral-esquerdo Gastón Benedetti. O ex-jogador do Estudiantes, titular no clube argentino, chega por empréstimo até 2027. O clube carioca vai pagar US$ 150 mil (R$ 851 mil) pela transação.\n\nNos últimos dias, o Botafogo anunciou o volante Jair, o centroavante Túlio Eduardo e o meia Mateo Peralta. Nesta quinta-feira, o clube carioca também oficializou a contratação do atacante Ademir, ex-Bahia.\n\nO Botafogo tem duas possibilidades de adquirir os direitos de Benedetti. São elas:\n\n- Opção de comprar o lateral por US$ 1,8 milhão até novembro de 2027\n\n- Obrigação de comprar o lateral por US$ 1,5 milhão em caso de acesso à Série A\n\nBenedetti foi oferecido por intermediários e agradou ao departamento de futebol do Botafogo. Além do Peñarol, o Coritiba tentou contratá-lo. Benedetti foi titular do Estudiantes em 2026, ano que terminou com o vice-campeonato da Conmebol Libertadores e a conquista da Supercopa Argentina. Foram 38 partidas e quatro assistências.\n\nO defensor argentino foi revelado pelo clube de La Plata. Estreou profissionalmente no Guillermo Brown, em 2022, quando foi emprestado. Voltou em 2023 e desde então é peça titular da equipe vice-campeão continental de 2026.\n\nConquistou a Copa Argentina (2023), a Copa de la Liga (2024) e o clausura do Campeonato Argentino em 2025. São 150 partidas, com cinco gols e dez assistências. A contratação de Benedetti é uma forma de o Botafogo se antecipar a uma possível saída do capitão e ídolo Alex Telles nesta janela."
     },
     {
-      "id": "6ef27a41c2c27499",
-      "titulo": "Contratações do Botafogo: quem chega, quem sai e atualizações sobre o mercado para 2027",
-      "fonte": "ESPN",
-      "url": "https://www.espn.com.br/futebol/botafogo/artigo/_/id/17667036/botafogo-quem-chega-quem-sai-atualizacoes-sobre-mercado-para-2027",
-      "publicado_em": "2026-12-31T20:36:13-03:00",
-      "texto_completo": true,
-      "texto": "O Botafogo vai passar por uma profunda reformulação após o rebaixamento para a Série B do Brasileirão. As mudanças acontecerão dentro e fora das quatro linhas.\n\nAs principais trocas até aqui aconteceram fora de campo. Para o lugar de Tite, demitido após o rebaixamento no Brasileirão, a diretoria contratou Paulo Pezzolano, ex-Cruzeiro e Internacional.\n\nJá Rodrigo Caetano é quem deve ser o escolhido para conduzir a reformulação no departamento de futebol. O dirigente está no mercado depois de deixar a Seleção Brasileira.\n\nDentro de campo, as mudanças também serão muitas. A SAF do Botafogo, inclusive, pediu a autorização para negociar 23 jogadores. O volante Danilo Santos, com sondagens de Palmeiras e Santos, é o principal nome da lista, que tem também Montoro, Vitinho e Arthur Cabral.\n\nQuem chega:\n\nPAULO PEZZOLANO (treinador): ex-Cruzeiro e Internacional foi anunciado como novo treinador do Botafogo na última quarta-feira (23)\n\nMATEO PERALTA (meio-campista): jovem promessa do Danubio, do Uruguai, já assinou pré-contrato\n\nJAIR (meio-campista): volante não chegou a acordo de renovação com o Vasco e chega sem custos ao Botafogo, com contrato de dois anos\n\nADEMIR (atacante): atacante foi anunciado pelo Fogão no último dia do ano, vindo do Bahia\n\nQuem pode chegar:\n\nRODRIGO CAETANO (CEO): ex-dirigente da Seleção Brasileira tem conversas adiantadas para conduzir uma reformulação no departamento de futebol visando a disputa da Série B do Brasileirão\n\nQuem sai:\n\nEDENILSON (volante) - Assinou com o Juventude\n\nTITE (treinador): foi demitido depois da última rodada do Campeonato Brasileiro, quando o Botafogo perdeu para o Santos e teve o rebaixamento decretado para a Série B\n\nTIQUINHO SOARES (atacante): não teve o seu contrato renovado pelo Botafogo\n\nQuem pode sair:\n\nDANILO SANTOS (volante): com aval de Abel Ferreira, o jogador é um dos principais alvos do Palmeiras para a próxima temporada, mas Besiktas e Dinamo Moscou também estão interessados\n\nMONTORO (meia)\n\nVITINHO (lateral-direito)\n\nARTHUR CABRAL (atacante)"
-    },
-    {
       "id": "4bd93cfe0dfb35d6",
       "titulo": "Tiquinho se despede: \"Não nasci Botafogo, mas prometo ser para sempre\"",
       "fonte": "ge",
@@ -295,15 +295,6 @@
       "publicado_em": "2026-12-30T22:29:11.569000-03:00",
       "texto_completo": true,
       "texto": "Allan, Edenílson, Tiquinho Soares, Júnior Santos e Marçal não ficam para a temporada 2027\n\nPor O Globo — Rio de Janeiro\n\nAtualizado\n\nNesta quarta-feira (30/12), o Botafogo anunciou as contratações do volante Jair, do meia uruguaio Mateo Peralta e do atacante Túlio Eduardo. Ao mesmo tempo, no fim da noite, o clube alvinegro oficializou as saídas dos volantes Allan e Edenílson, dos atacantes Júnior Santos e Tiquinho Soares, e do lateral-esquerdo Marçal. O quinteto, que tinha contrato até o fim deste ano, estava fora do planejamento da diretoria para a temporada 2027.\n\n\"O Botafogo comunica que os atletas Allan, Edenilson, Júnior Santos, Marçal e Tiquinho Soares encerram seus ciclos no Clube e não integrarão o elenco alvinegro na próxima temporada. O Clube reconhece o profissionalismo, a dedicação e o comprometimento demonstrados por cada atleta e deseja sucesso em seus próximos desafios profissionais\", postou o Botafogo no Instagram.\n\nAllan, Tiquinho Soares, Júnior Santos e Marçal foram campeões da Libertadores e do Brasileirão no ano mágico de 2024. Já Edenílson chegou no início de 2026."
-    },
-    {
-      "id": "84177699bea37540",
-      "titulo": "Botafogo anuncia saídas de cinco atletas em fim de contrato",
-      "fonte": "ge",
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/30/botafogo-anuncia-as-saidas-de-allan-edenilson-junior-santos-marcal-e-tiquinho-soares.ghtml",
-      "publicado_em": "2026-12-30T21:32:10.654000-03:00",
-      "texto_completo": true,
-      "texto": "O Botafogo anunciou na noite desta quarta-feira as saídas de cinco jogadores do elenco de 2026. Allan, Edenilson, Júnior Santos, Marçal e Tiquinho Soares não terão os vínculos renovados para a disputa da Série B em 2027.\n\nTodos tinham contratos apenas até o fim da temporada e estavam fora do planejamento do clube para o ano que vem.\n\nA decisão do Botafogo era prevista nos bastidores. Logo após o rebaixamento à Série B do Campeonato Brasileiro, nas primeiras reuniões - focadas na necessidade de reestruturação e readequação orçamentária - o clube carioca definiu que não renovaria o vínculo de atletas em fim de contrato.\n\nO Botafogo vai reduzir a folha pela metade para a disputa da Série B, passando de cerca de R$ 25 milhões mensais para um gasto projetado entre R$ 12 milhões e R$ 15 milhões. Ainda assim, a tendência é que o novo valor deixe o Botafogo com a maior folha salarial da Série B.\n\nAlém disso, o Botafogo projeta a venda de atletas que recebem altos salários e têm valor de mercado. Nos bastidores, porém, o discurso garante que não haverá negociações por preço de \"liquidação\"."
     }
   ]
 }
