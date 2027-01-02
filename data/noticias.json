@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2027-01-02T13:30:28.189721-03:00",
+  "atualizado_em": "2027-01-02T13:45:31.712555-03:00",
   "contagem_fontes": {
     "ge": 12,
     "O Globo": 1,
@@ -9,13 +9,40 @@
   },
   "noticias": [
     {
-      "id": "b2d9d45c430fe839",
+      "id": "f13fd6953fc5622b",
+      "titulo": "Botafogo vai ter 50% dos direitos econômicos de Kauã Moraes; falta fechar detalhes",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-50-direitos-economicos-kaua-moraes-falta-fechar-detalhes/",
+      "publicado_em": "2027-01-02T13:39:22-03:00",
+      "texto_completo": true,
+      "texto": "Envolvido na negociação que levou Vitinho para o Cruzeiro, Kauã Moraes vai ter 50% dos direitos econômicos cedidos ao Botafogo. A outra metade ficará com o clube mineiro. A informação é do jornalista André Hernan, no X.\n\nO Botafogo vendeu 80% dos direitos econômicos de Vitinho por € 3 milhões e recebeu em troca Kauã Moraes, do qual terá 50% dos direitos.\n\nFalta fechar detalhes com o jovem lateral-direito, de 20 anos, para o Botafogo poder anunciá-lo como reforço."
+    },
+    {
+      "id": "50169402a11b29b2",
       "titulo": "Bahia acerta compra do atacante Artur junto ao Botafogo",
       "fonte": "ge",
-      "url": "https://ge.globo.com/rj/futebol/noticia/2027/01/02/bahia-acerta-compra-do-atacante-artur-junto-ao-botafogo.ghtml",
-      "publicado_em": "2027-01-02T13:22:36.314000-03:00",
+      "url": "https://ge.globo.com/ba/futebol/noticia/2027/01/02/bahia-acerta-compra-do-atacante-artur-junto-ao-botafogo.ghtml",
+      "publicado_em": "2027-01-02T13:36:05.655000-03:00",
       "texto_completo": true,
-      "texto": "O Bahia acertou a compra do atacante Artur, que pertence ao Botafogo. O atacante de 28 anos estava emprestado ao São Paulo e retorna ao Tricolor baiano depois de uma temporada de destaque em 2019. Artur deve desembarcar em Salvador ainda neste sábado para assinar contrato até 2030. A operação de compra custou cinco milhões de euros ao Bahia.\n\nBahia acerta compra do atacante Artur junto ao Botafogo\n\nAtacante estava emprestado ao São Paulo e depende de exames médicos para assinar com o clube baiano\n\nPor Bárbara Mendonça e Gabrielle Gomes — Rio de Janeiro e Salvador"
+      "texto": "O Bahia acertou a compra do atacante Artur, que pertence ao Botafogo. O atacante de 28 anos estava emprestado ao São Paulo e retorna ao Tricolor baiano depois de uma temporada de destaque em 2019. Artur deve desembarcar em Salvador ainda neste sábado para assinar contrato até 2030. A operação de compra custou cinco milhões de euros ao Bahia (cerca de R$ 30,1 milhões).\n\nAntes de assinar em definitivo, Artur vai passar por exames em Salvador. A venda do atacante foi intermediada pelo empresário Paulo Pitombeira e pelo recém-chegado diretor de futebol do Botafogo, Rodrigo Caetano.\n\nArtur chegou ao Botafogo em janeiro de 2025, vindo do Zenit, da Rússia. O clube carioca fechou acordo em 10 milhões de euros (R$ 61,9 milhões, à época) e posteriormente sofreu um transfer ban pela dívida junto aos russos na transação. No Botafogo, foram 60 jogos disputados, com dez gols e cinco assistências.\n\nJá na temporada passada, Ele chegou à equipe do Morumbis em março e logo virou titular, se transformando no grande nome do ataque do São Paulo no segundo semestre de 2026. Foram 35 jogos, cinco gols e cinco assistências pelo agora ex-clube.\n\nSegunda passagem pelo Bahia\n\nArtur é um velho conhecido da torcida do Bahia. Contratado em 2019 pelo Tricolor baiano depois de passagem discreta pelo Palmeiras, ele brilhou com a camisa azul, vermelha e branca ao longo da temporada, com dez gols e nove assistências em 55 partidas. No ano seguinte, ele foi comprado pelo Red Bull Bragantino."
+    },
+    {
+      "id": "13e706e595caed37",
+      "titulo": "Bahia chega a acordo de R$ 30 milhões com Botafogo e acerta a contratação de Artur por 4 temporadas",
+      "fonte": "ESPN",
+      "url": "https://www.espn.com.br/futebol/mercado-da-bola/artigo/_/id/17694150/bahia-chega-a-acordo-de-rs-30-milhoes-com-botafogo-e-acerta-a-contratacao-de-artur-por-4-temporadas",
+      "publicado_em": "2027-01-02T13:28:22-03:00",
+      "texto_completo": true,
+      "texto": "Artur Victor é o novo reforço do Bahia. Segundo apurou a ESPN, o Tricolor de Aço fechou um acordo com o Botafogo pela transferência do atacante, que custará 5 milhões de euros (cerca de R$ 30 milhões) aos cofres do clube de Salvador.\n\nO jogador assinará um contrato de quatro temporadas.\n\nComo a ESPN revelou, as conversas foram conduzidas pelo empresário Paulo Pitombeira, que tem bom trânsito com a diretoria do Grupo City, que é responsável pela gestão de futebol da SAF do Bahia, o que era considerado um facilitador para o acordo.\n\nPelo lado do Glorioso, a negociação foi conduzida por Rodrigo Caetano, que assumiu o cargo de CEO de Futebol na SAF do Botafogo.\n\nArtur negociou nas últimas semanas uma permanência no São Paulo.\n\nNo entanto, o Tricolor do Morumbi, em processo profundo de reformulação e em meio a uma grave crise econômica, não teve condições de seguir com a aquisição do jogador.\n\nNa última temporada, entre Botafogo e São Paulo, Artur realizou 47 partidas, com sete gols marcados e cinco assistências concedidas."
+    },
+    {
+      "id": "d297350e485f2e95",
+      "titulo": "Botafogo vende Artur ao Bahia por € 5 milhões, diz jornalista",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-vende-artur-ao-bahia-por-e-5-milhoes-diz-jornalista/",
+      "publicado_em": "2027-01-02T13:19:15-03:00",
+      "texto_completo": true,
+      "texto": "Artur, do Botafogo, está vendido ao Bahia. O valor da operação será de € 5 milhões, informa o jornalista André Hernan, na tarde deste sábado.\n\nFacilitou a negociação o fato de o empresário de Artur ter boa relação com o Grupo City. Pelo lado do Botafogo, Rodrigo Caetano comandou a operação.\n\nArtur estava emprestado ao São Paulo em 2026, mas o clube paulista não conseguiu exercer a opção de compra."
     },
     {
       "id": "350162a6bf8d5476",
@@ -169,33 +196,6 @@
       "publicado_em": "2027-01-02T01:15:09.686000-03:00",
       "texto_completo": true,
       "texto": "Atacante paraguaio teve vínculo com o alvinegro encerrado e está a caminho do León, do México\n\nAtualizado\n\nO atacante paraguaio Matías Segovia, o Segovinha, não é mais jogador do Botafogo. Em seu perfil no Instagram, o jogador de 23 anos se despediu do clube após o encerramento de seu contrato, que não foi renovado pelo clube. Ele passou a temporada emprestado ao América-MG e está acertado com o León, do México.\n\n\"Hoje me despeço do Botafogo com o coração cheio de gratidão e orgulho por ter vestido essa camisa tão especial. Encerro um ciclo de muitos aprendizados, desafios e momentos que ficarão para sempre na minha memória. Meu agradecimento especial vai para a torcida botafoguense. Uma torcida apaixonada, que vive intensamente o futebol e que me fez entender a grandeza de ser Botafogo. Obrigado por cada mensagem de carinho, por cada incentivo e por toda a energia que vinha das arquibancadas. Foi um privilégio sentir de perto essa paixão e jogar por vocês. Agradeço também aos meus companheiros, à comissão técnica e a todos os funcionários do clube que fizeram parte dessa caminhada. Sigo para um novo desafio, com fé em Deus e levando comigo um carinho enorme por esse clube e, principalmente, por essa torcida tão especial. Os ciclos se encerram, mas o carinho, o respeito e as lembranças permanecem. Obrigado por tudo, Família Botafoguense! Vocês terão sempre um lugar especial no meu coração. 🖤🤍⭐\", escreveu o jogador.\n\nContratado junto ao Guaraní-PAR, em negociação de pouco mais de R$ 7 milhões, Segovinha foi um xodó da torcida alvinegra na temporada 2023. A facilidade de driblar do jogador rendeu até música especial nas arquibancadas. Mas o bom momento pelo clube foi curto, e ele deixou o o Botafogo no início da temporada seguinte, sem fazer parte do time campeão brasileiro e da Libertadores.\n\nDesde então, o paraguaio trilhou uma carreira de \"andarilho da bola\" e atuou em três continentes diferentes. Desde aquele 2024, foi emprestado quatro vezes: uma a Al-Ain-EAU e América-MG e duas ao Molenbeek, da Bélgica, que integrava a rede de clubes do antigo dono da SAF alvinegra, John Textor.\n\nO melhor momento foi mesmo no futebol brasileiro, na temporada 2026. Com a camisa do Coelho, Segovinha somou 7 gols e 3 assistências em 39 jogos. Foi um dos poucos destaques do clube mineiro, penúltimo colocado na Série B e rebaixado à terceira divisão do Brasileirão."
-    },
-    {
-      "id": "d7e5acdf48c2d484",
-      "titulo": "Allan se despede: ‘Carrego comigo a realização de um sonho. Obrigado por tudo, Botafogo’",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/allan-se-despede-carrego-comigo-a-realizacao-de-um-sonho-obrigado-por-tudo-botafogo/",
-      "publicado_em": "2027-01-02T00:57:58-03:00",
-      "texto_completo": true,
-      "texto": "Allan se despediu oficialmente do Botafogo. Após o encerramento do contrato, no fim de dezembro, o volante de 35 anos postou um texto nesta sexta-feira enaltecendo tudo que viveu no clube.\n\nNo Botafogo, do qual é torcedor, Allan foi campeão brasileiro e da Libertadores.\n\nLeia abaixo a bonita mensagem de Allan.\n\n“Se eu pudesse voltar no tempo e contar a esse menino tudo o que ele viveria vestindo essa camisa, talvez ele nem acreditasse.\n\nA vida tem dessas surpresas bonitas. Deus nos permite viver sonhos que, um dia, pareciam tão distantes.\n\nHoje, ao encerrar meu ciclo no Botafogo, olho para essa foto e percebo que carrego comigo muito mais do que as lembranças de um clube. Carrego a realização de um sonho, histórias que jamais serão apagadas e experiências que fazem parte de quem me tornei.\n\nAgradeço a cada pessoa que fez parte dessa caminhada, aos companheiros, aos profissionais do clube e à torcida, que é a alma dessa instituição.\n\nEncerro esse ciclo com o coração grato a Deus pelo privilégio de ter vestido essa camisa e de ter feito parte da história de um clube tão gigante.\n\nHoje, o profissional se despede, mas o menino dessa foto jamais deixará de carregar consigo o carinho por essa estrela.\n\nObrigado por tudo, Botafogo ! 🖤🤍”"
-    },
-    {
-      "id": "6ef27a41c2c27499",
-      "titulo": "Contratações do Botafogo: quem chega, quem sai e atualizações sobre o mercado para 2027",
-      "fonte": "ESPN",
-      "url": "https://www.espn.com.br/futebol/botafogo/artigo/_/id/17667036/botafogo-quem-chega-quem-sai-atualizacoes-sobre-mercado-para-2027",
-      "publicado_em": "2027-01-01T21:45:20-03:00",
-      "texto_completo": true,
-      "texto": "O Botafogo vai passar por uma profunda reformulação após o rebaixamento para a Série B do Brasileirão. As mudanças acontecerão dentro e fora das quatro linhas.\n\nAs principais trocas até aqui aconteceram fora de campo. Para o lugar de Tite, demitido após o rebaixamento no Brasileirão, a diretoria contratou Paulo Pezzolano, ex-Cruzeiro e Internacional.\n\nJá Rodrigo Caetano é quem deve ser o escolhido para conduzir a reformulação no departamento de futebol. O dirigente está no mercado depois de deixar a Seleção Brasileira.\n\nDentro de campo, as mudanças também serão muitas. A SAF do Botafogo, inclusive, pediu a autorização para negociar 23 jogadores. O volante Danilo Santos, com sondagens de Palmeiras e Santos, é o principal nome da lista, que tem também Montoro, Vitinho e Arthur Cabral.\n\nQuem chega:\n\nPAULO PEZZOLANO (treinador): ex-Cruzeiro e Internacional foi anunciado como novo treinador do Botafogo na última quarta-feira (23)\n\nMATEO PERALTA (meio-campista): jovem promessa do Danubio, do Uruguai, já assinou pré-contrato\n\nJAIR (meio-campista): volante não chegou a acordo de renovação com o Vasco e chega sem custos ao Botafogo, com contrato de dois anos\n\nADEMIR (atacante): atacante foi anunciado no último dia do ano, vindo do Bahia\n\nRODRIGO CAETANO (CEO): anunciado como novo CEO do Botafogo no primeiro dia de 2027\n\nQuem pode chegar:\n\nAté o momento não existem especulações sobre outros possíveis nomes que podem chegar ao clube\n\nQuem sai:\n\nEDENILSON (volante) - Assinou com o Juventude\n\nTITE (treinador): foi demitido depois da última rodada do Campeonato Brasileiro, quando o Botafogo perdeu para o Santos e teve o rebaixamento decretado para a Série B\n\nTIQUINHO SOARES (atacante): não teve o seu contrato renovado pelo Botafogo\n\nQuem pode sair:\n\nDANILO SANTOS (volante): com aval de Abel Ferreira, o jogador é um dos principais alvos do Palmeiras para a próxima temporada, mas Besiktas e Dinamo Moscou também estão interessados\n\nMONTORO (meia)\n\nVITINHO (lateral-direito)\n\nARTHUR CABRAL (atacante)\n\nARTUR (atacante): após retornar de empréstimo do São Paulo, atacante negocia retorno ao Bahia"
-    },
-    {
-      "id": "16d0ebd0ddd17961",
-      "titulo": "Botafogo divulga lista de 22 jogadores relacionados para a Copa São Paulo; outra parte fica no Rio para o Carioca",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-divulga-lista-22-jogadores-relacionados-copa-sao-paulo/",
-      "publicado_em": "2027-01-01T21:08:24-03:00",
-      "texto_completo": true,
-      "texto": "Nesta sexta-feira (1/1), o Botafogo divulgou a lista dos atletas que integram a delegação que viaja para Ribeirão Preto (SP), sede das Joias do Bairro na edição de 2027 da Copa São Paulo de Futebol Júnior.\n\nO Glorioso estreia na Copinha neste domingo (3), às 21h, diante do Capivariano, no Estádio Palma Travassos, com transmissão da CazéTV.\n\nAtletas relacionados:\n\nArthur Izaque (07) – atacante\n\nCauã Machado (10) – atacante\n\nFelipe Biro (09) – atacante\n\nGustavo Xisto (09) – lateral-esquerdo\n\nGustavo Santiago (09) – meio-campista\n\nHerick (09) – zagueiro\n\nIago Reis (07) – atacante\n\nIvan Molina (08) – atacante\n\nJoão Ramos (08) – goleiro\n\nLuiz Alberto (09) – lateral-direito\n\nLuigi Moura (10) – zagueiro\n\nMarcelo Maurício (08) – zagueiro\n\nMartín Caetano (08) – atacante\n\nMatheus Lima (07) – goleiro\n\nMiguel Caldas (08) – meio-campista\n\nPedro Pit (09) – meio-campista\n\nPedro Paulo (08) – zagueiro\n\nRogério (08) – lateral-direito\n\nVictor Hugo (09) – meio-campista\n\nVictor Michell (09) – meio-campista\n\nVitinho (07) – atacante\n\nWilliam (08) – atacante\n\nTabela de jogos da fase de grupos:\n\n3/1 – 21h | Botafogo x Capivariano-SP | CazéTV\n\n6/1 – 19h | QFC x Botafogo | CazéTV\n\n9/1 – 9h30 | Comercial x Botafogo | Record\n\nVeja a lista final dos atletas inscritos na Copa São Paulo de Futebol Júnior:\n\nArthur Izaque (07) – atacante\n\nBernardo Germano (10) – atacante\n\nBruno (10) – goleiro\n\nCaio Valle (07) – meio-campista\n\nCauã Machado (10) – atacante\n\nFelipe Biro (09) – atacante\n\nFelipe Januário (07) – atacante\n\nGustavo Santiago (09) – meio-campista\n\nGustavo Xisto (09) – lateral-esquerdo\n\nHerick (09) – zagueiro\n\nIago Reis (07) – atacante\n\nIvan Molina (08) – atacante\n\nJoão Ramos (08) – goleiro\n\nJuninho (08) – atacante\n\nLuigi Moura (10) – zagueiro\n\nLuiz Alberto (09) – lateral-direito\n\nMarcelo Maurício (08) – zagueiro\n\nMarquinhos (07) – meio-campista\n\nMartín Caetano (08) – atacante\n\nMatheus Lima (07) – goleiro\n\nMiguel Caldas (08) – meio-campista\n\nPedro Paulo (08) – zagueiro\n\nPedro Pit (09) – meio-campista\n\nRiquelme (07) – zagueiro\n\nRogério (08) – lateral-direito\n\nVictor Hugo (09) – meio-campista\n\nVictor Michell (09) – meio-campista\n\nVitinho (07) – atacante\n\nWallace Davi (07) – meio-campista\n\nWilliam (08) – atacante\n\nOs jogadores não relacionados seguem treinando junto à equipe principal que se prepara para a estreia no Campeonato Carioca. Os atletas permanecem à disposição para a disputa da Copinha. (Nota da Redação FN: são eles Bernardo Germano, Bruninho Samudio, Caio Valle, Felipe Januário, Juninho, Marquinhos, Riquelme e Wallace Davi)\n\nAtletas da categoria sub-20 lesionados:\n\nArthur Novaes (08) – meio-campista\n\nDavi Nery (08) – atacante\n\nKauã Cruz (08) – zagueiro\n\nLuís Matias (08) – meio-campista\n\nMatheus Henrique (08) – atacante"
     },
     {
       "id": "79983dd97f170d7f",
