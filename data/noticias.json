@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2027-01-02T12:00:40.987668-03:00",
+  "atualizado_em": "2027-01-02T12:15:23.673793-03:00",
   "contagem_fontes": {
     "ge": 12,
     "O Globo": 1,
@@ -9,13 +9,22 @@
   },
   "noticias": [
     {
+      "id": "d22b162f4733a0f8",
+      "titulo": "Vila Nova recusa proposta do Botafogo por volante Dudu",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/vila-nova-recusa-proposta-do-botafogo-por-volante-dudu/",
+      "publicado_em": "2027-01-02T12:13:45-03:00",
+      "texto_completo": false,
+      "texto": null
+    },
+    {
       "id": "1e0d57f042b98b44",
       "titulo": "Botafogo deve fechar venda de Artur ao Bahia nos próximos dias",
       "fonte": "FogãoNET",
       "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-deve-fechar-venda-artur-bahia-proximos-dias/",
       "publicado_em": "2027-01-02T12:00:28-03:00",
       "texto_completo": true,
-      "texto": "Mais um jogador perto de sair do Botafogo. Artur deve ser vendido para o Bahia nos próximos dias. A informação é de Thiago Grachet e Matheus Medeiros, na manhã deste sábado.\n\nDe acordo com eles, a negociação está avançada, com discussão dos termos e otimismo entre as partes.\n\nArtur jogou em 2026 emprestado ao São Paulo, que não exerceu o direito de compra no valor de € 6 milhões (cerca de R$ 36 milhões) por 60% dos direitos econômicos."
+      "texto": "Mais um jogador perto de sair do Botafogo neste início de 2027. Depois do lateral-direito Vitinho, para o Cruzeiro, o atacante Artur deve ser vendido para o Bahia nos próximos dias. A informação é de Thiago Grachet e Matheus Medeiros, na manhã deste sábado (2/1).\n\nA negociação estaria avançada, com discussão dos termos e otimismo entre as partes.\n\nArtur jogou em 2026 emprestado ao São Paulo, que não exerceu o direito de compra no valor de € 6 milhões (cerca de R$ 36 milhões) por 60% dos direitos econômicos."
     },
     {
       "id": "958e8b939b1d1848",
@@ -169,15 +178,6 @@
       "publicado_em": "2027-01-01T19:50:41-03:00",
       "texto_completo": true,
       "texto": "Mais duas saídas no Botafogo. O preparador físico Ronaldo Torres e o auxiliar Marcelo Salles não terão seus contratos renovados pelo clube e estão fora do futebol alvinegro para 2027. A informação é do jornalista Venê Casagrande nesta sexta-feira (1/1).\n\nA dupla havia sido contratada para compor a comissão técnica fixa da equipe profissional pelo presidente do clube associativo, João Paulo Magalhães Lins, que trabalhou com ambos na época em que era gestor do Boavista.\n\nAlém de Ronaldo Torres e de Marcelo Salles, também deixa o Botafogo o gerente de futebol Thiago Alves, também muito próximo a João Paulo. Thiagão, como é conhecido, alegou questões familiares para não prosseguir no clube para a temporada."
-    },
-    {
-      "id": "0f1af163cc53489b",
-      "titulo": "Jornalista italiano diz que Lucas Perri pode voltar ao Brasil e cita Botafogo, Flamengo e Fluminense como possíveis destinos",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/lucas-perri-voltar-brasil-botafogo-flamengo-fluminense/",
-      "publicado_em": "2027-01-01T19:25:00-03:00",
-      "texto_completo": true,
-      "texto": "Lembra do Lucas Perri? O ex-goleiro do Botafogo, que está no Torino emprestado pelo Leeds, pode voltar ao futebol brasileiro em breve. É o que informa o jornalista italiano Marco Mampreso nesta sexta-feira (1/1).\n\nDe acordo com o repórter, o Torino não deve exercer a opção de compra, fixada em € 16 milhões. Seus representantes descartaram o Cruzeiro, que chegou a demonstrar interesse, mas não fecharam a porta para um retorno, em especial para o Rio de Janeiro, na temporada 2027.\n\nDe acordo com Mampreso, já houve contatos iniciais dos empresários de Lucas Perri com Botafogo, Flamengo e Fluminense. O goleiro de 29 anos, ex-Seleção Brasileira, tem contrato com o Leeds, da Inglaterra, até junho de 2029."
     },
     {
       "id": "79983dd97f170d7f",
