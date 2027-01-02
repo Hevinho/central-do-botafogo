@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2027-01-01T22:30:22.124393-03:00",
+  "atualizado_em": "2027-01-02T01:00:25.918591-03:00",
   "contagem_fontes": {
     "ge": 10,
     "O Globo": 0,
@@ -8,6 +8,15 @@
     "Lance!": 3
   },
   "noticias": [
+    {
+      "id": "d7e5acdf48c2d484",
+      "titulo": "Allan se despede: ‘Carrego comigo a realização de um sonho. Obrigado por tudo, Botafogo’",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/allan-se-despede-carrego-comigo-a-realizacao-de-um-sonho-obrigado-por-tudo-botafogo/",
+      "publicado_em": "2027-01-02T00:57:58-03:00",
+      "texto_completo": true,
+      "texto": "Allan se despediu oficialmente do Botafogo. Após o encerramento do contrato, no fim de dezembro, o volante de 35 anos postou um texto nesta sexta-feira enaltecendo tudo que viveu no clube.\n\nNo Botafogo, do qual é torcedor, Allan foi campeão brasileiro e da Libertadores.\n\nLeia abaixo a bonita mensagem de Allan.\n\n“Se eu pudesse voltar no tempo e contar a esse menino tudo o que ele viveria vestindo essa camisa, talvez ele nem acreditasse.\n\nA vida tem dessas surpresas bonitas. Deus nos permite viver sonhos que, um dia, pareciam tão distantes.\n\nHoje, ao encerrar meu ciclo no Botafogo, olho para essa foto e percebo que carrego comigo muito mais do que as lembranças de um clube. Carrego a realização de um sonho, histórias que jamais serão apagadas e experiências que fazem parte de quem me tornei.\n\nAgradeço a cada pessoa que fez parte dessa caminhada, aos companheiros, aos profissionais do clube e à torcida, que é a alma dessa instituição.\n\nEncerro esse ciclo com o coração grato a Deus pelo privilégio de ter vestido essa camisa e de ter feito parte da história de um clube tão gigante.\n\nHoje, o profissional se despede, mas o menino dessa foto jamais deixará de carregar consigo o carinho por essa estrela.\n\nObrigado por tudo, Botafogo ! 🖤🤍”"
+    },
     {
       "id": "6ef27a41c2c27499",
       "titulo": "Contratações do Botafogo: quem chega, quem sai e atualizações sobre o mercado para 2027",
@@ -178,15 +187,6 @@
       "publicado_em": "2027-01-01T10:52:04-03:00",
       "texto_completo": true,
       "texto": "A família de Rodrigo Caetano já é Botafogo. O novo CEO do Futebol postou foto nesta sexta-feira (1/1) da esposa Fernanda e dos filhos Martin, Levi e Bento ao lado dele. A publicação foi feita poucos minutos após o anúncio oficial do novo executivo ao Glorioso.\n\n– Agora é oficial: a família Caetano é alvinegra! 🖤🤍 Começo 2027 com um novo desafio e com as pessoas mais importantes da minha vida ao meu lado, vestindo a mesma camisa. Obrigado, Botafogo, pela confiança e pelo carinho com que recebeu todos nós – escreveu Rodrigo Caetano.\n\nO dirigente já iniciou os trabalhos no Botafogo e será apresentado oficialmente no dia 11 de janeiro."
-    },
-    {
-      "id": "50c9fc3dba3aaae8",
-      "titulo": "Rodrigo Caetano assume compromisso com torcida e pede união por volta do Botafogo à Série A ‘totalmente estruturado, de forma sólida e responsável’",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/rodrigo-caetano-assume-compromisso-torcida-uniao-volta-botafogo-serie-a-totalmente-estruturado-forma-solida-responsavel/",
-      "publicado_em": "2027-01-01T10:18:22-03:00",
-      "texto_completo": true,
-      "texto": "Novo CEO do futebol do Botafogo, Rodrigo Caetano deixou um recado para a torcida na manhã desta sexta-feira (1/1). Ele assumiu compromisso de dedicação total e pediu apoio pelo retorno à Série A do Campeonato Brasileiro.\n\nO dirigente ainda deixou claro que planeja a volta do clube “totalmente estruturado, de forma sólida e responsável” à elite no fim de 2027.\n\n– Olá, torcida alvinegra. Passando aqui para desejar um feliz ano novo a toda a família Botafogo. Acima de tudo, agradecer profundamente as mensagens de carinho, de boas–vindas recebidas até o presente momento. E principalmente assumir um compromisso com todos vocês de muita dedicação, trabalho e empenho ao longo de toda essa jornada de 2027 – iniciou Rodrigo Caetano.\n\n– Para que juntos, com união de todos, conquistemos o acesso para a Série A 2028. Eu tenho absoluta certeza que isso só será possível com a ajuda e o apoio de todos vocês. Mas que voltemos em 2028 para a Série A com o clube totalmente estruturado, de forma sólida e responsável. Vamo, vamo, Botafogo!”"
     },
     {
       "id": "e58dbdd5f65f23f3",
