@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2027-01-02T04:15:32.717634-03:00",
+  "atualizado_em": "2027-01-02T06:30:25.866414-03:00",
   "contagem_fontes": {
     "ge": 10,
     "O Globo": 1,
@@ -8,6 +8,15 @@
     "Lance!": 3
   },
   "noticias": [
+    {
+      "id": "137707cf3703a279",
+      "titulo": "Por forte calor, FPF muda horário de jogo do Botafogo na Copinha, mas volta atrás a pedido da TV",
+      "fonte": "FogãoNET",
+      "url": "https://www.fogaonet.com/noticias-do-botafogo/calor-fpf-muda-horario-jogo-botafogo-copinha-volta-atras-tv/",
+      "publicado_em": "2027-01-02T06:30:00-03:00",
+      "texto_completo": true,
+      "texto": "A Federação Paulista de Futebol alterou o horário de 44 jogos da Copa São Paulo de Juniores de 2027 devido ao forte calor. A entidade seguiu um parecer do Comitê Médico, alertando para as altas temperaturas no período.\n\nEntre os jogos que sofreram alteração estava a última partida do Botafogo na primeira fase, contra o Comercial-SP, em Ribeirão Preto, no dia 9, que seria às 10h e passou para 9h30.\n\nPorém, a FPF publicou uma nova alteração, voltando o jogo para 10h a pedido da Record, emissora que vai transmitir a partida e é uma das detentoras dos direitos.\n\nO Botafogo estreia na Copa São Paulo neste domingo (3/1) contra o Capivariano, às 21h, com transmissão da CazéTV. Na segunda rodada, o Glorioso pega o QFC (RN), na quarta (6/1), às 19h, também com CazéTV."
+    },
     {
       "id": "14a60c375a161034",
       "titulo": "Sem concessões: entenda como rigidez norteia negociações com elenco do Botafogo para 2027",
@@ -196,15 +205,6 @@
       "publicado_em": "2027-01-01T12:15:00-03:00",
       "texto_completo": true,
       "texto": "Promessa do Botafogo, Kauan Toledo é um dos principais nomes do grupo de jovens que se apresentou primeiramente na preparação para a temporada 2027. O atacante destacou a intensidade dos treinos visando o Campeonato Carioca.\n\n– Voltar antes é importante. Querendo ou não, os outros clubes já estão treinando, é bom que a gente está preparado. Sempre tento chegar aqui o mais cedo possível para aproveitar toda essa estrutura que o Botafogo proporciona para a gente. A intensidade do nosso treino está sendo muito pegada, muito firme, a intensidade está sendo lá em cima, o professor (Rodrigo) Bellão está sempre dando orientação para nós, para que a gente possa chegar no primeiro jogo, contra o Sampaio Corrêa, preparado – pontuou Kauan Toledo, à Botafogo TV.\n\n– É muito importante mostrar o nosso valor para o novo treinador, que a gente possa fazer um excelente começo de ano nessas primeiras partidas, para que ele possa ver o nosso valor – explicou.\n\nO jovem vê o Campeonato Carioca com bons olhos e tem ambição grande no torneio.\n\n– É uma competição muito importante para o Botafogo, nesse início de temporada. Eu vejo uma excelente oportunidade, não só para mim, mas para os outros jovens também. Esperamos que possamos fazer uma excelente competição e buscar o título que o Botafogo espera – encerrou."
-    },
-    {
-      "id": "0821ee6191ab6039",
-      "titulo": "Rodrigo Caetano posta foto da família toda de Botafogo: ‘Começo 2027 com as pessoas mais importantes da minha vida vestindo a mesma camisa’",
-      "fonte": "FogãoNET",
-      "url": "https://www.fogaonet.com/noticias-do-botafogo/rodrigo-caetano-posta-foto-familia-toda-botafogo-comeco-2027-pessoas-mais-importantes-vida-camisa/",
-      "publicado_em": "2027-01-01T10:52:04-03:00",
-      "texto_completo": true,
-      "texto": "A família de Rodrigo Caetano já é Botafogo. O novo CEO do Futebol postou foto nesta sexta-feira (1/1) da esposa Fernanda e dos filhos Martin, Levi e Bento ao lado dele. A publicação foi feita poucos minutos após o anúncio oficial do novo executivo ao Glorioso.\n\n– Agora é oficial: a família Caetano é alvinegra! 🖤🤍 Começo 2027 com um novo desafio e com as pessoas mais importantes da minha vida ao meu lado, vestindo a mesma camisa. Obrigado, Botafogo, pela confiança e pelo carinho com que recebeu todos nós – escreveu Rodrigo Caetano.\n\nO dirigente já iniciou os trabalhos no Botafogo e será apresentado oficialmente no dia 11 de janeiro."
     },
     {
       "id": "e58dbdd5f65f23f3",
